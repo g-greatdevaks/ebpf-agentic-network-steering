@@ -1,0 +1,269 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>In-cluster swarm benchmark</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f6f7f9;color:#1b1f24;line-height:1.5}
+main{max-width:1180px;margin:0 auto;padding:28px 24px 60px}
+h1{font-size:1.6rem;margin:0 0 6px}h2{font-size:1.15rem;margin:34px 0 8px;border-bottom:2px solid #d5dae1;padding-bottom:4px}
+p{margin:8px 0}.meta{color:#4a5560;font-size:.92rem}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:.86rem;margin:10px 0}
+th,td{border:1px solid #d5dae1;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#e9edf2}tbody tr:nth-child(even){background:#fafbfc}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.8rem}
+pre{background:#11161c;color:#d7e0ea;padding:14px;overflow-x:auto;border-radius:6px;white-space:pre}
+.note{background:#fff8e1;border-left:4px solid #e0a800;padding:10px 14px;margin:14px 0;font-size:.92rem}
+</style></head><body><main>
+<h1>Agentic network steering: benchmark with the swarm client inside the cluster</h1>
+<p class="meta">Generated (UTC) 2026-12-10T17:44:53Z &middot; 3 interleaved rounds &middot; kind cluster <code>agentic-steering-v2</code> &middot; Linux 7.1.6 x86_64</p>
+<h2>What was measured</h2>
+<p>The swarm driver ran in Pod <code>swarm-client-5878bbcc89-zhmkf</code> on Node <code>agentic-steering-v2-worker</code> and sent every request to <code>http://agent-gateway-istio.agent-swarm.svc.cluster.local</code>, the ClusterIP Service of the Envoy gateway proxy. Two routes share that gateway and the same three <code>llm-d-inference-sim</code> replicas: the Envoy default route (LEAST_REQUEST over a Kubernetes Service) and the steered route (InferencePool with the llm-d Endpoint Picker). Within each round both routes run back to back under the same background load, and the order alternates between rounds.</p>
+<p class="meta">Versions: {&quot;cilium&quot;: &quot;1.20.5&quot;, &quot;gateway_api&quot;: &quot;v1.7.0&quot;, &quot;gaie&quot;: &quot;v1.6.2&quot;, &quot;istio_gateway&quot;: &quot;1.30.9&quot;, &quot;llmd_router&quot;: &quot;v1.1.0&quot;, &quot;llmd_inference_sim&quot;: &quot;v1.1.0&quot;}<br>Simulator settings: {&quot;max_num_seqs&quot;: 4, &quot;kv_cache_size_blocks&quot;: 256, &quot;block_size_tokens&quot;: 16, &quot;max_model_len&quot;: 4096, &quot;prefill_overhead_ms&quot;: 30, &quot;prefill_time_per_token_ms&quot;: 0.8, &quot;inter_token_latency_ms&quot;: 10, &quot;time_factor_under_load&quot;: 2.5}</p>
+<div class="note"><strong>Scope.</strong> This is a simulator on a two-Node kind cluster with synthetic prompts. The figures compare the two routes with each other on this machine; they are not capacity or production latency figures. No figure here measures the latency contribution of the eBPF layer.</div>
+<h2>1. Fanout bursts on the default routes (timeouts.request 120s)</h2>
+<p>All rounds pooled. Latency is measured in the swarm client Pod, in milliseconds, over HTTP 200 responses. A threshold breach is a response slower than 1500 ms or any non-200 response.</p>
+<table><thead><tr><th>Scenario</th><th>Route</th><th>Requests</th><th>HTTP status</th><th>p50 ms</th><th>p90 ms</th><th>p99 ms</th><th>Threshold breaches</th><th>Served by sim-0 / sim-1 / sim-2</th><th>Share on saturated replicas</th></tr></thead><tbody><tr><td>Balanced fanout</td><td>Envoy default (LEAST_REQUEST)</td><td>72</td><td>200: 72</td><td>235.5</td><td>513.7</td><td>563.7</td><td>0</td><td>26 / 23 / 23</td><td>no replica saturated</td></tr><tr><td>Balanced fanout</td><td>Steered (InferencePool + EPP)</td><td>72</td><td>200: 72</td><td>236.2</td><td>454.1</td><td>540.4</td><td>0</td><td>21 / 26 / 25</td><td>no replica saturated</td></tr><tr><td>One saturated replica</td><td>Envoy default (LEAST_REQUEST)</td><td>72</td><td>200: 72</td><td>234.5</td><td>3873.9</td><td>5171.8</td><td>12</td><td>12 / 29 / 31</td><td>12/72 (16.7%)</td></tr><tr><td>One saturated replica</td><td>Steered (InferencePool + EPP)</td><td>72</td><td>200: 72</td><td>294.9</td><td>582.8</td><td>611.4</td><td>0</td><td>0 / 39 / 33</td><td>0/72 (0.0%)</td></tr><tr><td>Two saturated replicas</td><td>Envoy default (LEAST_REQUEST)</td><td>72</td><td>200: 72</td><td>303.1</td><td>4160.8</td><td>4650.1</td><td>29</td><td>14 / 17 / 41</td><td>31/72 (43.1%)</td></tr><tr><td>Two saturated replicas</td><td>Steered (InferencePool + EPP)</td><td>72</td><td>200: 72</td><td>481.9</td><td>856.4</td><td>1027.7</td><td>0</td><td>0 / 0 / 72</td><td>0/72 (0.0%)</td></tr></tbody></table>
+<h2>2. One saturated replica, round by round</h2>
+<p>The same scenario split by round, to show the spread inside this run. Each cell covers 24 requests, so p99 is close to the slowest request of the round.</p>
+<table><thead><tr><th>Round</th><th>Route</th><th>Requests</th><th>HTTP status</th><th>p50 ms</th><th>p99 ms</th><th>Threshold breaches</th><th>Requests served by the saturated replica</th></tr></thead><tbody><tr><td>1</td><td>Envoy default (LEAST_REQUEST)</td><td>24</td><td>200: 24</td><td>248.7</td><td>4614.5</td><td>3</td><td>3</td></tr><tr><td>1</td><td>Steered (InferencePool + EPP)</td><td>24</td><td>200: 24</td><td>324.1</td><td>613.1</td><td>0</td><td>0</td></tr><tr><td>2</td><td>Envoy default (LEAST_REQUEST)</td><td>24</td><td>200: 24</td><td>226.0</td><td>5239.0</td><td>5</td><td>5</td></tr><tr><td>2</td><td>Steered (InferencePool + EPP)</td><td>24</td><td>200: 24</td><td>320.2</td><td>590.1</td><td>0</td><td>0</td></tr><tr><td>3</td><td>Envoy default (LEAST_REQUEST)</td><td>24</td><td>200: 24</td><td>232.7</td><td>4394.6</td><td>4</td><td>4</td></tr><tr><td>3</td><td>Steered (InferencePool + EPP)</td><td>24</td><td>200: 24</td><td>210.1</td><td>556.9</td><td>0</td><td>0</td></tr></tbody></table>
+<h2>3. Three-stage agent pipelines on the default routes, one saturated replica</h2>
+<p>Planner, then three parallel workers, then a synthesizer (five requests per pipeline). vllm-sim-0 is saturated. A threshold breach is a pipeline slower than 3000 ms or with any non-200 response.</p>
+<table><thead><tr><th>Route</th><th>Pipelines with all calls HTTP 200</th><th>p50 ms</th><th>p90 ms</th><th>p99 ms</th><th>Threshold breaches</th><th>Calls served by the saturated replica</th></tr></thead><tbody><tr><td>Envoy default (LEAST_REQUEST)</td><td>36/36</td><td>4549.7</td><td>8752.1</td><td>9643.7</td><td>24</td><td>35/180 (19.4%)</td></tr><tr><td>Steered (InferencePool + EPP)</td><td>36/36</td><td>698.0</td><td>939.5</td><td>1063.7</td><td>0</td><td>0/180 (0.0%)</td></tr></tbody></table>
+<h2>4. Fanout bursts on the deadline routes (timeouts.request 2s on both), one saturated replica</h2>
+<p>Same burst as the one-saturated-replica scenario, sent to the deadline hostnames. Envoy answers HTTP 504 when the route timeout expires. A 504 response carries no replica name, so the last column counts HTTP 200 responses only. Latency percentiles also cover HTTP 200 responses only.</p>
+<table><thead><tr><th>Route</th><th>Requests</th><th>HTTP status</th><th>Failed requests</th><th>p50 ms</th><th>p90 ms</th><th>p99 ms</th><th>HTTP 200 served by sim-0 / sim-1 / sim-2</th></tr></thead><tbody><tr><td>Envoy default (LEAST_REQUEST)</td><td>72</td><td>200: 55, 504: 17</td><td>17/72 (23.6%)</td><td>187.4</td><td>381.1</td><td>490.4</td><td>0 / 23 / 32</td></tr><tr><td>Steered (InferencePool + EPP)</td><td>72</td><td>200: 72</td><td>0/72 (0.0%)</td><td>272.4</td><td>545.3</td><td>655.4</td><td>0 / 36 / 36</td></tr></tbody></table>
+<h2>5. Three-stage agent pipelines on the deadline routes (timeouts.request 2s), one saturated replica</h2>
+<p>Each call is attempted at most 2 times. A pipeline stalls when a call still fails after its last attempt; later stages are then not started. A pipeline without failures makes five HTTP attempts. Latency covers completed pipelines.</p>
+<table><thead><tr><th>Route</th><th>Pipelines</th><th>Completed</th><th>Stalled</th><th>Stalled at stage</th><th>HTTP attempts</th><th>Of which retries</th><th>HTTP status of attempts</th><th>p50 ms (completed)</th><th>p99 ms (completed)</th></tr></thead><tbody><tr><td>Envoy default (LEAST_REQUEST)</td><td>36</td><td>29</td><td>7</td><td>fanout: 6, synthesizer: 1</td><td>213</td><td>39</td><td>200: 167, 504: 46</td><td>2461.3</td><td>6416.6</td></tr><tr><td>Steered (InferencePool + EPP)</td><td>36</td><td>36</td><td>0</td><td>-</td><td>180</td><td>0</td><td>200: 180</td><td>719.6</td><td>1139.6</td></tr></tbody></table>
+<h2>6. Context-window scenario: prompts longer than one replica&#x27;s context window</h2>
+<p>A second pool with two replicas of different context windows (--max-model-len 1024 and 8192). Long prompts fit only the 8192-token replica; short prompts fit both. The static route balances over a Kubernetes Service; the steered route uses a second Endpoint Picker with the context-length-aware plugin, which compares the request&#x27;s estimated token count with the range each Pod declares in a label. Example body of a failed request: {&quot;error&quot;:{&quot;message&quot;:&quot;This model&#x27;s maximum context length is 1024 tokens. However, you requested 3110 tokens in the messages. Please reduce the length of the messages&quot;,&quot;type&quot;:&quot;BadRequestError&quot;,&quot;param&quot;:</p>
+<table><thead><tr><th>Route</th><th>Prompt</th><th>Requests</th><th>HTTP status</th><th>Failed requests</th><th>HTTP 200 served by</th></tr></thead><tbody><tr><td>Envoy default (LEAST_REQUEST)</td><td>long</td><td>36</td><td>200: 12, 400: 24</td><td>24/36 (66.7%)</td><td>ctx-sim-large-7c5cb7cc7b-hrnrf: 12</td></tr><tr><td>Envoy default (LEAST_REQUEST)</td><td>short</td><td>36</td><td>200: 36</td><td>0/36 (0.0%)</td><td>ctx-sim-large-7c5cb7cc7b-hrnrf: 9, ctx-sim-small-dd9f5b7b4-hcdxf: 27</td></tr><tr><td>Steered (InferencePool + EPP)</td><td>long</td><td>36</td><td>200: 36</td><td>0/36 (0.0%)</td><td>ctx-sim-large-7c5cb7cc7b-hrnrf: 36</td></tr><tr><td>Steered (InferencePool + EPP)</td><td>short</td><td>36</td><td>200: 36</td><td>0/36 (0.0%)</td><td>ctx-sim-small-dd9f5b7b4-hcdxf: 36</td></tr></tbody></table>
+<h2>7. Container memory (resident set size, MiB), one snapshot after the run</h2>
+<p>Read with crictl stats on the kind Nodes. Envoy sidecar containers in agent-swarm outside the gateway Pod: 0. The sidecar Pod in sidecar-compare receives no benchmark traffic, so its figure is an idle value.</p>
+<table><thead><tr><th>Container group</th><th>Containers</th><th>Mean RSS MiB</th></tr></thead><tbody><tr><td>Cilium agent, one per Node</td><td>2</td><td>159.7</td></tr><tr><td>Shared Envoy gateway proxy, one Pod</td><td>1</td><td>36.8</td></tr><tr><td>Model container next to the sidecar, sidecar-compare</td><td>1</td><td>13.1</td></tr><tr><td>Shared Endpoint Picker (EPP), one Pod</td><td>1</td><td>28.9</td></tr><tr><td>Swarm client container, sidecarless, agent-swarm</td><td>1</td><td>5.5</td></tr><tr><td>Model container, sidecarless, per Pod, agent-swarm</td><td>3</td><td>24.4</td></tr><tr><td>Envoy sidecar container (istio-proxy), per Pod, sidecar-compare</td><td>1</td><td>33.3</td></tr></tbody></table>
+<h2>8. eBPF path evidence for the swarm client's connections</h2>
+<p>Output of <code>./demo/check-ebpf-incluster.sh</code> on the same cluster, saved as <code>ebpf-evidence.txt</code> next to this report.</p>
+<pre>=== 1. Who talks to whom ===
+Captured (UTC):        2026-12-10T17:52:01Z
+Cluster:               agentic-steering-v2
+Swarm client Pod:      agent-swarm/swarm-client-5878bbcc89-zhmkf  IP 10.244.1.127  Node agentic-steering-v2-worker
+Gateway proxy Pod:     agent-swarm/agent-gateway-istio-6b6bcdb9-xqtvj  IP 10.244.1.153  Node agentic-steering-v2-worker
+Gateway Service:       agent-swarm/agent-gateway-istio  ClusterIP 10.96.251.193:80
+Cilium agent queried:  kube-system/cilium-5w9rc (the agent on the swarm client&#x27;s Node)
+Containers in the swarm client Pod: agent (init containers: )
+
+=== 2. No kube-proxy; Cilium status on Node agentic-steering-v2-worker ===
+kube-proxy Pods: 0
+KubeProxyReplacement:   True   [eth0    172.18.0.7 fc00:f853:ccd:e793::7 fe80::f42e:cff:fea0:7d34 (Direct Routing)]
+Cilium:                 Ok   1.20.5 (v1.20.5-15012141)
+Routing:                Network: Tunnel [vxlan]   Host: BPF
+Masquerading:           BPF   [eth0]   10.244.1.0/24  [IPv4: Enabled, IPv6: Disabled]
+  Socket LB:            Enabled
+  Socket LB Tracing:    Enabled
+  Socket LB Coverage:   Full
+MonitorAggregationLevel           : None
+
+=== 3. Socket-LB programs attached to the cgroup root (connect-time translation hooks) ===
+60763    cgroup_inet4_connect multi             cil_sock4_connect                
+60754    cgroup_inet4_getpeername multi             cil_sock4_getpeername                
+60764    cgroup_udp4_sendmsg multi             cil_sock4_sendmsg                
+
+=== 4. eBPF load-balancing map entry of the gateway Service (frontend -&gt; backend) ===
+10.96.251.193:80/TCP (1)      10.244.1.153:80/TCP (25) (1)                                  
+10.96.251.193:80/TCP (0)      0.0.0.0:0 (25) (0) [ClusterIP, non-routable]                  
+
+=== 5. Four requests from the swarm client Pod through the gateway Service ===
+(The peer address stays the ClusterIP because Cilium&#x27;s getpeername hook translates it back.)
+Host=static.swarm.local   HTTP 200  socket 10.244.1.127:52888 -&gt; 10.96.251.193:80  served by vllm-sim-2
+Host=steered.swarm.local  HTTP 200  socket 10.244.1.127:52900 -&gt; 10.96.251.193:80  served by vllm-sim-0
+Host=static.swarm.local   HTTP 200  socket 10.244.1.127:52906 -&gt; 10.96.251.193:80  served by vllm-sim-1
+Host=steered.swarm.local  HTTP 200  socket 10.244.1.127:52914 -&gt; 10.96.251.193:80  served by vllm-sim-0
+
+=== 6a. Socket-LB translation events, numeric (cilium-dbg monitor -v -t trace-sock, TCP port 80) ===
+pre-xlate-fwd = destination before translation (ClusterIP 10.96.251.193); post-xlate-fwd = after (gateway Pod IP 10.244.1.153).
+CPU 07: [pre-xlate-fwd] cgroup_id: 404606738 sock_cookie: 5137926, dst [10.96.251.193]:80 tcp 
+CPU 07: [post-xlate-fwd] cgroup_id: 404606738 sock_cookie: 5137926, dst [10.244.1.153]:80 tcp 
+CPU 05: [pre-xlate-fwd] cgroup_id: 404606738 sock_cookie: 5145742, dst [10.96.251.193]:80 tcp 
+CPU 05: [post-xlate-fwd] cgroup_id: 404606738 sock_cookie: 5145742, dst [10.244.1.153]:80 tcp 
+CPU 07: [pre-xlate-fwd] cgroup_id: 404606738 sock_cookie: 5137928, dst [10.96.251.193]:80 tcp 
+CPU 07: [post-xlate-fwd] cgroup_id: 404606738 sock_cookie: 5137928, dst [10.244.1.153]:80 tcp 
+CPU 07: [pre-xlate-fwd] cgroup_id: 404606738 sock_cookie: 5137930, dst [10.96.251.193]:80 tcp 
+CPU 07: [post-xlate-fwd] cgroup_id: 404606738 sock_cookie: 5137930, dst [10.244.1.153]:80 tcp 
+
+=== 6b. The same events with Pod and Service names (hubble observe --type trace-sock) ===
+Dec 10 17:52:07.196: agent-swarm/swarm-client-5878bbcc89-zhmkf (ID:13363) &lt;&gt; agent-swarm/agent-gateway-istio:80 (world) pre-xlate-fwd TRACED (TCP)
+Dec 10 17:52:07.196: agent-swarm/swarm-client-5878bbcc89-zhmkf (ID:13363) &lt;&gt; agent-swarm/agent-gateway-istio-6b6bcdb9-xqtvj:80 (ID:37851) post-xlate-fwd TRANSLATED (TCP)
+Dec 10 17:52:07.196: agent-swarm/swarm-client-5878bbcc89-zhmkf:52888 (ID:13363) &lt;&gt; agent-swarm/agent-gateway-istio-6b6bcdb9-xqtvj (ID:37851) pre-xlate-rev TRACED (TCP)
+Dec 10 17:52:07.264: agent-swarm/swarm-client-5878bbcc89-zhmkf (ID:13363) &lt;&gt; agent-swarm/agent-gateway-istio:80 (world) pre-xlate-fwd TRACED (TCP)
+Dec 10 17:52:07.264: agent-swarm/swarm-client-5878bbcc89-zhmkf (ID:13363) &lt;&gt; agent-swarm/agent-gateway-istio-6b6bcdb9-xqtvj:80 (ID:37851) post-xlate-fwd TRANSLATED (TCP)
+Dec 10 17:52:07.265: agent-swarm/swarm-client-5878bbcc89-zhmkf:52900 (ID:13363) &lt;&gt; agent-swarm/agent-gateway-istio-6b6bcdb9-xqtvj (ID:37851) pre-xlate-rev TRACED (TCP)
+Dec 10 17:52:07.320: agent-swarm/swarm-client-5878bbcc89-zhmkf (ID:13363) &lt;&gt; agent-swarm/agent-gateway-istio:80 (world) pre-xlate-fwd TRACED (TCP)
+Dec 10 17:52:07.320: agent-swarm/swarm-client-5878bbcc89-zhmkf (ID:13363) &lt;&gt; agent-swarm/agent-gateway-istio-6b6bcdb9-xqtvj:80 (ID:37851) post-xlate-fwd TRANSLATED (TCP)
+Dec 10 17:52:07.320: agent-swarm/swarm-client-5878bbcc89-zhmkf:52906 (ID:13363) &lt;&gt; agent-swarm/agent-gateway-istio-6b6bcdb9-xqtvj (ID:37851) pre-xlate-rev TRACED (TCP)
+Dec 10 17:52:07.400: agent-swarm/swarm-client-5878bbcc89-zhmkf:52914 (ID:13363) &lt;&gt; agent-swarm/agent-gateway-istio-6b6bcdb9-xqtvj (ID:37851) pre-xlate-rev TRACED (TCP)
+Dec 10 17:52:07.400: agent-swarm/swarm-client-5878bbcc89-zhmkf (ID:13363) &lt;&gt; agent-swarm/agent-gateway-istio:80 (world) pre-xlate-fwd TRACED (TCP)
+Dec 10 17:52:07.400: agent-swarm/swarm-client-5878bbcc89-zhmkf (ID:13363) &lt;&gt; agent-swarm/agent-gateway-istio-6b6bcdb9-xqtvj:80 (ID:37851) post-xlate-fwd TRANSLATED (TCP)
+
+=== 7. Hubble packet flows from the swarm client to the gateway Pod (last 12) ===
+Dec 10 17:52:07.400: agent-swarm/swarm-client-5878bbcc89-zhmkf:52914 (ID:13363) &lt;&gt; agent-swarm/agent-gateway-istio-6b6bcdb9-xqtvj:80 (ID:37851) from-endpoint FORWARDED (TCP Flags: ACK)
+Dec 10 17:52:07.400: agent-swarm/swarm-client-5878bbcc89-zhmkf:52914 (ID:13363) -&gt; agent-swarm/agent-gateway-istio-6b6bcdb9-xqtvj:80 (ID:37851) to-endpoint FORWARDED (TCP Flags: ACK)
+Dec 10 17:52:07.400: agent-swarm/swarm-client-5878bbcc89-zhmkf:52914 (ID:13363) &lt;&gt; agent-swarm/agent-gateway-istio-6b6bcdb9-xqtvj:80 (ID:37851) from-endpoint FORWARDED (TCP Flags: ACK, PSH)
+Dec 10 17:52:07.400: agent-swarm/swarm-client-5878bbcc89-zhmkf:52914 (ID:13363) -&gt; agent-swarm/agent-gateway-istio-6b6bcdb9-xqtvj:80 (ID:37851) to-endpoint FORWARDED (TCP Flags: ACK, PSH)
+Dec 10 17:52:07.400: agent-swarm/swarm-client-5878bbcc89-zhmkf:52914 (ID:13363) &lt;&gt; agent-swarm/agent-gateway-istio-6b6bcdb9-xqtvj:80 (ID:37851) from-endpoint FORWARDED (TCP Flags: ACK, PSH)
+Dec 10 17:52:07.400: agent-swarm/swarm-client-5878bbcc89-zhmkf:52914 (ID:13363) -&gt; agent-swarm/agent-gateway-istio-6b6bcdb9-xqtvj:80 (ID:37851) to-endpoint FORWARDED (TCP Flags: ACK, PSH)
+Dec 10 17:52:07.446: agent-swarm/swarm-client-5878bbcc89-zhmkf:52914 (ID:13363) &lt;&gt; agent-swarm/agent-gateway-istio-6b6bcdb9-xqtvj:80 (ID:37851) from-endpoint FORWARDED (TCP Flags: ACK)
+Dec 10 17:52:07.446: agent-swarm/swarm-client-5878bbcc89-zhmkf:52914 (ID:13363) -&gt; agent-swarm/agent-gateway-istio-6b6bcdb9-xqtvj:80 (ID:37851) to-endpoint FORWARDED (TCP Flags: ACK)
+Dec 10 17:52:07.446: agent-swarm/swarm-client-5878bbcc89-zhmkf:52914 (ID:13363) &lt;&gt; agent-swarm/agent-gateway-istio-6b6bcdb9-xqtvj:80 (ID:37851) from-endpoint FORWARDED (TCP Flags: ACK, FIN)
+Dec 10 17:52:07.446: agent-swarm/swarm-client-5878bbcc89-zhmkf:52914 (ID:13363) -&gt; agent-swarm/agent-gateway-istio-6b6bcdb9-xqtvj:80 (ID:37851) to-endpoint FORWARDED (TCP Flags: ACK, FIN)
+Dec 10 17:52:07.446: agent-swarm/swarm-client-5878bbcc89-zhmkf:52914 (ID:13363) &lt;&gt; agent-swarm/agent-gateway-istio-6b6bcdb9-xqtvj:80 (ID:37851) from-endpoint FORWARDED (TCP Flags: ACK)
+Dec 10 17:52:07.446: agent-swarm/swarm-client-5878bbcc89-zhmkf:52914 (ID:13363) -&gt; agent-swarm/agent-gateway-istio-6b6bcdb9-xqtvj:80 (ID:37851) to-endpoint FORWARDED (TCP Flags: ACK)
+Hubble:                  Ok              Current/Max Flows: 4095/4095 (100.00%), Flows/s: 751.64   Metrics: Ok
+
+=== 8. Connection-tracking entries created for the swarm client ===
+Entries from 10.244.1.127 to the gateway Pod IP 10.244.1.153:80:      1550
+Entries from 10.244.1.127 to the Service ClusterIP 10.96.251.193:80: 0
+(Zero ClusterIP entries is what connect-time translation produces: no packet addressed to the ClusterIP reaches the packet path.)
+
+=== 9. Request to the sidecar-injected comparison Pod (inbound through its Envoy sidecar) ===
+POD                                 READY   CONTAINERS   INIT                     RESTARTS
+vllm-sim-sidecar-7dbb996db6-mprcf   true    vllm-sim     istio-init,istio-proxy   0
+HTTP 200  server=istio-envoy  x-envoy-upstream-service-time=0  x-envoy-decorator-operation=:0/*
+</pre>
+<h2>9. Notes and limits</h2>
+<pre>NOTES AND LIMITS FOR THIS DATASET
+=================================
+
+Source citations name the file and line in the upstream repository at the pinned tag:
+cilium v1.20.5, llm-d-router v1.1.0, llm-d-inference-sim v1.1.0.
+
+1. Where the traffic runs
+-------------------------
+- The swarm driver ran in the swarm-client Pod (one container, no sidecar; namespace
+  label istio-injection=disabled) on the worker Node. The gateway proxy Pod, the Endpoint
+  Picker and the three simulator Pods ran on the same Node (pod-placement.txt).
+- The driver called the gateway through its ClusterIP Service. ebpf-evidence.txt shows,
+  for connections opened while it was captured, the Cilium socket-LB events
+  &quot;pre-xlate-fwd&quot; (destination = ClusterIP) and &quot;post-xlate-fwd&quot; (destination = gateway
+  Pod IP), and no connection-tracking entry addressed to the ClusterIP.
+- The saturating background load is sent from the same Pod directly to simulator Pod
+  addresses (headless Service names). It stands for other tenants of a replica and does
+  not pass through the gateway.
+
+2. What the eBPF evidence does and does not show
+------------------------------------------------
+- Shown: kube-proxy is absent; Cilium reports &quot;KubeProxyReplacement: True&quot;,
+  &quot;Socket LB: Enabled&quot;, &quot;Socket LB Coverage: Full&quot;, &quot;Routing: ... Host: BPF&quot; and
+  &quot;Masquerading: BPF&quot;; the cgroup programs cil_sock4_connect and cil_sock4_getpeername
+  are attached; the swarm client&#x27;s connect() calls to the gateway Service are
+  translated to the gateway Pod address at the socket.
+- Not shown: any latency figure for the eBPF layer. Nothing in this dataset isolates
+  the cost or the saving of socket LB or of eBPF host routing.
+- Not present in Cilium v1.20.5: a sockmap or sockops program that redirects data
+  between two local sockets and bypasses the TCP/IP stack. A case-insensitive search
+  for &quot;sockops&quot;, &quot;sock_ops&quot;, &quot;sockmap&quot; and &quot;sk_msg&quot; in Documentation/, bpf/, pkg/option/,
+  daemon/ and install/ matches only the kernel header bpf/include/linux/bpf.h. Socket LB
+  is a different mechanism: it rewrites the destination address once, at connect()
+  time; the packets of the connection still traverse the TCP/IP stack.
+- eBPF host routing and Istio: Documentation/operations/performance/tuning.rst line 190
+  states &quot;BPF Host Routing is incompatible with Istio (see :gh-issue:`36022` for
+  details).&quot; Issue 36022 is titled &quot;Incompatibility between Istio ambient mode readiness
+  probes and Cilium eBPF Routing&quot;. This cluster runs Istio only as a gateway controller,
+  plus one sidecar-injected comparison Pod; it does not run ambient mode. Observed with
+  &quot;Host: BPF&quot;: the gateway Pod stayed Ready, every request of the main benchmark on the
+  default routes returned HTTP 200, and a request to the sidecar-injected Pod returned
+  HTTP 200 with &quot;server: istio-envoy&quot; (ebpf-evidence.txt, section 9). This is an
+  observation on this cluster, not a statement that the combination is supported.
+- Why socket-LB events can appear to be missing: (a) bpf/lib/trace_sock.h lines 94-157:
+  with monitor aggregation enabled (chart default &quot;medium&quot;) only connect-initiated
+  events are emitted and they are rate-limited to one per aggregation interval, so this
+  cluster sets bpf.monitorAggregation=none; (b) &quot;cilium-dbg monitor -t trace-sock&quot;
+  printed no events here without &quot;-v&quot;; (c) a client outside the cluster that enters
+  through a NodePort opens no socket inside a Pod, so there is nothing to translate.
+
+3. Deadline scenarios
+---------------------
+- Mechanism: HTTPRoute timeouts.request, identical (2s) on the static and the steered
+  deadline route (manifests/gateway/httproute-deadline.yaml). A route timeout is
+  enforced by the gateway for every caller and Envoy answers HTTP 504, which can be
+  counted per route; a client-side deadline would only surface as a client exception.
+- Value: the simulator&#x27;s timings are compressed. On idle replicas the swarm requests
+  of this run took about 0.2 s to 0.6 s (balanced scenario, p50 to p99), and the lab
+  threshold for one request is 1.5 s. 2s is above that and below the wait behind the
+  full queue of the saturated replica (about 4 s to 5 s at p99 on the static route).
+  It is a lab-scale value, not a production recommendation.
+- Pipelines: every call is attempted at most twice. A pipeline is counted as stalled
+  when a call fails on both attempts; its later stages are not started. Retries are
+  extra requests, visible as &quot;HTTP attempts&quot; above five per pipeline.
+- The default routes keep timeouts.request: 120s; on them every request of this run
+  returned HTTP 200 and the damage shows as latency only.
+
+4. Queue depth and context saturation: what the Endpoint Picker reads
+---------------------------------------------------------------------
+- The main pool uses the chart default plugins (observed in ConfigMap
+  agent-model-pool-epp): queue-scorer (weight 2), kv-cache-utilization-scorer
+  (weight 2), prefix-cache-scorer (weight 3). The same defaults are in
+  llm-d-router pkg/epp/config/loader/defaults.go lines 51-54.
+- Metric names scraped from each replica (llm-d-router
+  pkg/epp/framework/plugins/datalayer/extractor/metrics/factories.go lines 121-127):
+  vllm:num_requests_waiting, vllm:num_requests_running, vllm:kv_cache_usage_perc.
+- queue-scorer: min-max normalised waiting-queue size
+  (.../scheduling/scorer/queuedepth/queue.go lines 110-115).
+- kv-cache-utilization-scorer: score = 1 - KV-cache usage
+  (.../scheduling/scorer/kvcacheutilization/kvcache_utilization.go line 93).
+- In the simulator, vllm:kv_cache_usage_perc = used blocks / --kv-cache-size
+  (llm-d-inference-sim pkg/kvcache/block_cache.go lines 318 and 362), and blocks are
+  built from the prompt tokens of the requests in progress (pkg/kvcache/kv_cache.go
+  line 107). In this lab it is therefore the share of the 256-block KV cache held by
+  the prompts currently being served: a live memory-occupancy signal, not a comparison
+  of one request with the model&#x27;s context window.
+- The default Endpoint Picker configuration contains no plugin that looks at the
+  context window. In scenarios 1 to 5, &quot;context saturation&quot; is represented by
+  vllm:kv_cache_usage_perc (together with queue depth).
+
+5. Context-window scenario
+--------------------------
+- The simulator enforces --max-model-len on the prompt: a request is rejected with
+  HTTP 400 when prompt tokens + 1 exceed it (llm-d-inference-sim
+  pkg/common/utils.go lines 45-49 and pkg/endpoint/request.go lines 239-244). The
+  rejection changes no load metric that the default scorers read.
+- llm-d-router v1.1.0 ships a plugin of type &quot;context-length-aware&quot;
+  (.../scheduling/scorer/contextlengthaware/context_length_aware.go lines 39-42). It
+  compares the request&#x27;s token count with a &quot;min-max&quot; range that each Pod declares in
+  the label llm-d.ai/context-length-range, and with enableFiltering it removes Pods
+  whose range does not contain the request (same file, lines 206-221; README.md lines
+  18-28). It is not part of the default configuration.
+- The scenario uses a second pool (manifests/context-window/): replicas with
+  --max-model-len 1024 and 8192, labelled &quot;0-1024&quot; and &quot;0-8192&quot;, and a second Endpoint
+  Picker with that plugin and enableFiltering: true. Long prompts were counted by the
+  simulator as 3110 tokens (the 400 response says so); short prompts fit both.
+- What this shows: a load balancer that does not look at the request sends oversized
+  prompts to a replica that must reject them, and a router that knows prompt length
+  and each replica&#x27;s window does not. What it does not show: detection of a live,
+  changing saturation level. The ranges are static labels, and the token count is the
+  Endpoint Picker&#x27;s built-in estimate (README.md lines 124-127: &quot;approximates 4 bytes
+  per token&quot;), which can differ from the model server&#x27;s count near a boundary.
+
+6. General limits
+-----------------
+- One machine, one two-Node kind cluster, simulators instead of model servers,
+  synthetic prompts, one run of three rounds (72 requests per route and scenario,
+  36 pipelines per route). p99 over 72 samples is close to the slowest request.
+- The memory figures are one snapshot; the sidecar Pod is idle, so its figure is a
+  lower bound for a sidecar that carries traffic.
+- With bpf.monitorAggregation=none every packet produces a trace event (Hubble reported
+  about 750 flows per second and a full 4095-flow ring buffer while the evidence was
+  captured), so Hubble only reaches back a few seconds on this cluster. The default lab
+  cluster keeps the chart default (medium). The effect of this setting on the measured
+  latencies was not measured.
+
+7. Host condition during the run
+--------------------------------
+- The workstation ran four kind clusters and was at its inotify instance limit
+  (fs.inotify.max_user_instances = 256). containerd on the Nodes of this cluster logged
+  &quot;failed to watch oom events ... failed to create inotify fd: too many open files&quot; for
+  23 containers and Pod sandboxes, among them the gateway proxy, the sidecar comparison
+  Pod, the swarm client and the context-window Pods. All Pods were Running with zero
+  restarts and served the run. Whether anything other than the out-of-memory event
+  watch of those containers was affected was not verified.
+</pre>
+</main></body></html>

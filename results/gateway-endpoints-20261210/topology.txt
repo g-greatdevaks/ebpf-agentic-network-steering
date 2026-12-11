@@ -1,0 +1,119 @@
+cluster=agentic-steering-v2
+timestamp_utc=2026-12-10T23:11:43Z
+gateway_cluster_ip=10.96.251.193
+gateway_pod_ip=10.244.1.111
+
+=== Pods ===
+NAME                                    READY   STATUS    RESTARTS   AGE   IP             NODE                         NOMINATED NODE   READINESS GATES
+catalog-bench-client-55b8987f5f-qt8qd   1/1     Running   0          8s    10.244.1.128   agentic-steering-v2-worker   <none>           <none>
+catalog-menu-5c6485c44c-r4pbf           1/1     Running   0          8s    10.244.1.53    agentic-steering-v2-worker   <none>           <none>
+catalog-product-59f7bb765-phkvj         1/1     Running   0          8s    10.244.1.199   agentic-steering-v2-worker   <none>           <none>
+catalog-root-5947d648b9-qhf85           1/1     Running   0          8s    10.244.1.136   agentic-steering-v2-worker   <none>           <none>
+
+=== HTTPRoute ===
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"gateway.networking.k8s.io/v1","kind":"HTTPRoute","metadata":{"annotations":{},"labels":{"app.kubernetes.io/component":"catalog-bench","app.kubernetes.io/part-of":"ebpf-agentic-network-steering"},"name":"catalog-endpoints-route","namespace":"agent-swarm"},"spec":{"hostnames":["catalog.swarm.local"],"parentRefs":[{"name":"agent-gateway"}],"rules":[{"backendRefs":[{"name":"catalog-menu-svc","port":8080}],"filters":[{"type":"URLRewrite","urlRewrite":{"path":{"replacePrefixMatch":"/echo","type":"ReplacePrefixMatch"}}},{"responseHeaderModifier":{"set":[{"name":"x-catalog-route","value":"catalog-menu-items"}]},"type":"ResponseHeaderModifier"}],"matches":[{"path":{"type":"PathPrefix","value":"/catalog/menu/items"}}]},{"backendRefs":[{"name":"catalog-product-svc","port":8080}],"filters":[{"type":"URLRewrite","urlRewrite":{"path":{"replacePrefixMatch":"/echo","type":"ReplacePrefixMatch"}}},{"responseHeaderModifier":{"set":[{"name":"x-catalog-route","value":"catalog-product"}]},"type":"ResponseHeaderModifier"}],"matches":[{"path":{"type":"PathPrefix","value":"/catalog/product"}}]},{"backendRefs":[{"name":"catalog-root-svc","port":8080}],"filters":[{"type":"URLRewrite","urlRewrite":{"path":{"replaceFullPath":"/echo","type":"ReplaceFullPath"}}},{"responseHeaderModifier":{"set":[{"name":"x-catalog-route","value":"catalog-root"}]},"type":"ResponseHeaderModifier"}],"matches":[{"path":{"type":"Exact","value":"/catalog"}}]}]}}
+  creationTimestamp: "2026-12-10T23:11:35Z"
+  generation: 1
+  labels:
+    app.kubernetes.io/component: catalog-bench
+    app.kubernetes.io/part-of: ebpf-agentic-network-steering
+  name: catalog-endpoints-route
+  namespace: agent-swarm
+  resourceVersion: "51486"
+  uid: 2aa98b4d-ab71-475f-bdbf-ba85b4588c70
+spec:
+  hostnames:
+  - catalog.swarm.local
+  parentRefs:
+  - group: gateway.networking.k8s.io
+    kind: Gateway
+    name: agent-gateway
+  rules:
+  - backendRefs:
+    - group: ""
+      kind: Service
+      name: catalog-menu-svc
+      port: 8080
+      weight: 1
+    filters:
+    - type: URLRewrite
+      urlRewrite:
+        path:
+          replacePrefixMatch: /echo
+          type: ReplacePrefixMatch
+    - responseHeaderModifier:
+        set:
+        - name: x-catalog-route
+          value: catalog-menu-items
+      type: ResponseHeaderModifier
+    matches:
+    - path:
+        type: PathPrefix
+        value: /catalog/menu/items
+  - backendRefs:
+    - group: ""
+      kind: Service
+      name: catalog-product-svc
+      port: 8080
+      weight: 1
+    filters:
+    - type: URLRewrite
+      urlRewrite:
+        path:
+          replacePrefixMatch: /echo
+          type: ReplacePrefixMatch
+    - responseHeaderModifier:
+        set:
+        - name: x-catalog-route
+          value: catalog-product
+      type: ResponseHeaderModifier
+    matches:
+    - path:
+        type: PathPrefix
+        value: /catalog/product
+  - backendRefs:
+    - group: ""
+      kind: Service
+      name: catalog-root-svc
+      port: 8080
+      weight: 1
+    filters:
+    - type: URLRewrite
+      urlRewrite:
+        path:
+          replaceFullPath: /echo
+          type: ReplaceFullPath
+    - responseHeaderModifier:
+        set:
+        - name: x-catalog-route
+          value: catalog-root
+      type: ResponseHeaderModifier
+    matches:
+    - path:
+        type: Exact
+        value: /catalog
+status:
+  parents:
+  - conditions:
+    - lastTransitionTime: "2026-12-10T23:11:35Z"
+      message: Route was valid
+      observedGeneration: 1
+      reason: Accepted
+      status: "True"
+      type: Accepted
+    - lastTransitionTime: "2026-12-10T23:11:35Z"
+      message: All references resolved
+      observedGeneration: 1
+      reason: ResolvedRefs
+      status: "True"
+      type: ResolvedRefs
+    controllerName: istio.io/gateway-controller
+    parentRef:
+      group: gateway.networking.k8s.io
+      kind: Gateway
+      name: agent-gateway

@@ -1,0 +1,66 @@
+# helm get values cilium (cluster agentic-steering-v2, captured 2026-12-10T17:48:56Z)
+USER-SUPPLIED VALUES:
+bpf:
+  masquerade: true
+  monitorAggregation: none
+hubble:
+  enabled: true
+  metrics:
+    enabled:
+    - dns
+    - drop
+    - tcp
+    - flow
+    - icmp
+    - httpV2:exemplars=true;labelsContext=source_ip,source_namespace,source_workload,destination_ip,destination_namespace,destination_workload,traffic_direction
+  relay:
+    enabled: true
+  ui:
+    enabled: true
+image:
+  pullPolicy: IfNotPresent
+ipam:
+  mode: kubernetes
+k8sServiceHost: 172.18.0.6
+k8sServicePort: 6443
+kubeProxyReplacement: true
+operator:
+  replicas: 1
+rollOutCiliumPods: true
+routingMode: tunnel
+socketLB:
+  enabled: true
+  hostNamespaceOnly: false
+tunnelProtocol: vxlan
+
+# cilium-dbg status --verbose (excerpt), agent on each Node
+## pod/cilium-5w9rc on agentic-steering-v2-worker
+KubeProxyReplacement:   True   [eth0    172.18.0.7 fc00:f853:ccd:e793::7 fe80::f42e:cff:fea0:7d34 (Direct Routing)]
+Host firewall:          Disabled
+Cilium:                 Ok   1.20.5 (v1.20.5-15012141)
+Routing:                Network: Tunnel [vxlan]   Host: BPF
+Attach Mode:            TCX
+Device Mode:            veth
+Masquerading:           BPF   [eth0]   10.244.1.0/24  [IPv4: Enabled, IPv6: Disabled]
+  Socket LB:            Enabled
+  Socket LB Tracing:    Enabled
+  Socket LB Coverage:   Full
+## pod/cilium-r6j7z on agentic-steering-v2-control-plane
+KubeProxyReplacement:   True   [eth0    172.18.0.6 fc00:f853:ccd:e793::6 fe80::5016:d1ff:fe19:2645 (Direct Routing)]
+Host firewall:          Disabled
+Cilium:                 Ok   1.20.5 (v1.20.5-15012141)
+Routing:                Network: Tunnel [vxlan]   Host: BPF
+Attach Mode:            TCX
+Device Mode:            veth
+Masquerading:           BPF   [eth0]   10.244.0.0/24  [IPv4: Enabled, IPv6: Disabled]
+  Socket LB:            Enabled
+  Socket LB Tracing:    Enabled
+  Socket LB Coverage:   Full
+
+# helm list -A
+NAME NAMESPACE APP VERSION
+agent-model-pool agent-swarm llm-d-router-gateway-v1.1.0 v1.1.0
+cilium kube-system cilium-1.20.5 1.20.5
+ctx-model-pool agent-swarm llm-d-router-gateway-v1.1.0 v1.1.0
+istio-base istio-system base-1.30.9 1.30.9
+istiod istio-system istiod-1.30.9 1.30.9

@@ -1,0 +1,32 @@
+{
+  "generated_utc": "2026-12-09T18:02:38Z",
+  "rounds": 3,
+  "cluster_name": "agentic-steering",
+  "kernel_release": "7.1.6",
+  "machine": "x86_64",
+  "cpu_count": 16,
+  "model_simulated": "Qwen/Qwen2.5-7B-Instruct",
+  "replicas": 3,
+  "versions": {
+    "cilium": "1.20.5",
+    "gateway_api": "v1.7.0",
+    "gaie": "v1.6.2",
+    "istio_gateway": "1.30.9",
+    "llmd_router": "v1.1.0",
+    "llmd_inference_sim": "v1.1.0"
+  },
+  "simulator_config": {
+    "max_num_seqs": 4,
+    "kv_cache_size_blocks": 256,
+    "block_size_tokens": 16,
+    "max_model_len": 4096,
+    "prefill_overhead_ms": 30,
+    "prefill_time_per_token_ms": 0.8,
+    "inter_token_latency_ms": 10,
+    "time_factor_under_load": 2.5
+  },
+  "sla_thresholds_ms": {
+    "single_request": 1500.0,
+    "three_stage_pipeline": 3000.0
+  }
+}

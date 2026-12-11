@@ -1,0 +1,85 @@
+=== 1. Who talks to whom ===
+Captured (UTC):        2026-12-10T17:52:01Z
+Cluster:               agentic-steering-v2
+Swarm client Pod:      agent-swarm/swarm-client-5878bbcc89-zhmkf  IP 10.244.1.127  Node agentic-steering-v2-worker
+Gateway proxy Pod:     agent-swarm/agent-gateway-istio-6b6bcdb9-xqtvj  IP 10.244.1.153  Node agentic-steering-v2-worker
+Gateway Service:       agent-swarm/agent-gateway-istio  ClusterIP 10.96.251.193:80
+Cilium agent queried:  kube-system/cilium-5w9rc (the agent on the swarm client's Node)
+Containers in the swarm client Pod: agent (init containers: )
+
+=== 2. No kube-proxy; Cilium status on Node agentic-steering-v2-worker ===
+kube-proxy Pods: 0
+KubeProxyReplacement:   True   [eth0    172.18.0.7 fc00:f853:ccd:e793::7 fe80::f42e:cff:fea0:7d34 (Direct Routing)]
+Cilium:                 Ok   1.20.5 (v1.20.5-15012141)
+Routing:                Network: Tunnel [vxlan]   Host: BPF
+Masquerading:           BPF   [eth0]   10.244.1.0/24  [IPv4: Enabled, IPv6: Disabled]
+  Socket LB:            Enabled
+  Socket LB Tracing:    Enabled
+  Socket LB Coverage:   Full
+MonitorAggregationLevel           : None
+
+=== 3. Socket-LB programs attached to the cgroup root (connect-time translation hooks) ===
+60763    cgroup_inet4_connect multi             cil_sock4_connect                
+60754    cgroup_inet4_getpeername multi             cil_sock4_getpeername                
+60764    cgroup_udp4_sendmsg multi             cil_sock4_sendmsg                
+
+=== 4. eBPF load-balancing map entry of the gateway Service (frontend -> backend) ===
+10.96.251.193:80/TCP (1)      10.244.1.153:80/TCP (25) (1)                                  
+10.96.251.193:80/TCP (0)      0.0.0.0:0 (25) (0) [ClusterIP, non-routable]                  
+
+=== 5. Four requests from the swarm client Pod through the gateway Service ===
+(The peer address stays the ClusterIP because Cilium's getpeername hook translates it back.)
+Host=static.swarm.local   HTTP 200  socket 10.244.1.127:52888 -> 10.96.251.193:80  served by vllm-sim-2
+Host=steered.swarm.local  HTTP 200  socket 10.244.1.127:52900 -> 10.96.251.193:80  served by vllm-sim-0
+Host=static.swarm.local   HTTP 200  socket 10.244.1.127:52906 -> 10.96.251.193:80  served by vllm-sim-1
+Host=steered.swarm.local  HTTP 200  socket 10.244.1.127:52914 -> 10.96.251.193:80  served by vllm-sim-0
+
+=== 6a. Socket-LB translation events, numeric (cilium-dbg monitor -v -t trace-sock, TCP port 80) ===
+pre-xlate-fwd = destination before translation (ClusterIP 10.96.251.193); post-xlate-fwd = after (gateway Pod IP 10.244.1.153).
+CPU 07: [pre-xlate-fwd] cgroup_id: 404606738 sock_cookie: 5137926, dst [10.96.251.193]:80 tcp 
+CPU 07: [post-xlate-fwd] cgroup_id: 404606738 sock_cookie: 5137926, dst [10.244.1.153]:80 tcp 
+CPU 05: [pre-xlate-fwd] cgroup_id: 404606738 sock_cookie: 5145742, dst [10.96.251.193]:80 tcp 
+CPU 05: [post-xlate-fwd] cgroup_id: 404606738 sock_cookie: 5145742, dst [10.244.1.153]:80 tcp 
+CPU 07: [pre-xlate-fwd] cgroup_id: 404606738 sock_cookie: 5137928, dst [10.96.251.193]:80 tcp 
+CPU 07: [post-xlate-fwd] cgroup_id: 404606738 sock_cookie: 5137928, dst [10.244.1.153]:80 tcp 
+CPU 07: [pre-xlate-fwd] cgroup_id: 404606738 sock_cookie: 5137930, dst [10.96.251.193]:80 tcp 
+CPU 07: [post-xlate-fwd] cgroup_id: 404606738 sock_cookie: 5137930, dst [10.244.1.153]:80 tcp 
+
+=== 6b. The same events with Pod and Service names (hubble observe --type trace-sock) ===
+Dec 10 17:52:07.196: agent-swarm/swarm-client-5878bbcc89-zhmkf (ID:13363) <> agent-swarm/agent-gateway-istio:80 (world) pre-xlate-fwd TRACED (TCP)
+Dec 10 17:52:07.196: agent-swarm/swarm-client-5878bbcc89-zhmkf (ID:13363) <> agent-swarm/agent-gateway-istio-6b6bcdb9-xqtvj:80 (ID:37851) post-xlate-fwd TRANSLATED (TCP)
+Dec 10 17:52:07.196: agent-swarm/swarm-client-5878bbcc89-zhmkf:52888 (ID:13363) <> agent-swarm/agent-gateway-istio-6b6bcdb9-xqtvj (ID:37851) pre-xlate-rev TRACED (TCP)
+Dec 10 17:52:07.264: agent-swarm/swarm-client-5878bbcc89-zhmkf (ID:13363) <> agent-swarm/agent-gateway-istio:80 (world) pre-xlate-fwd TRACED (TCP)
+Dec 10 17:52:07.264: agent-swarm/swarm-client-5878bbcc89-zhmkf (ID:13363) <> agent-swarm/agent-gateway-istio-6b6bcdb9-xqtvj:80 (ID:37851) post-xlate-fwd TRANSLATED (TCP)
+Dec 10 17:52:07.265: agent-swarm/swarm-client-5878bbcc89-zhmkf:52900 (ID:13363) <> agent-swarm/agent-gateway-istio-6b6bcdb9-xqtvj (ID:37851) pre-xlate-rev TRACED (TCP)
+Dec 10 17:52:07.320: agent-swarm/swarm-client-5878bbcc89-zhmkf (ID:13363) <> agent-swarm/agent-gateway-istio:80 (world) pre-xlate-fwd TRACED (TCP)
+Dec 10 17:52:07.320: agent-swarm/swarm-client-5878bbcc89-zhmkf (ID:13363) <> agent-swarm/agent-gateway-istio-6b6bcdb9-xqtvj:80 (ID:37851) post-xlate-fwd TRANSLATED (TCP)
+Dec 10 17:52:07.320: agent-swarm/swarm-client-5878bbcc89-zhmkf:52906 (ID:13363) <> agent-swarm/agent-gateway-istio-6b6bcdb9-xqtvj (ID:37851) pre-xlate-rev TRACED (TCP)
+Dec 10 17:52:07.400: agent-swarm/swarm-client-5878bbcc89-zhmkf:52914 (ID:13363) <> agent-swarm/agent-gateway-istio-6b6bcdb9-xqtvj (ID:37851) pre-xlate-rev TRACED (TCP)
+Dec 10 17:52:07.400: agent-swarm/swarm-client-5878bbcc89-zhmkf (ID:13363) <> agent-swarm/agent-gateway-istio:80 (world) pre-xlate-fwd TRACED (TCP)
+Dec 10 17:52:07.400: agent-swarm/swarm-client-5878bbcc89-zhmkf (ID:13363) <> agent-swarm/agent-gateway-istio-6b6bcdb9-xqtvj:80 (ID:37851) post-xlate-fwd TRANSLATED (TCP)
+
+=== 7. Hubble packet flows from the swarm client to the gateway Pod (last 12) ===
+Dec 10 17:52:07.400: agent-swarm/swarm-client-5878bbcc89-zhmkf:52914 (ID:13363) <> agent-swarm/agent-gateway-istio-6b6bcdb9-xqtvj:80 (ID:37851) from-endpoint FORWARDED (TCP Flags: ACK)
+Dec 10 17:52:07.400: agent-swarm/swarm-client-5878bbcc89-zhmkf:52914 (ID:13363) -> agent-swarm/agent-gateway-istio-6b6bcdb9-xqtvj:80 (ID:37851) to-endpoint FORWARDED (TCP Flags: ACK)
+Dec 10 17:52:07.400: agent-swarm/swarm-client-5878bbcc89-zhmkf:52914 (ID:13363) <> agent-swarm/agent-gateway-istio-6b6bcdb9-xqtvj:80 (ID:37851) from-endpoint FORWARDED (TCP Flags: ACK, PSH)
+Dec 10 17:52:07.400: agent-swarm/swarm-client-5878bbcc89-zhmkf:52914 (ID:13363) -> agent-swarm/agent-gateway-istio-6b6bcdb9-xqtvj:80 (ID:37851) to-endpoint FORWARDED (TCP Flags: ACK, PSH)
+Dec 10 17:52:07.400: agent-swarm/swarm-client-5878bbcc89-zhmkf:52914 (ID:13363) <> agent-swarm/agent-gateway-istio-6b6bcdb9-xqtvj:80 (ID:37851) from-endpoint FORWARDED (TCP Flags: ACK, PSH)
+Dec 10 17:52:07.400: agent-swarm/swarm-client-5878bbcc89-zhmkf:52914 (ID:13363) -> agent-swarm/agent-gateway-istio-6b6bcdb9-xqtvj:80 (ID:37851) to-endpoint FORWARDED (TCP Flags: ACK, PSH)
+Dec 10 17:52:07.446: agent-swarm/swarm-client-5878bbcc89-zhmkf:52914 (ID:13363) <> agent-swarm/agent-gateway-istio-6b6bcdb9-xqtvj:80 (ID:37851) from-endpoint FORWARDED (TCP Flags: ACK)
+Dec 10 17:52:07.446: agent-swarm/swarm-client-5878bbcc89-zhmkf:52914 (ID:13363) -> agent-swarm/agent-gateway-istio-6b6bcdb9-xqtvj:80 (ID:37851) to-endpoint FORWARDED (TCP Flags: ACK)
+Dec 10 17:52:07.446: agent-swarm/swarm-client-5878bbcc89-zhmkf:52914 (ID:13363) <> agent-swarm/agent-gateway-istio-6b6bcdb9-xqtvj:80 (ID:37851) from-endpoint FORWARDED (TCP Flags: ACK, FIN)
+Dec 10 17:52:07.446: agent-swarm/swarm-client-5878bbcc89-zhmkf:52914 (ID:13363) -> agent-swarm/agent-gateway-istio-6b6bcdb9-xqtvj:80 (ID:37851) to-endpoint FORWARDED (TCP Flags: ACK, FIN)
+Dec 10 17:52:07.446: agent-swarm/swarm-client-5878bbcc89-zhmkf:52914 (ID:13363) <> agent-swarm/agent-gateway-istio-6b6bcdb9-xqtvj:80 (ID:37851) from-endpoint FORWARDED (TCP Flags: ACK)
+Dec 10 17:52:07.446: agent-swarm/swarm-client-5878bbcc89-zhmkf:52914 (ID:13363) -> agent-swarm/agent-gateway-istio-6b6bcdb9-xqtvj:80 (ID:37851) to-endpoint FORWARDED (TCP Flags: ACK)
+Hubble:                  Ok              Current/Max Flows: 4095/4095 (100.00%), Flows/s: 751.64   Metrics: Ok
+
+=== 8. Connection-tracking entries created for the swarm client ===
+Entries from 10.244.1.127 to the gateway Pod IP 10.244.1.153:80:      1550
+Entries from 10.244.1.127 to the Service ClusterIP 10.96.251.193:80: 0
+(Zero ClusterIP entries is what connect-time translation produces: no packet addressed to the ClusterIP reaches the packet path.)
+
+=== 9. Request to the sidecar-injected comparison Pod (inbound through its Envoy sidecar) ===
+POD                                 READY   CONTAINERS   INIT                     RESTARTS
+vllm-sim-sidecar-7dbb996db6-mprcf   true    vllm-sim     istio-init,istio-proxy   0
+HTTP 200  server=istio-envoy  x-envoy-upstream-service-time=0  x-envoy-decorator-operation=:0/*

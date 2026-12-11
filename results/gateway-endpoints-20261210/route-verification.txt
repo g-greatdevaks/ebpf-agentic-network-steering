@@ -1,0 +1,30 @@
+>>> GET /catalog (Host: catalog.swarm.local)
+{"ts":1796944303.698783,"level":"info","r":1,"file":"scli.go","line":135,"msg":"Starting","command":"Φορτίο","version":"1.77.0 h1:SktMRWj8Xlfv2LqyryqnSEUAFjHrEZuJt8aqKNH0rII= go1.26.11 amd64 linux","gomaxprocs":16}
+HTTP/1.1 200 OK
+content-length: 256
+content-type: application/octet-stream
+x-origin-pod: catalog-root
+date: Thu, 10 Dec 2026 23:11:43 GMT
+x-envoy-upstream-service-time: 1
+x-catalog-route: catalog-root
+server: istio-envoy
+
+>>> GET /catalog/product?productId=42 (Host: catalog.swarm.local)
+{"ts":1796944304.109395,"level":"info","r":1,"file":"scli.go","line":135,"msg":"Starting","command":"Φορτίο","version":"1.77.0 h1:SktMRWj8Xlfv2LqyryqnSEUAFjHrEZuJt8aqKNH0rII= go1.26.11 amd64 linux","gomaxprocs":16}
+HTTP/1.1 200 OK
+date: Thu, 10 Dec 2026 23:11:44 GMT
+content-length: 0
+x-envoy-upstream-service-time: 1
+x-catalog-route: catalog-product
+server: istio-envoy
+
+>>> GET /catalog/menu/items (Host: catalog.swarm.local)
+{"ts":1796944304.495405,"level":"info","r":1,"file":"scli.go","line":135,"msg":"Starting","command":"Φορτίο","version":"1.77.0 h1:SktMRWj8Xlfv2LqyryqnSEUAFjHrEZuJt8aqKNH0rII= go1.26.11 amd64 linux","gomaxprocs":16}
+HTTP/1.1 200 OK
+content-length: 4096
+content-type: application/octet-stream
+x-origin-pod: catalog-menu
+date: Thu, 10 Dec 2026 23:11:44 GMT
+x-envoy-upstream-service-time: 1
+x-catalog-route: catalog-menu-items
+server: istio-envoy

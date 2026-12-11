@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>eBPF-Powered Agentic Network Steering — Benchmark Report</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --panel: #111827;
+    --panel-2: #1e293b;
+    --border: #334155;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --green: #10b981;
+    --amber: #f59e0b;
+    --red: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 32px 24px 64px; }
+  h1 { font-size: 1.9rem; margin: 0 0 8px; color: #f8fafc; }
+  h2 {
+    font-size: 1.35rem;
+    margin: 38px 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    color: #f8fafc;
+  }
+  h3 { font-size: 1.05rem; margin: 22px 0 8px; color: var(--accent); }
+  p, li { color: var(--text); }
+  .subtitle { color: var(--muted); margin: 0 0 20px; font-size: 0.98rem; }
+  .disclaimer {
+    background: rgba(245, 158, 11, 0.10);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    border-left: 4px solid var(--amber);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 18px 0;
+    font-size: 0.92rem;
+  }
+  .tldr {
+    background: rgba(16, 185, 129, 0.10);
+    border: 1px solid rgba(16, 185, 129, 0.4);
+    border-left: 4px solid var(--green);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0 14px;
+    font-size: 0.94rem;
+  }
+  .note-box {
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 14px 0;
+    font-size: 0.92rem;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin: 18px 0 26px;
+  }
+  .kpi {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .kpi-num { font-size: 1.65rem; font-weight: 700; color: var(--green); }
+  .kpi-num.warn { color: var(--amber); }
+  .kpi-lbl { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    margin: 16px 0;
+  }
+  .chart-svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .svg-title { fill: #f8fafc; font-size: 14px; font-weight: 600; }
+  .grid-line { stroke: #1e293b; stroke-width: 1; }
+  .axis-base { stroke: #475569; stroke-width: 1.2; }
+  .axis-tick { fill: #94a3b8; font-size: 11px; }
+  .axis-lbl { fill: #cbd5e1; font-size: 11.5px; }
+  .legend-txt { fill: #cbd5e1; font-size: 11.5px; }
+  .bar-val { fill: #e2e8f0; font-size: 11px; font-weight: 600; }
+  .bar-rect { transition: opacity 0.12s ease; cursor: pointer; }
+  .bar-g:hover .bar-rect { opacity: 0.82; }
+  .tip-g { opacity: 0; pointer-events: none; transition: opacity 0.12s ease; }
+  .bar-g:hover .tip-g { opacity: 1; }
+  .tip-bg { fill: #0f172a; stroke: #38bdf8; stroke-width: 1; }
+  .tip-txt { fill: #f8fafc; font-size: 11px; font-weight: 500; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.9rem; }
+  th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; }
+  th { background: var(--panel-2); color: #f8fafc; }
+  tr:nth-child(even) td { background: rgba(30, 41, 59, 0.35); }
+  code {
+    background: var(--panel-2);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.86rem;
+    color: #7dd3fc;
+  }
+  .meta-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 8px 18px;
+    font-size: 0.9rem;
+  }
+  .section-tag {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 999px;
+    padding: 2px 10px;
+    margin-bottom: 6px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="section-tag">ONE Summit Japan 2026 · Benchmark Report</span>
+  <h1>eBPF-Powered Agentic Network Steering: Empirical Benchmark Report</h1>
+  <p class="subtitle">
+    Interleaved 3-round comparison of Default Envoy L7 (<code>LEAST_REQUEST</code>) vs. Dynamic Queue-Depth and KV-Cache-Aware Steering
+    (Cilium v1.20.5 + Kubernetes Gateway API v1.7.0 +
+    Istio gateway (Envoy) 1.30.9 + GAIE v1.6.2 +
+    llm-d Router EPP v1.1.0)
+  </p>
+
+  <div class="disclaimer">
+    <strong>Scope &amp; Benchmark Disclaimers:</strong>
+    (1) All views, architectures, and benchmarks in this report represent the speakers' personal technical work and do not reflect official positions, endorsements, or benchmarks of their employer.
+    (2) All prompts, workloads, and telemetry payloads are 100% synthetic.
+    (3) Measurements were captured on a single Linux workstation running a 2-node <code>kind</code> cluster with the open-source CPU-based vLLM simulator (<code>llm-d-inference-sim:v1.1.0</code>) rather than physical GPU clusters; latency numbers demonstrate directional queueing and routing behavior under controlled saturation, not hardware GPU throughput claims.
+    (4) Cilium removed legacy <code>sockops</code>/<code>sockmap</code> acceleration in v1.14 (<code>cilium/cilium#23556</code>); this benchmark uses modern Cilium eBPF <code>kubeProxyReplacement</code> and <code>socketLB</code>.
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-num">6.76x</div>
+      <div class="kpi-lbl">Lower p99 latency under 1-pod queue spike (4368 ms &rarr; 647 ms)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-num">5.01x</div>
+      <div class="kpi-lbl">Lower p99 latency under 2-pod queue + KV-cache pressure (5130 ms &rarr; 1023 ms)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-num">9.01x</div>
+      <div class="kpi-lbl">Faster 3-stage agent pipeline p99 (9873 ms &rarr; 1096 ms)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-num">27.0 MiB</div>
+      <div class="kpi-lbl">Saved per pod vs. per-pod Envoy sidecar (~2.6 GiB across 100 pods)</div>
+    </div>
+  </div>
+
+  <section>
+    <span class="section-tag">Section 1 · Reference Guide</span>
+    <h2>Glossary of Routes, Components, and Metrics</h2>
+    <div class="card">
+      <ul>
+        <li><strong>Default Envoy L7 (<code>static.swarm.local</code>, <code>LEAST_REQUEST</code>)</strong>: Kubernetes Gateway API <code>HTTPRoute</code> targeting a standard Kubernetes <code>Service</code> (<code>vllm-sim-static</code>). Istio configures Envoy with its default <code>LEAST_REQUEST</code> policy (verified via Envoy <code>/config_dump</code>), which tracks only in-flight requests seen by that Envoy instance and remains blind to external load, backend waiting queues, and KV-cache occupancy.</li>
+        <li><strong>Dynamic EPP Steering (<code>steered.swarm.local</code>)</strong>: Kubernetes Gateway API <code>HTTPRoute</code> targeting a Gateway API Inference Extension (GAIE) <code>InferencePool</code> (<code>agent-model-pool</code>). Envoy calls the <code>llm-d</code> Endpoint Picker (<code>EPP</code>) over gRPC <code>ext_proc</code> on every request; EPP scores live <code>vllm:num_requests_waiting</code>, <code>vllm:kv_cache_usage_perc</code>, and prefix-cache affinity.</li>
+        <li><strong><code>vllm-sim-0</code>, <code>vllm-sim-1</code>, <code>vllm-sim-2</code></strong>: Three sidecarless replicas of <code>llm-d-inference-sim</code> simulating <code>Qwen/Qwen2.5-7B-Instruct</code> with <code>max-num-seqs=4</code>, <code>kv-cache-size=256</code> blocks (4,096 tokens), and load-dependent latency scaling (<code>time-factor-under-load=2.5</code>).</li>
+        <li><strong><code>sidecar-compare</code> pod</strong>: A single replica of the identical <code>vllm-sim</code> container deployed into an Istio sidecar-injected namespace solely to measure traditional per-pod Envoy sidecar resident memory (MiB) at idle (a conservative lower bound) alongside sidecarless pods in <code>agent-swarm</code>.</li>
+        <li><strong>SLA Breach</strong>: Any single inference request exceeding <code>1500 ms</code> (or non-HTTP 200), or any 3-stage multi-agent pipeline exceeding <code>3000 ms</code>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <span class="section-tag">Section 2 · Tail Latency Analysis</span>
+    <h2>1. Request Tail Latency: Balanced vs. Single-Pod Spike vs. Dual-Pod KV Saturation</h2>
+    <div class="tldr">
+      <strong>TL;DR:</strong> Under balanced idle load, Default Envoy L7 (<code>LEAST_REQUEST</code>) and Dynamic EPP perform nearly identically (median EPP + Gateway delta: <code>+4.3 ms</code>). Once one or two replicas experience queue spikes or KV-cache pressure, Default Envoy keeps routing blindly into saturated pods (p99 reaching <code>4368 ms</code> and <code>5130 ms</code>), whereas Dynamic EPP cuts p99 latency by <strong>6.76x</strong> (1-pod hot) and <strong>5.01x</strong> (2-pod hot). Hover over any bar for exact values.
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 860 330" class="chart-svg" role="img" aria-label="Request Latency by Scenario: Default Envoy L7 (LEAST_REQUEST) vs. Dynamic EPP Steering (3 Interleaved Rounds)">
+<text x="76" y="24" class="svg-title">Request Latency by Scenario: Default Envoy L7 (LEAST_REQUEST) vs. Dynamic EPP Steering (3 Interleaved Rounds)</text>
+<line x1="76" y1="254.0" x2="830" y2="254.0" class="grid-line"/>
+<text x="66" y="258.0" text-anchor="end" class="axis-tick">0 ms</text>
+<line x1="76" y1="204.5" x2="830" y2="204.5" class="grid-line"/>
+<text x="66" y="208.5" text-anchor="end" class="axis-tick">1513 ms</text>
+<line x1="76" y1="155.0" x2="830" y2="155.0" class="grid-line"/>
+<text x="66" y="159.0" text-anchor="end" class="axis-tick">3026 ms</text>
+<line x1="76" y1="105.5" x2="830" y2="105.5" class="grid-line"/>
+<text x="66" y="109.5" text-anchor="end" class="axis-tick">4540 ms</text>
+<line x1="76" y1="56.0" x2="830" y2="56.0" class="grid-line"/>
+<text x="66" y="60.0" text-anchor="end" class="axis-tick">6053 ms</text>
+<rect x="702.0" y="12" width="12" height="12" rx="2" fill="#10b981"/>
+<text x="719.0" y="22" class="legend-txt">Dynamic EPP p99</text>
+<rect x="560.4" y="12" width="12" height="12" rx="2" fill="#ef4444"/>
+<text x="577.4" y="22" class="legend-txt">Default Envoy p99</text>
+<rect x="432.4" y="12" width="12" height="12" rx="2" fill="#38bdf8"/>
+<text x="449.4" y="22" class="legend-txt">Dynamic EPP p50</text>
+<rect x="290.8" y="12" width="12" height="12" rx="2" fill="#f59e0b"/>
+<text x="307.8" y="22" class="legend-txt">Default Envoy p50</text>
+<g class="bar-g">
+<rect x="116.2" y="246.3" width="36.7" height="7.7" rx="4" fill="#f59e0b" class="bar-rect"><title>Default Envoy (LEAST_REQUEST) p50: 236.6 ms</title></rect>
+<text x="134.6" y="240.3" text-anchor="middle" class="bar-val">237 ms</text>
+<g class="tip-g"><rect x="76.0" y="210.3" width="295.2" height="24" rx="4" class="tip-bg"/><text x="223.6" y="225.8" text-anchor="middle" class="tip-txt">Default Envoy (LEAST_REQUEST) p50: 236.6 ms</text></g>
+</g>
+<g class="bar-g">
+<rect x="160.9" y="245.7" width="36.7" height="8.3" rx="4" fill="#38bdf8" class="bar-rect"><title>Dynamic EPP p50: 252.8 ms</title></rect>
+<text x="179.3" y="239.7" text-anchor="middle" class="bar-val">253 ms</text>
+<g class="tip-g"><rect x="89.3" y="209.7" width="180.0" height="24" rx="4" class="tip-bg"/><text x="179.3" y="225.2" text-anchor="middle" class="tip-txt">Dynamic EPP p50: 252.8 ms</text></g>
+</g>
+<g class="bar-g">
+<rect x="205.7" y="237.4" width="36.7" height="16.6" rx="4" fill="#ef4444" class="bar-rect"><title>Default Envoy (LEAST_REQUEST) p99: 507.7 ms</title></rect>
+<text x="224.0" y="231.4" text-anchor="middle" class="bar-val">508 ms</text>
+<g class="tip-g"><rect x="76.4" y="201.4" width="295.2" height="24" rx="4" class="tip-bg"/><text x="224.0" y="216.9" text-anchor="middle" class="tip-txt">Default Envoy (LEAST_REQUEST) p99: 507.7 ms</text></g>
+</g>
+<g class="bar-g">
+<rect x="250.4" y="236.8" width="36.7" height="17.2" rx="4" fill="#10b981" class="bar-rect"><title>Dynamic EPP p99: 525.9 ms</title></rect>
+<text x="268.8" y="230.8" text-anchor="middle" class="bar-val">526 ms</text>
+<g class="tip-g"><rect x="178.8" y="200.8" width="180.0" height="24" rx="4" class="tip-bg"/><text x="268.8" y="216.3" text-anchor="middle" class="tip-txt">Dynamic EPP p99: 525.9 ms</text></g>
+</g>
+<text x="201.7" y="274.0" text-anchor="middle" class="axis-lbl">Balanced Fanout</text>
+<text x="201.7" y="289.0" text-anchor="middle" class="axis-lbl">(0 saturated)</text>
+<g class="bar-g">
+<rect x="367.5" y="247.1" width="36.7" height="6.9" rx="4" fill="#f59e0b" class="bar-rect"><title>Default Envoy (LEAST_REQUEST) p50: 210.2 ms</title></rect>
+<text x="385.9" y="241.1" text-anchor="middle" class="bar-val">210 ms</text>
+<g class="tip-g"><rect x="238.3" y="211.1" width="295.2" height="24" rx="4" class="tip-bg"/><text x="385.9" y="226.6" text-anchor="middle" class="tip-txt">Default Envoy (LEAST_REQUEST) p50: 210.2 ms</text></g>
+</g>
+<g class="bar-g">
+<rect x="412.3" y="244.9" width="36.7" height="9.1" rx="4" fill="#38bdf8" class="bar-rect"><title>Dynamic EPP p50: 276.7 ms</title></rect>
+<text x="430.6" y="238.9" text-anchor="middle" class="bar-val">277 ms</text>
+<g class="tip-g"><rect x="340.6" y="208.9" width="180.0" height="24" rx="4" class="tip-bg"/><text x="430.6" y="224.4" text-anchor="middle" class="tip-txt">Dynamic EPP p50: 276.7 ms</text></g>
+</g>
+<g class="bar-g">
+<rect x="457.0" y="111.1" width="36.7" height="142.9" rx="4" fill="#ef4444" class="bar-rect"><title>Default Envoy (LEAST_REQUEST) p99: 4368.5 ms</title></rect>
+<text x="475.4" y="105.1" text-anchor="middle" class="bar-val">4368 ms</text>
+<g class="tip-g"><rect x="324.6" y="75.1" width="301.6" height="24" rx="4" class="tip-bg"/><text x="475.4" y="90.6" text-anchor="middle" class="tip-txt">Default Envoy (LEAST_REQUEST) p99: 4368.5 ms</text></g>
+</g>
+<g class="bar-g">
+<rect x="501.7" y="232.8" width="36.7" height="21.2" rx="4" fill="#10b981" class="bar-rect"><title>Dynamic EPP p99: 646.6 ms</title></rect>
+<text x="520.1" y="226.8" text-anchor="middle" class="bar-val">647 ms</text>
+<g class="tip-g"><rect x="430.1" y="196.8" width="180.0" height="24" rx="4" class="tip-bg"/><text x="520.1" y="212.3" text-anchor="middle" class="tip-txt">Dynamic EPP p99: 646.6 ms</text></g>
+</g>
+<text x="453.0" y="274.0" text-anchor="middle" class="axis-lbl">1-Pod Queue Spike</text>
+<text x="453.0" y="289.0" text-anchor="middle" class="axis-lbl">(vllm-sim-0 hot)</text>
+<g class="bar-g">
+<rect x="618.9" y="215.9" width="36.7" height="38.1" rx="4" fill="#f59e0b" class="bar-rect"><title>Default Envoy (LEAST_REQUEST) p50: 1164.3 ms</title></rect>
+<text x="637.2" y="209.9" text-anchor="middle" class="bar-val">1164 ms</text>
+<g class="tip-g"><rect x="486.4" y="179.9" width="301.6" height="24" rx="4" class="tip-bg"/><text x="637.2" y="195.4" text-anchor="middle" class="tip-txt">Default Envoy (LEAST_REQUEST) p50: 1164.3 ms</text></g>
+</g>
+<g class="bar-g">
+<rect x="663.6" y="238.0" width="36.7" height="16.0" rx="4" fill="#38bdf8" class="bar-rect"><title>Dynamic EPP p50: 490.4 ms</title></rect>
+<text x="682.0" y="232.0" text-anchor="middle" class="bar-val">490 ms</text>
+<g class="tip-g"><rect x="592.0" y="202.0" width="180.0" height="24" rx="4" class="tip-bg"/><text x="682.0" y="217.5" text-anchor="middle" class="tip-txt">Dynamic EPP p50: 490.4 ms</text></g>
+</g>
+<g class="bar-g">
+<rect x="708.3" y="86.2" width="36.7" height="167.8" rx="4" fill="#ef4444" class="bar-rect"><title>Default Envoy (LEAST_REQUEST) p99: 5129.7 ms</title></rect>
+<text x="726.7" y="80.2" text-anchor="middle" class="bar-val">5130 ms</text>
+<g class="tip-g"><rect x="528.4" y="50.2" width="301.6" height="24" rx="4" class="tip-bg"/><text x="679.2" y="65.7" text-anchor="middle" class="tip-txt">Default Envoy (LEAST_REQUEST) p99: 5129.7 ms</text></g>
+</g>
+<g class="bar-g">
+<rect x="753.1" y="220.5" width="36.7" height="33.5" rx="4" fill="#10b981" class="bar-rect"><title>Dynamic EPP p99: 1023.4 ms</title></rect>
+<text x="771.4" y="214.5" text-anchor="middle" class="bar-val">1023 ms</text>
+<g class="tip-g"><rect x="643.6" y="184.5" width="186.4" height="24" rx="4" class="tip-bg"/><text x="736.8" y="200.0" text-anchor="middle" class="tip-txt">Dynamic EPP p99: 1023.4 ms</text></g>
+</g>
+<text x="704.3" y="274.0" text-anchor="middle" class="axis-lbl">2-Pod Queue + KV</text>
+<text x="704.3" y="289.0" text-anchor="middle" class="axis-lbl">(pods 0 &amp; 1 hot)</text>
+<line x1="76" y1="254" x2="830" y2="254" class="axis-base"/>
+</svg>
+    </div>
+  </section>
+
+  <section>
+    <span class="section-tag">Section 3 · Traffic Allocation Proof</span>
+    <h2>2. Per-Replica Request Distribution Under Saturation</h2>
+    <div class="tldr">
+      <strong>TL;DR:</strong> During single-replica saturation, Default Envoy L7 (<code>LEAST_REQUEST</code>) still sends <strong>22.2%</strong> of incoming multi-agent traffic straight into overloaded <code>vllm-sim-0</code> because it cannot see background saturation or backend waiting queues. Dynamic EPP detects the elevated waiting queue and KV-cache occupancy via live Prometheus telemetry and slashes traffic to <code>vllm-sim-0</code> down to <strong>0.0%</strong>, absorbing the burst on idle replicas <code>vllm-sim-1</code> and <code>vllm-sim-2</code>.
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 860 330" class="chart-svg" role="img" aria-label="Swarm Traffic Share per Model Replica Under Saturation (Lower % on [HOT] Replicas Is Better)">
+<text x="76" y="24" class="svg-title">Swarm Traffic Share per Model Replica Under Saturation (Lower % on [HOT] Replicas Is Better)</text>
+<line x1="76" y1="254.0" x2="830" y2="254.0" class="grid-line"/>
+<text x="66" y="258.0" text-anchor="end" class="axis-tick">0 %</text>
+<line x1="76" y1="204.5" x2="830" y2="204.5" class="grid-line"/>
+<text x="66" y="208.5" text-anchor="end" class="axis-tick">30 %</text>
+<line x1="76" y1="155.0" x2="830" y2="155.0" class="grid-line"/>
+<text x="66" y="159.0" text-anchor="end" class="axis-tick">59 %</text>
+<line x1="76" y1="105.5" x2="830" y2="105.5" class="grid-line"/>
+<text x="66" y="109.5" text-anchor="end" class="axis-tick">88 %</text>
+<line x1="76" y1="56.0" x2="830" y2="56.0" class="grid-line"/>
+<text x="66" y="60.0" text-anchor="end" class="axis-tick">118 %</text>
+<rect x="661.2" y="12" width="12" height="12" rx="2" fill="#10b981"/>
+<text x="678.2" y="22" class="legend-txt">Dynamic EPP share (%)</text>
+<rect x="478.8" y="12" width="12" height="12" rx="2" fill="#f59e0b"/>
+<text x="495.8" y="22" class="legend-txt">Default Envoy share (%)</text>
+<rect x="310.0" y="12" width="12" height="12" rx="2" fill="#0ea5e9"/>
+<text x="327.0" y="22" class="legend-txt">Dynamic EPP share (%)</text>
+<rect x="127.6" y="12" width="12" height="12" rx="2" fill="#ef4444"/>
+<text x="144.6" y="22" class="legend-txt">Default Envoy share (%)</text>
+<g class="bar-g">
+<rect x="96.1" y="216.7" width="38.7" height="37.3" rx="4" fill="#ef4444" class="bar-rect"><title>Default Envoy -&gt; vllm-sim-0: 16 reqs (22.2%)</title></rect>
+<text x="115.5" y="210.7" text-anchor="middle" class="bar-val">22.2 %</text>
+<g class="tip-g"><rect x="76.0" y="180.7" width="301.6" height="24" rx="4" class="tip-bg"/><text x="226.8" y="196.2" text-anchor="middle" class="tip-txt">Default Envoy -&gt; vllm-sim-0: 16 reqs (22.2%)</text></g>
+</g>
+<g class="bar-g">
+<rect x="142.8" y="253.0" width="38.7" height="1.0" rx="4" fill="#0ea5e9" class="bar-rect"><title>Dynamic EPP -&gt; vllm-sim-0: 0 reqs (0.0%)</title></rect>
+<text x="162.2" y="247.0" text-anchor="middle" class="bar-val">0.0 %</text>
+<g class="tip-g"><rect x="76.0" y="217.0" width="276.0" height="24" rx="4" class="tip-bg"/><text x="214.0" y="232.5" text-anchor="middle" class="tip-txt">Dynamic EPP -&gt; vllm-sim-0: 0 reqs (0.0%)</text></g>
+</g>
+<text x="138.8" y="274.0" text-anchor="middle" class="axis-lbl">1-Pod Hot</text>
+<text x="138.8" y="289.0" text-anchor="middle" class="axis-lbl">vllm-sim-0 [HOT]</text>
+<g class="bar-g">
+<rect x="221.8" y="188.7" width="38.7" height="65.3" rx="4" fill="#f59e0b" class="bar-rect"><title>Default Envoy -&gt; vllm-sim-1: 28 reqs (38.9%)</title></rect>
+<text x="241.1" y="182.7" text-anchor="middle" class="bar-val">38.9 %</text>
+<g class="tip-g"><rect x="90.3" y="152.7" width="301.6" height="24" rx="4" class="tip-bg"/><text x="241.1" y="168.2" text-anchor="middle" class="tip-txt">Default Envoy -&gt; vllm-sim-1: 28 reqs (38.9%)</text></g>
+</g>
+<g class="bar-g">
+<rect x="268.5" y="174.8" width="38.7" height="79.2" rx="4" fill="#10b981" class="bar-rect"><title>Dynamic EPP -&gt; vllm-sim-1: 34 reqs (47.2%)</title></rect>
+<text x="287.9" y="168.8" text-anchor="middle" class="bar-val">47.2 %</text>
+<g class="tip-g"><rect x="143.5" y="138.8" width="288.8" height="24" rx="4" class="tip-bg"/><text x="287.9" y="154.3" text-anchor="middle" class="tip-txt">Dynamic EPP -&gt; vllm-sim-1: 34 reqs (47.2%)</text></g>
+</g>
+<text x="264.5" y="274.0" text-anchor="middle" class="axis-lbl">1-Pod Hot</text>
+<text x="264.5" y="289.0" text-anchor="middle" class="axis-lbl">vllm-sim-1 [COOL]</text>
+<g class="bar-g">
+<rect x="347.4" y="188.7" width="38.7" height="65.3" rx="4" fill="#f59e0b" class="bar-rect"><title>Default Envoy -&gt; vllm-sim-2: 28 reqs (38.9%)</title></rect>
+<text x="366.8" y="182.7" text-anchor="middle" class="bar-val">38.9 %</text>
+<g class="tip-g"><rect x="216.0" y="152.7" width="301.6" height="24" rx="4" class="tip-bg"/><text x="366.8" y="168.2" text-anchor="middle" class="tip-txt">Default Envoy -&gt; vllm-sim-2: 28 reqs (38.9%)</text></g>
+</g>
+<g class="bar-g">
+<rect x="394.2" y="165.4" width="38.7" height="88.6" rx="4" fill="#10b981" class="bar-rect"><title>Dynamic EPP -&gt; vllm-sim-2: 38 reqs (52.8%)</title></rect>
+<text x="413.5" y="159.4" text-anchor="middle" class="bar-val">52.8 %</text>
+<g class="tip-g"><rect x="269.1" y="129.4" width="288.8" height="24" rx="4" class="tip-bg"/><text x="413.5" y="144.9" text-anchor="middle" class="tip-txt">Dynamic EPP -&gt; vllm-sim-2: 38 reqs (52.8%)</text></g>
+</g>
+<text x="390.2" y="274.0" text-anchor="middle" class="axis-lbl">1-Pod Hot</text>
+<text x="390.2" y="289.0" text-anchor="middle" class="axis-lbl">vllm-sim-2 [COOL]</text>
+<g class="bar-g">
+<rect x="473.1" y="221.4" width="38.7" height="32.6" rx="4" fill="#ef4444" class="bar-rect"><title>Default Envoy -&gt; vllm-sim-0: 14 reqs (19.4%)</title></rect>
+<text x="492.5" y="215.4" text-anchor="middle" class="bar-val">19.4 %</text>
+<g class="tip-g"><rect x="341.7" y="185.4" width="301.6" height="24" rx="4" class="tip-bg"/><text x="492.5" y="200.9" text-anchor="middle" class="tip-txt">Default Envoy -&gt; vllm-sim-0: 14 reqs (19.4%)</text></g>
+</g>
+<g class="bar-g">
+<rect x="519.8" y="253.0" width="38.7" height="1.0" rx="4" fill="#0ea5e9" class="bar-rect"><title>Dynamic EPP -&gt; vllm-sim-0: 0 reqs (0.0%)</title></rect>
+<text x="539.2" y="247.0" text-anchor="middle" class="bar-val">0.0 %</text>
+<g class="tip-g"><rect x="401.2" y="217.0" width="276.0" height="24" rx="4" class="tip-bg"/><text x="539.2" y="232.5" text-anchor="middle" class="tip-txt">Dynamic EPP -&gt; vllm-sim-0: 0 reqs (0.0%)</text></g>
+</g>
+<text x="515.8" y="274.0" text-anchor="middle" class="axis-lbl">2-Pod Hot</text>
+<text x="515.8" y="289.0" text-anchor="middle" class="axis-lbl">vllm-sim-0 [HOT]</text>
+<g class="bar-g">
+<rect x="598.8" y="202.7" width="38.7" height="51.3" rx="4" fill="#ef4444" class="bar-rect"><title>Default Envoy -&gt; vllm-sim-1: 22 reqs (30.6%)</title></rect>
+<text x="618.1" y="196.7" text-anchor="middle" class="bar-val">30.6 %</text>
+<g class="tip-g"><rect x="467.3" y="166.7" width="301.6" height="24" rx="4" class="tip-bg"/><text x="618.1" y="182.2" text-anchor="middle" class="tip-txt">Default Envoy -&gt; vllm-sim-1: 22 reqs (30.6%)</text></g>
+</g>
+<g class="bar-g">
+<rect x="645.5" y="253.0" width="38.7" height="1.0" rx="4" fill="#0ea5e9" class="bar-rect"><title>Dynamic EPP -&gt; vllm-sim-1: 0 reqs (0.0%)</title></rect>
+<text x="664.9" y="247.0" text-anchor="middle" class="bar-val">0.0 %</text>
+<g class="tip-g"><rect x="526.9" y="217.0" width="276.0" height="24" rx="4" class="tip-bg"/><text x="664.9" y="232.5" text-anchor="middle" class="tip-txt">Dynamic EPP -&gt; vllm-sim-1: 0 reqs (0.0%)</text></g>
+</g>
+<text x="641.5" y="274.0" text-anchor="middle" class="axis-lbl">2-Pod Hot</text>
+<text x="641.5" y="289.0" text-anchor="middle" class="axis-lbl">vllm-sim-1 [HOT]</text>
+<g class="bar-g">
+<rect x="724.4" y="170.1" width="38.7" height="83.9" rx="4" fill="#f59e0b" class="bar-rect"><title>Default Envoy -&gt; vllm-sim-2: 36 reqs (50.0%)</title></rect>
+<text x="743.8" y="164.1" text-anchor="middle" class="bar-val">50.0 %</text>
+<g class="tip-g"><rect x="528.4" y="134.1" width="301.6" height="24" rx="4" class="tip-bg"/><text x="679.2" y="149.6" text-anchor="middle" class="tip-txt">Default Envoy -&gt; vllm-sim-2: 36 reqs (50.0%)</text></g>
+</g>
+<g class="bar-g">
+<rect x="771.2" y="86.2" width="38.7" height="167.8" rx="4" fill="#10b981" class="bar-rect"><title>Dynamic EPP -&gt; vllm-sim-2: 72 reqs (100.0%)</title></rect>
+<text x="790.5" y="80.2" text-anchor="middle" class="bar-val">100 %</text>
+<g class="tip-g"><rect x="534.8" y="50.2" width="295.2" height="24" rx="4" class="tip-bg"/><text x="682.4" y="65.7" text-anchor="middle" class="tip-txt">Dynamic EPP -&gt; vllm-sim-2: 72 reqs (100.0%)</text></g>
+</g>
+<text x="767.2" y="274.0" text-anchor="middle" class="axis-lbl">2-Pod Hot</text>
+<text x="767.2" y="289.0" text-anchor="middle" class="axis-lbl">vllm-sim-2 [COOL]</text>
+<line x1="76" y1="254" x2="830" y2="254" class="axis-base"/>
+</svg>
+    </div>
+  </section>
+
+  <section>
+    <span class="section-tag">Section 4 · Multi-Agent DAG Impact</span>
+    <h2>3. 3-Stage Multi-Agent Pipeline (Planner &rarr; 3 Parallel Workers &rarr; Synthesizer)</h2>
+    <div class="tldr">
+      <strong>TL;DR:</strong> Multi-agent fanout-join pipelines wait for the slowest parallel worker. Under uniform 1/3 selection with 1 of 3 replicas saturated, <code>1 - (2/3)^3 = 70.4%</code> of 3-worker Stage 2 fanouts hit the hot replica; even with Envoy's default <code>LEAST_REQUEST</code> policy, full 3-stage pipeline p99 spikes to <strong>9873 ms</strong> with <strong>27/36</strong> SLA breaches. Dynamic EPP avoids the hot replica across all parallel branches, lowering pipeline p99 to <strong>1096 ms</strong> (<strong>9.01x</strong> faster) with <strong>0/36</strong> breaches.
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 860 330" class="chart-svg" role="img" aria-label="3-Stage Multi-Agent DAG Pipeline Latency Under Single-Replica Saturation (Planner -&gt; 3 Workers -&gt; Synthesizer)">
+<text x="76" y="24" class="svg-title">3-Stage Multi-Agent DAG Pipeline Latency Under Single-Replica Saturation (Planner -&gt; 3 Workers -&gt; Synthesizer)</text>
+<line x1="76" y1="254.0" x2="830" y2="254.0" class="grid-line"/>
+<text x="66" y="258.0" text-anchor="end" class="axis-tick">0 ms</text>
+<line x1="76" y1="204.5" x2="830" y2="204.5" class="grid-line"/>
+<text x="66" y="208.5" text-anchor="end" class="axis-tick">2913 ms</text>
+<line x1="76" y1="155.0" x2="830" y2="155.0" class="grid-line"/>
+<text x="66" y="159.0" text-anchor="end" class="axis-tick">5825 ms</text>
+<line x1="76" y1="105.5" x2="830" y2="105.5" class="grid-line"/>
+<text x="66" y="109.5" text-anchor="end" class="axis-tick">8738 ms</text>
+<line x1="76" y1="56.0" x2="830" y2="56.0" class="grid-line"/>
+<text x="66" y="60.0" text-anchor="end" class="axis-tick">11650 ms</text>
+<rect x="729.2" y="12" width="12" height="12" rx="2" fill="#10b981"/>
+<text x="746.2" y="22" class="legend-txt">Dynamic EPP</text>
+<rect x="594.4" y="12" width="12" height="12" rx="2" fill="#ef4444"/>
+<text x="611.4" y="22" class="legend-txt">Default Envoy L7</text>
+<rect x="493.6" y="12" width="12" height="12" rx="2" fill="#38bdf8"/>
+<text x="510.6" y="22" class="legend-txt">Dynamic EPP</text>
+<rect x="358.8" y="12" width="12" height="12" rx="2" fill="#f59e0b"/>
+<text x="375.8" y="22" class="legend-txt">Default Envoy L7</text>
+<g class="bar-g">
+<rect x="120.2" y="191.0" width="46.0" height="63.0" rx="4" fill="#f59e0b" class="bar-rect"><title>Default Envoy Fanout p50: 3704.1 ms</title></rect>
+<text x="143.2" y="185.0" text-anchor="middle" class="bar-val">3704 ms</text>
+<g class="tip-g"><rect x="76.0" y="155.0" width="244.0" height="24" rx="4" class="tip-bg"/><text x="198.0" y="170.5" text-anchor="middle" class="tip-txt">Default Envoy Fanout p50: 3704.1 ms</text></g>
+</g>
+<g class="bar-g">
+<rect x="174.2" y="246.6" width="46.0" height="7.4" rx="4" fill="#38bdf8" class="bar-rect"><title>Dynamic EPP Fanout p50: 438.2 ms</title></rect>
+<text x="197.2" y="240.6" text-anchor="middle" class="bar-val">438 ms</text>
+<g class="tip-g"><rect x="84.8" y="210.6" width="224.8" height="24" rx="4" class="tip-bg"/><text x="197.2" y="226.1" text-anchor="middle" class="tip-txt">Dynamic EPP Fanout p50: 438.2 ms</text></g>
+</g>
+<text x="170.2" y="274.0" text-anchor="middle" class="axis-lbl">Stage 2 Fanout Max</text>
+<text x="170.2" y="289.0" text-anchor="middle" class="axis-lbl">(slowest of 3 workers)</text>
+<g class="bar-g">
+<rect x="308.8" y="174.0" width="46.0" height="80.0" rx="4" fill="#f59e0b" class="bar-rect"><title>Default Envoy Pipeline p50: 4708.2 ms</title></rect>
+<text x="331.8" y="168.0" text-anchor="middle" class="bar-val">4708 ms</text>
+<g class="tip-g"><rect x="203.3" y="138.0" width="256.8" height="24" rx="4" class="tip-bg"/><text x="331.8" y="153.5" text-anchor="middle" class="tip-txt">Default Envoy Pipeline p50: 4708.2 ms</text></g>
+</g>
+<g class="bar-g">
+<rect x="362.8" y="241.7" width="46.0" height="12.3" rx="4" fill="#38bdf8" class="bar-rect"><title>Dynamic EPP Pipeline p50: 722.9 ms</title></rect>
+<text x="385.8" y="235.7" text-anchor="middle" class="bar-val">723 ms</text>
+<g class="tip-g"><rect x="266.9" y="205.7" width="237.6" height="24" rx="4" class="tip-bg"/><text x="385.8" y="221.2" text-anchor="middle" class="tip-txt">Dynamic EPP Pipeline p50: 722.9 ms</text></g>
+</g>
+<text x="358.8" y="274.0" text-anchor="middle" class="axis-lbl">Full 3-Stage Pipeline</text>
+<text x="358.8" y="289.0" text-anchor="middle" class="axis-lbl">p50 Latency</text>
+<g class="bar-g">
+<rect x="497.2" y="122.6" width="46.0" height="131.4" rx="4" fill="#ef4444" class="bar-rect"><title>Default Envoy Pipeline p90: 7733.9 ms</title></rect>
+<text x="520.2" y="116.6" text-anchor="middle" class="bar-val">7734 ms</text>
+<g class="tip-g"><rect x="391.9" y="86.6" width="256.8" height="24" rx="4" class="tip-bg"/><text x="520.2" y="102.1" text-anchor="middle" class="tip-txt">Default Envoy Pipeline p90: 7733.9 ms</text></g>
+</g>
+<g class="bar-g">
+<rect x="551.2" y="238.0" width="46.0" height="16.0" rx="4" fill="#10b981" class="bar-rect"><title>Dynamic EPP Pipeline p90: 939.5 ms</title></rect>
+<text x="574.2" y="232.0" text-anchor="middle" class="bar-val">940 ms</text>
+<g class="tip-g"><rect x="455.4" y="202.0" width="237.6" height="24" rx="4" class="tip-bg"/><text x="574.2" y="217.5" text-anchor="middle" class="tip-txt">Dynamic EPP Pipeline p90: 939.5 ms</text></g>
+</g>
+<text x="547.2" y="274.0" text-anchor="middle" class="axis-lbl">Full 3-Stage Pipeline</text>
+<text x="547.2" y="289.0" text-anchor="middle" class="axis-lbl">p90 Latency</text>
+<g class="bar-g">
+<rect x="685.8" y="86.2" width="46.0" height="167.8" rx="4" fill="#ef4444" class="bar-rect"><title>Default Envoy Pipeline p99: 9873.2 ms</title></rect>
+<text x="708.8" y="80.2" text-anchor="middle" class="bar-val">9873 ms</text>
+<g class="tip-g"><rect x="573.2" y="50.2" width="256.8" height="24" rx="4" class="tip-bg"/><text x="701.6" y="65.7" text-anchor="middle" class="tip-txt">Default Envoy Pipeline p99: 9873.2 ms</text></g>
+</g>
+<g class="bar-g">
+<rect x="739.8" y="235.4" width="46.0" height="18.6" rx="4" fill="#10b981" class="bar-rect"><title>Dynamic EPP Pipeline p99: 1095.6 ms</title></rect>
+<text x="762.8" y="229.4" text-anchor="middle" class="bar-val">1096 ms</text>
+<g class="tip-g"><rect x="586.0" y="199.4" width="244.0" height="24" rx="4" class="tip-bg"/><text x="708.0" y="214.9" text-anchor="middle" class="tip-txt">Dynamic EPP Pipeline p99: 1095.6 ms</text></g>
+</g>
+<text x="735.8" y="274.0" text-anchor="middle" class="axis-lbl">Full 3-Stage Pipeline</text>
+<text x="735.8" y="289.0" text-anchor="middle" class="axis-lbl">p99 Latency</text>
+<line x1="76" y1="254" x2="830" y2="254" class="axis-base"/>
+</svg>
+    </div>
+  </section>
+
+  <section>
+    <span class="section-tag">Section 5 · Infrastructure Footprint</span>
+    <h2>4. Memory Scope Breakdown: Sidecarless Cilium eBPF + Shared Gateway vs. Per-Pod Sidecars</h2>
+    <div class="tldr">
+      <strong>TL;DR:</strong> Model pods in <code>agent-swarm</code> incur <strong>0.0 MiB</strong> of per-pod proxy overhead because Cilium handles L3/L4 socket-level load balancing inside the Linux kernel (<code>122.2 MiB</code> RSS per node, amortized across every pod on the node) and a single shared Envoy gateway proxy (<code>30.7 MiB</code>) plus EPP (<code>26.6 MiB</code>) handles L7 steering for the entire pool. By contrast, a traditional per-pod Envoy sidecar adds <strong>27.0 MiB RSS per pod</strong> measured at idle (a conservative lower bound) — roughly <strong>2.64 GiB</strong> across 100 agent/model pods before active traffic buffers or production xDS tables.
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 860 304" class="chart-svg" role="img" aria-label="Measured Container Resident Memory (RSS, MiB) by Scope (Per-Pod vs. Per-Node vs. Cluster-Wide)">
+<text x="16" y="26" class="svg-title">Measured Container Resident Memory (RSS, MiB) by Scope (Per-Pod vs. Per-Node vs. Cluster-Wide)</text>
+<g class="bar-g">
+<text x="333" y="66" text-anchor="end" class="axis-lbl">Sidecarless model pod proxy overhead (per pod)</text>
+<rect x="345" y="52" width="2.0" height="22" rx="4" fill="#10b981" class="bar-rect"><title>0.0 MiB RSS: agent-swarm pods have zero Envoy sidecars (Cilium eBPF runs in kernel)</title></rect>
+<text x="355.0" y="67" class="bar-val">0.0 MiB</text>
+</g>
+<g class="bar-g">
+<text x="333" y="104" text-anchor="end" class="axis-lbl">Sidecarless model pod app container (per pod)</text>
+<rect x="345" y="90" width="75.1" height="22" rx="4" fill="#38bdf8" class="bar-rect"><title>vllm-sim container mean RSS: 25.1 MiB per pod</title></rect>
+<text x="428.1" y="105" class="bar-val">25.1 MiB</text>
+</g>
+<g class="bar-g">
+<text x="333" y="142" text-anchor="end" class="axis-lbl">Per-pod Envoy sidecar overhead (sidecar-compare)</text>
+<rect x="345" y="128" width="80.8" height="22" rx="4" fill="#ef4444" class="bar-rect"><title>istio-proxy Envoy sidecar RSS: 27.0 MiB per pod (scales O(N) with pods)</title></rect>
+<text x="433.8" y="143" class="bar-val">27.0 MiB</text>
+</g>
+<g class="bar-g">
+<text x="333" y="180" text-anchor="end" class="axis-lbl">Shared Envoy Proxy proxy (cluster-wide)</text>
+<rect x="345" y="166" width="91.7" height="22" rx="4" fill="#6366f1" class="bar-rect"><title>Shared agent-gateway-istio Envoy pod RSS: 30.7 MiB total</title></rect>
+<text x="444.7" y="181" class="bar-val">30.7 MiB</text>
+</g>
+<g class="bar-g">
+<text x="333" y="218" text-anchor="end" class="axis-lbl">Shared llm-d EPP scorer (per InferencePool)</text>
+<rect x="345" y="204" width="79.5" height="22" rx="4" fill="#8b5cf6" class="bar-rect"><title>Shared agent-model-pool-epp pod RSS: 26.6 MiB total</title></rect>
+<text x="432.5" y="219" class="bar-val">26.6 MiB</text>
+</g>
+<g class="bar-g">
+<text x="333" y="256" text-anchor="end" class="axis-lbl">Cilium eBPF dataplane agent (per node)</text>
+<rect x="345" y="242" width="365.2" height="22" rx="4" fill="#0ea5e9" class="bar-rect"><title>cilium-agent DaemonSet mean RSS: 122.2 MiB per node (amortized across all pods on node)</title></rect>
+<text x="718.2" y="257" class="bar-val">122.2 MiB</text>
+</g>
+</svg>
+    </div>
+  </section>
+
+  <section>
+    <span class="section-tag">Section 6 · Full Raw Summary</span>
+    <h2>5. Complete 3-Round Interleaved Results Table</h2>
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>Scenario</th>
+            <th>Steering Mode</th>
+            <th>HTTP 200</th>
+            <th>p50</th>
+            <th>p90</th>
+            <th>p99</th>
+            <th>SLA Breaches</th>
+            <th>Hits (sim-0 / sim-1 / sim-2)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Balanced fanout (0 hot pods)</td><td>Default Envoy (LEAST_REQUEST)</td><td>72/72</td><td>236.6 ms</td><td>426.3 ms</td><td>507.7 ms</td><td>0</td><td><code>22 / 24 / 26</code></td></tr><tr><td>Balanced fanout (0 hot pods)</td><td>Dynamic EPP Steering</td><td>72/72</td><td>252.8 ms</td><td>458.6 ms</td><td>525.9 ms</td><td>0</td><td><code>22 / 27 / 23</code></td></tr><tr><td>1-pod queue spike (vllm-sim-0 hot)</td><td>Default Envoy (LEAST_REQUEST)</td><td>72/72</td><td>210.2 ms</td><td>3812.5 ms</td><td>4368.5 ms</td><td>16</td><td><code>16 / 28 / 28</code></td></tr><tr><td>1-pod queue spike (vllm-sim-0 hot)</td><td>Dynamic EPP Steering</td><td>72/72</td><td>276.7 ms</td><td>521.1 ms</td><td>646.6 ms</td><td>0</td><td><code>0 / 34 / 38</code></td></tr><tr><td>2-pod queue + KV-cache saturation (pods 0 &amp; 1 hot)</td><td>Default Envoy (LEAST_REQUEST)</td><td>72/72</td><td>1164.3 ms</td><td>4216.0 ms</td><td>5129.7 ms</td><td>36</td><td><code>14 / 22 / 36</code></td></tr><tr><td>2-pod queue + KV-cache saturation (pods 0 &amp; 1 hot)</td><td>Dynamic EPP Steering</td><td>72/72</td><td>490.4 ms</td><td>888.1 ms</td><td>1023.4 ms</td><td>0</td><td><code>0 / 0 / 72</code></td></tr><tr><td>3-stage agent pipeline (vllm-sim-0 hot)</td><td>Default Envoy (LEAST_REQUEST)</td><td>36/36</td><td>4708.2 ms</td><td>7733.9 ms</td><td>9873.2 ms</td><td>27</td><td><code>36 / 70 / 74</code></td></tr><tr><td>3-stage agent pipeline (vllm-sim-0 hot)</td><td>Dynamic EPP Steering</td><td>36/36</td><td>722.9 ms</td><td>939.5 ms</td><td>1095.6 ms</td><td>0</td><td><code>0 / 98 / 82</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <span class="section-tag">Section 7 · Environment &amp; Methodology</span>
+    <h2>6. Experimental Setup, Pinned Versions, and Architectural Notes</h2>
+    <div class="card">
+      <div class="meta-list">
+        <div><strong>Generated (UTC):</strong> 2026-12-08T03:17:43Z</div>
+        <div><strong>Interleaved Rounds:</strong> 3 (alternating Static/Dynamic order)</div>
+        <div><strong>Kernel / Arch:</strong> Linux 7.1.6 (x86_64, 16 vCPU)</div>
+        <div><strong>Cilium CNI:</strong> v1.20.5 (<code>kubeProxyReplacement=true</code>, <code>socketLB=true</code>)</div>
+        <div><strong>Gateway API / GAIE:</strong> v1.7.0 / v1.6.2</div>
+        <div><strong>Gateway Control Plane:</strong> Istio 1.30.9 (gateway-only, zero sidecars)</div>
+        <div><strong>Endpoint Picker (EPP):</strong> llm-d Router v1.1.0</div>
+        <div><strong>Model Simulator:</strong> llm-d-inference-sim v1.1.0</div>
+        <div><strong>Measured Volume:</strong> 396 inference calls per routing mode (216 single + 180 pipeline)</div>
+      </div>
+      <div class="note-box">
+        <strong>Architectural Evolution Note (eBPF Socket-Map vs. SocketLB &amp; Dataplane Scope):</strong>
+        Cilium deprecated <code>--sockops-enable</code> (<code>sockmap</code>) in v1.13 and removed it in v1.14 (<code>cilium/cilium#23556</code>) because the feature was no longer maintained. This cluster runs Cilium with <code>kubeProxyReplacement=true</code> and cgroup <code>socketLB</code> (<code>Socket LB Coverage: Full</code>), which removes <code>kube-proxy</code> and its <code>iptables</code> service-chain rules; <code>cilium-dbg status</code> reports <code>Host: Legacy</code> routing and <code>IPTables</code> masquerading. The benchmark client runs on the workstation and enters through a <code>NodePort</code>, and the Envoy gateway proxy connects directly to pod IP addresses, so <code>socketLB</code> is not on the measured request path. No figure in this report measures the latency of the eBPF layer; the sidecarless benefit measured here is memory only.
+      </div>
+    </div>
+  </section>
+
+  <div class="disclaimer">
+    <strong>Final Caveat:</strong> This report is generated strictly from synthetic workloads executed on a local Kubernetes <code>kind</code> cluster for educational conference demonstration. Production GPU deployments introduce additional variables including real prefill/decode compute heterogeneity, disaggregated prefill-decode (P/D) KV transfer networks, multi-node RDMA/RoCE topologies, and distributed EPP high availability.
+  </div>
+</div>
+</body>
+</html>

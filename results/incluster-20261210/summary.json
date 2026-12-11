@@ -1,0 +1,501 @@
+{
+  "scenarios": [
+    {
+      "requests": 72,
+      "status": {
+        "200": 72
+      },
+      "ok": 72,
+      "p50": 235.515,
+      "p90": 513.6759999999999,
+      "p99": 563.7259000000003,
+      "max": 586.95,
+      "breaches": 0,
+      "scenario": "balanced_fanout",
+      "title": "Balanced fanout",
+      "desc": "No replica saturated; 24 requests, concurrency 6, per route and round.",
+      "mode": "static",
+      "mode_label": "Envoy default (LEAST_REQUEST)",
+      "hits": {
+        "per_pod": {
+          "vllm-sim-0": 26,
+          "vllm-sim-1": 23,
+          "vllm-sim-2": 23
+        },
+        "total": 72,
+        "on_saturated": 0
+      }
+    },
+    {
+      "requests": 72,
+      "status": {
+        "200": 72
+      },
+      "ok": 72,
+      "p50": 236.185,
+      "p90": 454.131,
+      "p99": 540.3672000000003,
+      "max": 562.15,
+      "breaches": 0,
+      "scenario": "balanced_fanout",
+      "title": "Balanced fanout",
+      "desc": "No replica saturated; 24 requests, concurrency 6, per route and round.",
+      "mode": "dynamic",
+      "mode_label": "Steered (InferencePool + EPP)",
+      "hits": {
+        "per_pod": {
+          "vllm-sim-0": 21,
+          "vllm-sim-1": 26,
+          "vllm-sim-2": 25
+        },
+        "total": 72,
+        "on_saturated": 0
+      }
+    },
+    {
+      "requests": 72,
+      "status": {
+        "200": 72
+      },
+      "ok": 72,
+      "p50": 234.47500000000002,
+      "p90": 3873.8979999999997,
+      "p99": 5171.8271,
+      "max": 5271.22,
+      "breaches": 12,
+      "scenario": "hot_replica_queue",
+      "title": "One saturated replica",
+      "desc": "vllm-sim-0 holds 8 long-context requests (4 running, 4 queued); 24 requests, concurrency 6.",
+      "mode": "static",
+      "mode_label": "Envoy default (LEAST_REQUEST)",
+      "hits": {
+        "per_pod": {
+          "vllm-sim-0": 12,
+          "vllm-sim-1": 29,
+          "vllm-sim-2": 31
+        },
+        "total": 72,
+        "on_saturated": 12
+      }
+    },
+    {
+      "requests": 72,
+      "status": {
+        "200": 72
+      },
+      "ok": 72,
+      "p50": 294.935,
+      "p90": 582.7579999999999,
+      "p99": 611.3772,
+      "max": 613.99,
+      "breaches": 0,
+      "scenario": "hot_replica_queue",
+      "title": "One saturated replica",
+      "desc": "vllm-sim-0 holds 8 long-context requests (4 running, 4 queued); 24 requests, concurrency 6.",
+      "mode": "dynamic",
+      "mode_label": "Steered (InferencePool + EPP)",
+      "hits": {
+        "per_pod": {
+          "vllm-sim-0": 0,
+          "vllm-sim-1": 39,
+          "vllm-sim-2": 33
+        },
+        "total": 72,
+        "on_saturated": 0
+      }
+    },
+    {
+      "requests": 72,
+      "status": {
+        "200": 72
+      },
+      "ok": 72,
+      "p50": 303.06,
+      "p90": 4160.767,
+      "p99": 4650.126100000001,
+      "max": 4816.33,
+      "breaches": 29,
+      "scenario": "kv_cache_saturation",
+      "title": "Two saturated replicas",
+      "desc": "vllm-sim-0 holds 8 and vllm-sim-1 holds 7 long-context requests; 24 requests, concurrency 6.",
+      "mode": "static",
+      "mode_label": "Envoy default (LEAST_REQUEST)",
+      "hits": {
+        "per_pod": {
+          "vllm-sim-0": 14,
+          "vllm-sim-1": 17,
+          "vllm-sim-2": 41
+        },
+        "total": 72,
+        "on_saturated": 31
+      }
+    },
+    {
+      "requests": 72,
+      "status": {
+        "200": 72
+      },
+      "ok": 72,
+      "p50": 481.925,
+      "p90": 856.3899999999999,
+      "p99": 1027.6612,
+      "max": 1039.93,
+      "breaches": 0,
+      "scenario": "kv_cache_saturation",
+      "title": "Two saturated replicas",
+      "desc": "vllm-sim-0 holds 8 and vllm-sim-1 holds 7 long-context requests; 24 requests, concurrency 6.",
+      "mode": "dynamic",
+      "mode_label": "Steered (InferencePool + EPP)",
+      "hits": {
+        "per_pod": {
+          "vllm-sim-0": 0,
+          "vllm-sim-1": 0,
+          "vllm-sim-2": 72
+        },
+        "total": 72,
+        "on_saturated": 0
+      }
+    }
+  ],
+  "per_round": [
+    {
+      "requests": 24,
+      "status": {
+        "200": 24
+      },
+      "ok": 24,
+      "p50": 248.66500000000002,
+      "p90": 2846.8219999999974,
+      "p99": 4614.5465,
+      "max": 4671.46,
+      "breaches": 3,
+      "round": 1,
+      "mode": "static",
+      "mode_label": "Envoy default (LEAST_REQUEST)",
+      "on_saturated": 3
+    },
+    {
+      "requests": 24,
+      "status": {
+        "200": 24
+      },
+      "ok": 24,
+      "p50": 324.11,
+      "p90": 600.106,
+      "p99": 613.1436,
+      "max": 613.99,
+      "breaches": 0,
+      "round": 1,
+      "mode": "dynamic",
+      "mode_label": "Steered (InferencePool + EPP)",
+      "on_saturated": 0
+    },
+    {
+      "requests": 24,
+      "status": {
+        "200": 24
+      },
+      "ok": 24,
+      "p50": 225.975,
+      "p90": 3159.5819999999994,
+      "p99": 5239.0223,
+      "max": 5271.22,
+      "breaches": 5,
+      "round": 2,
+      "mode": "static",
+      "mode_label": "Envoy default (LEAST_REQUEST)",
+      "on_saturated": 5
+    },
+    {
+      "requests": 24,
+      "status": {
+        "200": 24
+      },
+      "ok": 24,
+      "p50": 320.195,
+      "p90": 577.454,
+      "p99": 590.1195,
+      "max": 592.27,
+      "breaches": 0,
+      "round": 2,
+      "mode": "dynamic",
+      "mode_label": "Steered (InferencePool + EPP)",
+      "on_saturated": 0
+    },
+    {
+      "requests": 24,
+      "status": {
+        "200": 24
+      },
+      "ok": 24,
+      "p50": 232.685,
+      "p90": 3871.602,
+      "p99": 4394.6362,
+      "max": 4417.42,
+      "breaches": 4,
+      "round": 3,
+      "mode": "static",
+      "mode_label": "Envoy default (LEAST_REQUEST)",
+      "on_saturated": 4
+    },
+    {
+      "requests": 24,
+      "status": {
+        "200": 24
+      },
+      "ok": 24,
+      "p50": 210.13,
+      "p90": 490.734,
+      "p99": 556.9144,
+      "max": 559.61,
+      "breaches": 0,
+      "round": 3,
+      "mode": "dynamic",
+      "mode_label": "Steered (InferencePool + EPP)",
+      "on_saturated": 0
+    }
+  ],
+  "pipelines": [
+    {
+      "mode": "static",
+      "mode_label": "Envoy default (LEAST_REQUEST)",
+      "pipelines": 36,
+      "ok": 36,
+      "p50": 4549.695,
+      "p90": 8752.145,
+      "p99": 9643.6535,
+      "breaches": 24,
+      "hits": {
+        "per_pod": {
+          "vllm-sim-0": 35,
+          "vllm-sim-1": 81,
+          "vllm-sim-2": 64
+        },
+        "total": 180,
+        "on_saturated": 35
+      }
+    },
+    {
+      "mode": "dynamic",
+      "mode_label": "Steered (InferencePool + EPP)",
+      "pipelines": 36,
+      "ok": 36,
+      "p50": 698.0,
+      "p90": 939.54,
+      "p99": 1063.7475,
+      "breaches": 0,
+      "hits": {
+        "per_pod": {
+          "vllm-sim-0": 0,
+          "vllm-sim-1": 87,
+          "vllm-sim-2": 93
+        },
+        "total": 180,
+        "on_saturated": 0
+      }
+    }
+  ],
+  "deadline_fanout": [
+    {
+      "requests": 72,
+      "status": {
+        "200": 55,
+        "504": 17
+      },
+      "ok": 55,
+      "p50": 187.45,
+      "p90": 381.06,
+      "p99": 490.40540000000004,
+      "max": 519.02,
+      "breaches": 17,
+      "mode": "static",
+      "mode_label": "Envoy default (LEAST_REQUEST)",
+      "served_200": {
+        "vllm-sim-0": 0,
+        "vllm-sim-1": 23,
+        "vllm-sim-2": 32
+      },
+      "non_200": 17
+    },
+    {
+      "requests": 72,
+      "status": {
+        "200": 72
+      },
+      "ok": 72,
+      "p50": 272.39,
+      "p90": 545.2579999999999,
+      "p99": 655.4214000000002,
+      "max": 680.03,
+      "breaches": 0,
+      "mode": "dynamic",
+      "mode_label": "Steered (InferencePool + EPP)",
+      "served_200": {
+        "vllm-sim-0": 0,
+        "vllm-sim-1": 36,
+        "vllm-sim-2": 36
+      },
+      "non_200": 0
+    }
+  ],
+  "deadline_pipelines": [
+    {
+      "mode": "static",
+      "mode_label": "Envoy default (LEAST_REQUEST)",
+      "pipelines": 36,
+      "completed": 29,
+      "stalled": 7,
+      "stalled_by_stage": {
+        "fanout": 6,
+        "synthesizer": 1
+      },
+      "attempts": 213,
+      "retries": 39,
+      "status": {
+        "200": 167,
+        "504": 46
+      },
+      "p50": 2461.32,
+      "p90": 4508.722,
+      "p99": 6416.6236
+    },
+    {
+      "mode": "dynamic",
+      "mode_label": "Steered (InferencePool + EPP)",
+      "pipelines": 36,
+      "completed": 36,
+      "stalled": 0,
+      "stalled_by_stage": {},
+      "attempts": 180,
+      "retries": 0,
+      "status": {
+        "200": 180
+      },
+      "p50": 719.58,
+      "p90": 999.08,
+      "p99": 1139.6439999999998
+    }
+  ],
+  "context_window": [
+    {
+      "mode": "static",
+      "mode_label": "Envoy default (LEAST_REQUEST)",
+      "prompt_kind": "long",
+      "requests": 36,
+      "status": {
+        "400": 24,
+        "200": 12
+      },
+      "failed": 24,
+      "served_200": {
+        "ctx-sim-large-7c5cb7cc7b-hrnrf": 12
+      },
+      "example_error": "{\"error\":{\"message\":\"This model's maximum context length is 1024 tokens. However, you requested 3110 tokens in the messages. Please reduce the length of the messages\",\"type\":\"BadRequestError\",\"param\":"
+    },
+    {
+      "mode": "static",
+      "mode_label": "Envoy default (LEAST_REQUEST)",
+      "prompt_kind": "short",
+      "requests": 36,
+      "status": {
+        "200": 36
+      },
+      "failed": 0,
+      "served_200": {
+        "ctx-sim-large-7c5cb7cc7b-hrnrf": 9,
+        "ctx-sim-small-dd9f5b7b4-hcdxf": 27
+      },
+      "example_error": ""
+    },
+    {
+      "mode": "dynamic",
+      "mode_label": "Steered (InferencePool + EPP)",
+      "prompt_kind": "long",
+      "requests": 36,
+      "status": {
+        "200": 36
+      },
+      "failed": 0,
+      "served_200": {
+        "ctx-sim-large-7c5cb7cc7b-hrnrf": 36
+      },
+      "example_error": ""
+    },
+    {
+      "mode": "dynamic",
+      "mode_label": "Steered (InferencePool + EPP)",
+      "prompt_kind": "short",
+      "requests": 36,
+      "status": {
+        "200": 36
+      },
+      "failed": 0,
+      "served_200": {
+        "ctx-sim-small-dd9f5b7b4-hcdxf": 36
+      },
+      "example_error": ""
+    }
+  ],
+  "memory": [
+    {
+      "label": "Cilium agent, one per Node",
+      "containers": 2,
+      "mean_rss_mib": 159.715,
+      "values": [
+        139.36,
+        180.07
+      ]
+    },
+    {
+      "label": "Shared Envoy gateway proxy, one Pod",
+      "containers": 1,
+      "mean_rss_mib": 36.75,
+      "values": [
+        36.75
+      ]
+    },
+    {
+      "label": "Model container next to the sidecar, sidecar-compare",
+      "containers": 1,
+      "mean_rss_mib": 13.09,
+      "values": [
+        13.09
+      ]
+    },
+    {
+      "label": "Shared Endpoint Picker (EPP), one Pod",
+      "containers": 1,
+      "mean_rss_mib": 28.89,
+      "values": [
+        28.89
+      ]
+    },
+    {
+      "label": "Swarm client container, sidecarless, agent-swarm",
+      "containers": 1,
+      "mean_rss_mib": 5.54,
+      "values": [
+        5.54
+      ]
+    },
+    {
+      "label": "Model container, sidecarless, per Pod, agent-swarm",
+      "containers": 3,
+      "mean_rss_mib": 24.423333333333332,
+      "values": [
+        25.01,
+        23.99,
+        24.27
+      ]
+    },
+    {
+      "label": "Envoy sidecar container (istio-proxy), per Pod, sidecar-compare",
+      "containers": 1,
+      "mean_rss_mib": 33.27,
+      "values": [
+        33.27
+      ]
+    }
+  ],
+  "sidecars_in_swarm_namespace": 0
+}

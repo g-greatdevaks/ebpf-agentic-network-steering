@@ -1,0 +1,7 @@
+NAME                                    READY   STATUS    RESTARTS   AGE     IP             NODE                         NOMINATED NODE   READINESS GATES
+agent-gateway-istio-6b6bcdb9-xqtvj      1/1     Running   0          11m     10.244.1.153   agentic-steering-v2-worker   <none>           <none>
+agent-model-pool-epp-5dcf6c4878-7xpjf   1/1     Running   0          12m     10.244.1.90    agentic-steering-v2-worker   <none>           <none>
+swarm-client-5878bbcc89-zhmkf           1/1     Running   0          7m53s   10.244.1.127   agentic-steering-v2-worker   <none>           <none>
+vllm-sim-0                              1/1     Running   0          12m     10.244.1.1     agentic-steering-v2-worker   <none>           <none>
+vllm-sim-1                              1/1     Running   0          12m     10.244.1.97    agentic-steering-v2-worker   <none>           <none>
+vllm-sim-2                              1/1     Running   0          12m     10.244.1.76    agentic-steering-v2-worker   <none>           <none>
