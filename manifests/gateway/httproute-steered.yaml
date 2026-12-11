@@ -1,0 +1,28 @@
+# Dynamic L7 inference steering: Envoy delegates per-request endpoint selection
+# to the llm-d Endpoint Picker (EPP) via Gateway API Inference Extension (GAIE),
+# scoring live queue depth, KV-cache utilization, and prefix-cache locality.
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: dynamic-steered-route
+  namespace: agent-swarm
+  labels:
+    app.kubernetes.io/part-of: ebpf-agentic-network-steering
+    steering-mode: dynamic
+spec:
+  parentRefs:
+    - name: agent-gateway
+  hostnames:
+    - steered.swarm.local
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      timeouts:
+        request: 120s
+      backendRefs:
+        - group: inference.networking.k8s.io
+          kind: InferencePool
+          name: agent-model-pool
+          port: 8000

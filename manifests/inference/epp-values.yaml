@@ -1,0 +1,27 @@
+# Helm values for oci://ghcr.io/llm-d/charts/llm-d-router-gateway (v1.1.0)
+# Configures the GAIE InferencePool and Endpoint Picker (EPP) using queue-depth,
+# KV-cache utilization, and prefix-cache scorers.
+router:
+  modelServers:
+    matchLabels:
+      app: vllm-sim
+  epp:
+    replicas: 1
+    image:
+      registry: ghcr.io/llm-d
+      repository: llm-d-router-endpoint-picker
+      tag: v1.1.0
+      pullPolicy: IfNotPresent
+    resources:
+      requests:
+        cpu: 100m
+        memory: 256Mi
+      limits:
+        cpu: "1"
+        memory: 1Gi
+
+provider:
+  name: istio
+
+httpRoute:
+  create: false

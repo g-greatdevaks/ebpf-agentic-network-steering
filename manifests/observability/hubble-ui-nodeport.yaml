@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: hubble-ui-nodeport
+  namespace: kube-system
+  labels:
+    app.kubernetes.io/part-of: ebpf-agentic-network-steering
+spec:
+  type: NodePort
+  selector:
+    k8s-app: hubble-ui
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8081
+      nodePort: 31235

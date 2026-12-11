@@ -1,0 +1,79 @@
+# In-cluster swarm client: the Pod that the benchmark driver runs in.
+#
+# The Pod only idles. demo/bench-incluster.sh and demo/show-steering-incluster.sh pipe
+# demo/bench/bench_steering.py into it with `kubectl exec -i ... python3 -`, so the swarm
+# agents (threads of that driver) open their connections from this Pod's network
+# namespace. They call the gateway through its ClusterIP Service
+# (agent-gateway-istio.agent-swarm.svc.cluster.local), which makes every request
+# Pod-to-Pod traffic whose Service hop is translated by the Cilium socket-level load
+# balancer at connect() time.
+#
+# The namespace is labelled istio-injection=disabled, so the Pod has one container and
+# no sidecar. The nodeSelector places it on the worker Node next to the gateway proxy.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: swarm-client
+  namespace: agent-swarm
+  labels:
+    app: swarm-client
+    app.kubernetes.io/part-of: ebpf-agentic-network-steering
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: swarm-client
+  template:
+    metadata:
+      labels:
+        app: swarm-client
+        tier: agent-client
+        app.kubernetes.io/part-of: ebpf-agentic-network-steering
+    spec:
+      nodeSelector:
+        tier: agent-pool
+      terminationGracePeriodSeconds: 5
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65534
+        runAsGroup: 65534
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: agent
+          image: docker.io/library/python:3.13.18-alpine3.24
+          imagePullPolicy: IfNotPresent
+          command:
+            - python3
+            - -c
+            - |
+              import signal, sys
+              signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
+              signal.pause()
+          env:
+            - name: NODE_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: spec.nodeName
+            - name: PYTHONUNBUFFERED
+              value: "1"
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          volumeMounts:
+            - name: work
+              mountPath: /tmp
+          resources:
+            requests:
+              cpu: 100m
+              memory: 64Mi
+            limits:
+              cpu: "2"
+              memory: 256Mi
+      volumes:
+        - name: work
+          emptyDir:
+            sizeLimit: 64Mi

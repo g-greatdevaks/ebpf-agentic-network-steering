@@ -1,0 +1,62 @@
+# Deadline routes: the same two backends as httproute-static.yaml and
+# httproute-steered.yaml, reached through two additional hostnames, with one difference:
+# timeouts.request is 2s instead of 120s. Both routes carry the SAME value, so the only
+# variable between them is still how the endpoint is chosen.
+#
+# Why a route timeout and not a client deadline: the gateway enforces it for every
+# caller, and Envoy answers HTTP 504 when it expires, which the benchmark can count per
+# route. A client-side socket deadline would only show up as a client exception.
+#
+# Why 2s: the simulator's timings are compressed (a swarm request takes roughly 0.1 s to
+# 0.4 s on an idle replica, and the lab's single-request latency threshold is 1.5 s), so
+# 2s is several times the unloaded latency and still shorter than the wait behind a full
+# queue on a saturated replica. It is a lab-scale value, not a production recommendation.
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: static-deadline-route
+  namespace: agent-swarm
+  labels:
+    app.kubernetes.io/part-of: ebpf-agentic-network-steering
+    steering-mode: static
+spec:
+  parentRefs:
+    - name: agent-gateway
+  hostnames:
+    - static-deadline.swarm.local
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      timeouts:
+        request: 2s
+      backendRefs:
+        - name: vllm-sim-static
+          port: 8000
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: dynamic-deadline-route
+  namespace: agent-swarm
+  labels:
+    app.kubernetes.io/part-of: ebpf-agentic-network-steering
+    steering-mode: dynamic
+spec:
+  parentRefs:
+    - name: agent-gateway
+  hostnames:
+    - steered-deadline.swarm.local
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      timeouts:
+        request: 2s
+      backendRefs:
+        - group: inference.networking.k8s.io
+          kind: InferencePool
+          name: agent-model-pool
+          port: 8000

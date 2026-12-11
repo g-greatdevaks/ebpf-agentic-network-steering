@@ -1,0 +1,33 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: agent-gateway
+  namespace: agent-swarm
+  labels:
+    app.kubernetes.io/part-of: ebpf-agentic-network-steering
+spec:
+  gatewayClassName: istio
+  listeners:
+    - name: http
+      protocol: HTTP
+      port: 80
+      allowedRoutes:
+        namespaces:
+          from: Same
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: agent-gateway-nodeport
+  namespace: agent-swarm
+  labels:
+    app.kubernetes.io/part-of: ebpf-agentic-network-steering
+spec:
+  type: NodePort
+  selector:
+    gateway.networking.k8s.io/gateway-name: agent-gateway
+  ports:
+    - name: http
+      port: 80
+      targetPort: 80
+      nodePort: 30080

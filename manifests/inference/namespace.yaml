@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: agent-swarm
+  labels:
+    app.kubernetes.io/part-of: ebpf-agentic-network-steering
+    # Explicitly sidecarless: Cilium eBPF handles L3/L4 socketLB and observability.
+    istio-injection: disabled
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: sidecar-compare
+  labels:
+    app.kubernetes.io/part-of: ebpf-agentic-network-steering
+    # Used strictly to measure per-pod Envoy sidecar RSS vs. sidecarless pods.
+    istio-injection: enabled

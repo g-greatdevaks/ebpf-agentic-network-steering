@@ -1,0 +1,306 @@
+# Optional three-endpoint L7 HTTP routing workload for benchmarking the full
+# Pod -> Cilium eBPF (socketLB) -> Kubernetes Gateway API (shared Envoy) -> Backend Pods path.
+# Deployed temporarily by demo/bench-gateway-endpoints.sh and deleted afterward so
+# the core agent-swarm demo footprint stays unchanged.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalog-root
+  namespace: agent-swarm
+  labels:
+    app: catalog-root
+    app.kubernetes.io/part-of: ebpf-agentic-network-steering
+    app.kubernetes.io/component: catalog-bench
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: catalog-root
+  template:
+    metadata:
+      labels:
+        app: catalog-root
+        app.kubernetes.io/component: catalog-bench
+    spec:
+      nodeSelector:
+        tier: agent-pool
+      containers:
+        - name: fortio
+          image: fortio/fortio:1.77.0@sha256:516a4d9369652532ce85c1a7bb7893478fb8deb8f984df01d0a7cd7bcc3afeec
+          imagePullPolicy: IfNotPresent
+          args:
+            - server
+            - -http-port=8080
+            - -grpc-port=disabled
+            - -redirect-port=disabled
+            - -tcp-port=disabled
+            - -udp-port=disabled
+            - -loglevel=Warning
+            - -echo-server-default-params=size=256&header=x-origin-pod:catalog-root
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /fortio/
+              port: http
+            periodSeconds: 2
+          resources:
+            requests:
+              cpu: "250m"
+              memory: 64Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: catalog-root-svc
+  namespace: agent-swarm
+  labels:
+    app.kubernetes.io/part-of: ebpf-agentic-network-steering
+    app.kubernetes.io/component: catalog-bench
+spec:
+  type: ClusterIP
+  selector:
+    app: catalog-root
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalog-product
+  namespace: agent-swarm
+  labels:
+    app: catalog-product
+    app.kubernetes.io/part-of: ebpf-agentic-network-steering
+    app.kubernetes.io/component: catalog-bench
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: catalog-product
+  template:
+    metadata:
+      labels:
+        app: catalog-product
+        app.kubernetes.io/component: catalog-bench
+    spec:
+      nodeSelector:
+        tier: agent-pool
+      containers:
+        - name: fortio
+          image: fortio/fortio:1.77.0@sha256:516a4d9369652532ce85c1a7bb7893478fb8deb8f984df01d0a7cd7bcc3afeec
+          imagePullPolicy: IfNotPresent
+          args:
+            - server
+            - -http-port=8080
+            - -grpc-port=disabled
+            - -redirect-port=disabled
+            - -tcp-port=disabled
+            - -udp-port=disabled
+            - -loglevel=Warning
+            - -echo-server-default-params=size=1024&header=x-origin-pod:catalog-product
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /fortio/
+              port: http
+            periodSeconds: 2
+          resources:
+            requests:
+              cpu: "250m"
+              memory: 64Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: catalog-product-svc
+  namespace: agent-swarm
+  labels:
+    app.kubernetes.io/part-of: ebpf-agentic-network-steering
+    app.kubernetes.io/component: catalog-bench
+spec:
+  type: ClusterIP
+  selector:
+    app: catalog-product
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalog-menu
+  namespace: agent-swarm
+  labels:
+    app: catalog-menu
+    app.kubernetes.io/part-of: ebpf-agentic-network-steering
+    app.kubernetes.io/component: catalog-bench
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: catalog-menu
+  template:
+    metadata:
+      labels:
+        app: catalog-menu
+        app.kubernetes.io/component: catalog-bench
+    spec:
+      nodeSelector:
+        tier: agent-pool
+      containers:
+        - name: fortio
+          image: fortio/fortio:1.77.0@sha256:516a4d9369652532ce85c1a7bb7893478fb8deb8f984df01d0a7cd7bcc3afeec
+          imagePullPolicy: IfNotPresent
+          args:
+            - server
+            - -http-port=8080
+            - -grpc-port=disabled
+            - -redirect-port=disabled
+            - -tcp-port=disabled
+            - -udp-port=disabled
+            - -loglevel=Warning
+            - -echo-server-default-params=size=4096&header=x-origin-pod:catalog-menu
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /fortio/
+              port: http
+            periodSeconds: 2
+          resources:
+            requests:
+              cpu: "250m"
+              memory: 64Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: catalog-menu-svc
+  namespace: agent-swarm
+  labels:
+    app.kubernetes.io/part-of: ebpf-agentic-network-steering
+    app.kubernetes.io/component: catalog-bench
+spec:
+  type: ClusterIP
+  selector:
+    app: catalog-menu
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalog-bench-client
+  namespace: agent-swarm
+  labels:
+    app: catalog-bench-client
+    app.kubernetes.io/part-of: ebpf-agentic-network-steering
+    app.kubernetes.io/component: catalog-bench
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: catalog-bench-client
+  template:
+    metadata:
+      labels:
+        app: catalog-bench-client
+        app.kubernetes.io/component: catalog-bench
+    spec:
+      nodeSelector:
+        tier: agent-pool
+      containers:
+        - name: fortio
+          image: fortio/fortio:1.77.0@sha256:516a4d9369652532ce85c1a7bb7893478fb8deb8f984df01d0a7cd7bcc3afeec
+          imagePullPolicy: IfNotPresent
+          args:
+            - server
+            - -http-port=8080
+            - -grpc-port=disabled
+            - -redirect-port=disabled
+            - -tcp-port=disabled
+            - -udp-port=disabled
+            - -loglevel=Warning
+          resources:
+            requests:
+              cpu: "250m"
+              memory: 64Mi
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: catalog-endpoints-route
+  namespace: agent-swarm
+  labels:
+    app.kubernetes.io/part-of: ebpf-agentic-network-steering
+    app.kubernetes.io/component: catalog-bench
+spec:
+  parentRefs:
+    - name: agent-gateway
+  hostnames:
+    - catalog.swarm.local
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /catalog/menu/items
+      filters:
+        - type: URLRewrite
+          urlRewrite:
+            path:
+              type: ReplacePrefixMatch
+              replacePrefixMatch: /echo
+        - type: ResponseHeaderModifier
+          responseHeaderModifier:
+            set:
+              - name: x-catalog-route
+                value: catalog-menu-items
+      backendRefs:
+        - name: catalog-menu-svc
+          port: 8080
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /catalog/product
+      filters:
+        - type: URLRewrite
+          urlRewrite:
+            path:
+              type: ReplacePrefixMatch
+              replacePrefixMatch: /echo
+        - type: ResponseHeaderModifier
+          responseHeaderModifier:
+            set:
+              - name: x-catalog-route
+                value: catalog-product
+      backendRefs:
+        - name: catalog-product-svc
+          port: 8080
+    - matches:
+        - path:
+            type: Exact
+            value: /catalog
+      filters:
+        - type: URLRewrite
+          urlRewrite:
+            path:
+              type: ReplaceFullPath
+              replaceFullPath: /echo
+        - type: ResponseHeaderModifier
+          responseHeaderModifier:
+            set:
+              - name: x-catalog-route
+                value: catalog-root
+      backendRefs:
+        - name: catalog-root-svc
+          port: 8080

@@ -1,0 +1,59 @@
+# Helm values for oci://ghcr.io/llm-d/charts/llm-d-router-gateway (v1.1.0), second release
+# "ctx-model-pool": InferencePool + Endpoint Picker (EPP) for the context-window scenario.
+#
+# Unlike the main pool (manifests/inference/epp-values.yaml, chart default plugins), this
+# EPP adds the context-length-aware plugin. It compares the token count of each request
+# (estimated by the EPP's built-in token producer) with the range every Pod declares in
+# the label llm-d.ai/context-length-range. enableFiltering makes it a hard rule: a Pod
+# whose range does not contain the request is not a candidate.
+router:
+  modelServers:
+    matchLabels:
+      app: ctx-sim
+  epp:
+    replicas: 1
+    image:
+      registry: ghcr.io/llm-d
+      repository: llm-d-router-endpoint-picker
+      tag: v1.1.0
+      pullPolicy: IfNotPresent
+    resources:
+      requests:
+        cpu: 100m
+        memory: 256Mi
+      limits:
+        cpu: "1"
+        memory: 1Gi
+    pluginsConfigFile: context-plugins.yaml
+    pluginsCustomConfig:
+      context-plugins.yaml: |
+        apiVersion: llm-d.ai/v1
+        kind: EndpointPickerConfig
+        plugins:
+        - type: context-length-aware
+          parameters:
+            label: llm-d.ai/context-length-range
+            enableFiltering: true
+        - type: queue-scorer
+        - type: kv-cache-utilization-scorer
+        - type: metrics-data-source
+          parameters:
+            scheme: "http"
+            path: "/metrics"
+            insecureSkipVerify: true
+        - type: core-metrics-extractor
+        schedulingProfiles:
+        - name: default
+          plugins:
+          - pluginRef: context-length-aware
+            weight: 3
+          - pluginRef: queue-scorer
+            weight: 2
+          - pluginRef: kv-cache-utilization-scorer
+            weight: 2
+
+provider:
+  name: istio
+
+httpRoute:
+  create: false
