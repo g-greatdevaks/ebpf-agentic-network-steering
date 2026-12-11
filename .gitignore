@@ -1,0 +1,22 @@
+# Local slide artifacts (contain conference-specific logo assets not redistributed in git)
+slides/index.local.html
+slides/assets/
+
+# Transient benchmark runs (keep results/baseline/ and results/report.html)
+results/runs/
+results/*.tmp
+
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# OS and editor artifacts
+.DS_Store
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Local slide runner log
+slides/runner.log
