@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<TargetEndpoint name="default">
+  <PreFlow name="PreFlow">
+    <Request>
+      <Step>
+        <Name>prepare-upstream</Name>
+      </Step>
+    </Request>
+    <Response/>
+  </PreFlow>
+  <Flows/>
+  <HTTPTargetConnection>
+    <!-- Host and port come from the TargetServer "inference-gateway" of the environment. -->
+    <LoadBalancer>
+      <Server name="inference-gateway"/>
+    </LoadBalancer>
+    <Path>/v1</Path>
+  </HTTPTargetConnection>
+</TargetEndpoint>

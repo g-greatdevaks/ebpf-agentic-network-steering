@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Quota continueOnError="false" enabled="true" name="request-quota">
+  <DisplayName>request-quota</DisplayName>
+  <!-- One counter per consumer app. verify-api-key resolves the app from the API key. -->
+  <Identifier ref="developer.app.name"/>
+  <!-- Limit, interval, and time unit are read from the API product of the consumer app. -->
+  <UseQuotaConfigInAPIProduct stepName="verify-api-key">
+    <DefaultConfig>
+      <Allow>30</Allow>
+      <Interval>1</Interval>
+      <TimeUnit>minute</TimeUnit>
+    </DefaultConfig>
+  </UseQuotaConfigInAPIProduct>
+  <Distributed>false</Distributed>
+  <Synchronous>true</Synchronous>
+</Quota>

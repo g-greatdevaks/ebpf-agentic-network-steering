@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<LLMTokenQuota continueOnError="false" enabled="true" name="llm-token-quota-count">
+  <DisplayName>llm-token-quota-count</DisplayName>
+  <!-- Counting half. It shares its counter with llm-token-quota-enforce. -->
+  <SharedName>swarm-llm-tokens</SharedName>
+  <CountOnly>true</CountOnly>
+  <Identifier ref="developer.app.name"/>
+  <Allow count="60"/>
+  <Interval>1</Interval>
+  <TimeUnit>minute</TimeUnit>
+  <Distributed>true</Distributed>
+  <!-- The token usage is read from the OpenAI-compatible response of the model replica. -->
+  <LLMTokenUsageSource>{jsonPath('$.usage.total_tokens',response.content,true)}</LLMTokenUsageSource>
+  <LLMModelSource>{jsonPath('$.model',response.content,true)}</LLMModelSource>
+</LLMTokenQuota>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<LLMTokenQuota continueOnError="false" enabled="true" name="llm-token-quota-enforce">
+  <DisplayName>llm-token-quota-enforce</DisplayName>
+  <!-- Enforcement half. It shares its counter with llm-token-quota-count. -->
+  <SharedName>swarm-llm-tokens</SharedName>
+  <EnforceOnly>true</EnforceOnly>
+  <Identifier ref="developer.app.name"/>
+  <!-- The budget is small so that the limit is visible in a live demo. -->
+  <Allow count="60"/>
+  <Interval>1</Interval>
+  <TimeUnit>minute</TimeUnit>
+  <Distributed>true</Distributed>
+</LLMTokenQuota>

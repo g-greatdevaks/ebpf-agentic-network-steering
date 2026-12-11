@@ -1,0 +1,22 @@
+[
+  {
+    "developerEmail": "swarm-team@example.com",
+    "name": "planner-agent",
+    "displayName": "planner-agent",
+    "callbackUrl": "",
+    "apiProducts": [
+      "swarm-inference-basic"
+    ],
+    "expiryType": "never"
+  },
+  {
+    "developerEmail": "swarm-team@example.com",
+    "name": "worker-agent",
+    "displayName": "worker-agent",
+    "callbackUrl": "",
+    "apiProducts": [
+      "swarm-inference-basic"
+    ],
+    "expiryType": "never"
+  }
+]

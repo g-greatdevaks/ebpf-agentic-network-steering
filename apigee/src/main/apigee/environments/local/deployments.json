@@ -1,0 +1,6 @@
+{
+  "proxies": [
+    "swarm-inference"
+  ],
+  "sharedflows": []
+}

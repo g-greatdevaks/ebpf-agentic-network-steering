@@ -1,0 +1,9 @@
+[
+  {
+    "enabled": true,
+    "name": "inference-gateway",
+    "description": "Shared Envoy gateway of the lab (Kubernetes Gateway API), as seen from the emulator container.",
+    "host": "host.docker.internal",
+    "port": 18080
+  }
+]

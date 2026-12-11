@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<PromptTokenLimit continueOnError="false" enabled="true" name="prompt-token-limit">
+  <DisplayName>prompt-token-limit</DisplayName>
+  <!-- The prompt is the content of the last message of an OpenAI-compatible chat request. -->
+  <UserPromptSource>{jsonPath('$.messages[-1].content',request.content,true)}</UserPromptSource>
+  <Identifier ref="developer.app.name"/>
+  <Rate>1000pm</Rate>
+  <UseEffectiveCount>true</UseEffectiveCount>
+</PromptTokenLimit>

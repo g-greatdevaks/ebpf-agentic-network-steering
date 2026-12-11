@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<APIProxy name="swarm-inference">
+  <DisplayName>swarm-inference</DisplayName>
+  <Description>North-south entry point in front of the model-aware inference gateway of the lab.</Description>
+</APIProxy>

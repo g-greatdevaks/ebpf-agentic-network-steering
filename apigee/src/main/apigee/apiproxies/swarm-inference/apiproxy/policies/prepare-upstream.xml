@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<AssignMessage continueOnError="false" enabled="true" name="prepare-upstream">
+  <DisplayName>prepare-upstream</DisplayName>
+  <!-- The API key is for Apigee only. It is not forwarded to the inference gateway. -->
+  <Remove>
+    <Headers>
+      <Header name="x-api-key"/>
+    </Headers>
+  </Remove>
+  <!--
+    The Host header selects the HTTPRoute on the inference gateway. The value
+    comes from the environment-level property set "upstream".
+  -->
+  <AssignVariable>
+    <Name>target.header.host</Name>
+    <Template>{propertyset.upstream.host_header}</Template>
+  </AssignVariable>
+  <IgnoreUnresolvedVariables>false</IgnoreUnresolvedVariables>
+  <AssignTo createNew="false" transport="http" type="request"/>
+</AssignMessage>
