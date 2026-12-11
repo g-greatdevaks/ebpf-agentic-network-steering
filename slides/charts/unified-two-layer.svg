@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 396" role="img" aria-label="Unified two-layer architecture combining eBPF dataplane and model-aware L7 steering">
+<defs><marker id="uni-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#0284c7"/></marker><marker id="uni-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#059669"/></marker><marker id="uni-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#d97706"/></marker><marker id="uni-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#64748b"/></marker><marker id="uni-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#4f46e5"/></marker><marker id="uni-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#e11d48"/></marker></defs>
+<rect x="14" y="10" width="952" height="256" rx="14" fill="#f8fafc" stroke="#4f46e5" stroke-width="2"/>
+<text x="30.0" y="32.0" text-anchor="start" style="font-size:13px;font-weight:700;fill:#3730a3;">LAYER 2: Model-Aware L7 Steering (Decides WHICH replica answers: runs on any CNI)</text>
+<rect x="276" y="42" width="366" height="76" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+<text x="459.0" y="62.0" text-anchor="middle" style="font-size:13px;font-weight:700;fill:#065f46;">llm-d Endpoint Picker (GAIE InferencePool)</text>
+<text x="459.0" y="81.0" text-anchor="middle" style="font-size:11px;fill:#334155;">Scrapes /metrics: queue depth, KV cache, prefix</text>
+<text x="459.0" y="100.0" text-anchor="middle" style="font-size:11px;font-weight:700;fill:#047857;">1 shared Pod (28.9 MiB) | optional context-length plugin</text>
+<rect x="34" y="162" width="186" height="92" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.8"/>
+<text x="127.0" y="188.0" text-anchor="middle" style="font-size:13.5px;font-weight:700;">Swarm Client Pod</text>
+<text x="127.0" y="208.0" text-anchor="middle" style="font-size:11px;fill:#64748b;">Planner, 3 Workers, Synth</text>
+<text x="127.0" y="234.0" text-anchor="middle" style="font-size:11.5px;font-weight:700;fill:#047857;">0 MiB sidecar</text>
+<rect x="324" y="162" width="270" height="92" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+<text x="459.0" y="186.0" text-anchor="middle" style="font-size:13.5px;font-weight:700;">Shared Envoy Gateway</text>
+<text x="459.0" y="206.0" text-anchor="middle" style="font-size:11px;fill:#64748b;">Kubernetes Gateway API (Istio GW)</text>
+<text x="459.0" y="232.0" text-anchor="middle" style="font-size:11.5px;font-weight:700;fill:#4338ca;">1 shared Pod (36.8 MiB)</text>
+<rect x="766" y="56" width="180" height="46" rx="8" fill="#fff1f2" stroke="#e11d48" stroke-width="1.8"/>
+<text x="856.0" y="84.0" text-anchor="middle" style="font-size:12px;font-weight:700;fill:#be123c;">vllm-sim-0 (busy)</text>
+<rect x="766" y="140" width="180" height="46" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+<text x="856.0" y="168.0" text-anchor="middle" style="font-size:12px;font-weight:700;fill:#065f46;">vllm-sim-1 (healthy)</text>
+<rect x="766" y="204" width="180" height="46" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+<text x="856.0" y="232.0" text-anchor="middle" style="font-size:12px;font-weight:700;fill:#065f46;">vllm-sim-2 (healthy)</text>
+<line x1="220" y1="208" x2="322" y2="208" stroke="#0284c7" stroke-width="2.2" marker-end="url(#uni-sky)"/>
+<text x="271.0" y="198.0" text-anchor="middle" style="font-size:11px;font-weight:700;fill:#0284c7;">1. Request</text>
+<line x1="424" y1="162" x2="424" y2="120" stroke="#059669" stroke-width="2.2" marker-end="url(#uni-green)"/>
+<text x="414.0" y="145.0" text-anchor="end" style="font-size:11px;font-weight:700;fill:#047857;">2. ext_proc</text>
+<line x1="494" y1="118" x2="494" y2="160" stroke="#059669" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#uni-green)"/>
+<text x="504.0" y="145.0" text-anchor="start" style="font-size:11px;font-weight:700;fill:#047857;">3. Pod IP</text>
+<line x1="766" y1="79" x2="644" y2="79" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#uni-slate)"/>
+<text x="705.0" y="70.0" text-anchor="middle" style="font-size:11px;font-weight:600;fill:#64748b;">/metrics</text>
+<path d="M 594 196 L 764 164" stroke="#059669" stroke-width="2.2" fill="none" marker-end="url(#uni-green)"/>
+<path d="M 594 218 L 764 227" stroke="#059669" stroke-width="2.2" fill="none" marker-end="url(#uni-green)"/>
+<text x="679.0" y="166.0" text-anchor="middle" style="font-size:11px;font-weight:700;fill:#047857;">4. Steered</text>
+<rect x="14" y="282" width="952" height="104" rx="14" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+<text x="30.0" y="304.0" text-anchor="start" style="font-size:12.5px;font-weight:700;fill:#0c4a6e;">LAYER 1: Sidecarless eBPF-Powered Dataplane (No sidecars needed; substitutes for kube-proxy: Cilium 1.20.5 + Hubble)</text>
+<rect x="34" y="318" width="210" height="56" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.8"/>
+<text x="139.0" y="341.0" text-anchor="middle" style="font-size:12px;font-weight:700;">No kube-proxy / iptables</text>
+<text x="139.0" y="360.0" text-anchor="middle" style="font-size:10.5px;fill:#64748b;">KubeProxyReplacement: True</text>
+<rect x="264" y="318" width="224" height="56" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.8"/>
+<text x="376.0" y="341.0" text-anchor="middle" style="font-size:12px;font-weight:700;">socketLB at connect()</text>
+<text x="376.0" y="360.0" text-anchor="middle" style="font-size:10.5px;fill:#64748b;">ClusterIP -&gt; Gateway Pod IP</text>
+<rect x="508" y="318" width="214" height="56" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.8"/>
+<text x="615.0" y="341.0" text-anchor="middle" style="font-size:12px;font-weight:700;">Host: BPF + Masq: BPF</text>
+<text x="615.0" y="360.0" text-anchor="middle" style="font-size:10.5px;fill:#64748b;">eBPF peer redirect &amp; SNAT</text>
+<rect x="742" y="318" width="204" height="56" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.8"/>
+<text x="844.0" y="341.0" text-anchor="middle" style="font-size:12px;font-weight:700;">Hubble Flow Visibility</text>
+<text x="844.0" y="360.0" text-anchor="middle" style="font-size:10.5px;fill:#64748b;">Live Pod-named flow map</text>
+<line x1="127" y1="254" x2="127" y2="280" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#uni-sky)"/>
+<line x1="459" y1="280" x2="459" y2="256" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#uni-sky)"/>
+</svg>

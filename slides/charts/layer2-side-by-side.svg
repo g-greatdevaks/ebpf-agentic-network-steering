@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 340" role="img" aria-label="Side-by-side comparison of default Envoy route and model-aware steered route">
+<defs><marker id="cmp-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#0284c7"/></marker><marker id="cmp-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#059669"/></marker><marker id="cmp-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#d97706"/></marker><marker id="cmp-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#64748b"/></marker><marker id="cmp-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#4f46e5"/></marker><marker id="cmp-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#e11d48"/></marker></defs>
+<rect x="12" y="10" width="956" height="148" rx="14" fill="#fff1f2" stroke="#fecdd3" stroke-width="1.8"/>
+<text x="28.0" y="34.0" text-anchor="start" style="font-size:13px;font-weight:700;fill:#be123c;">BASELINE: Default Envoy Route (Host: static.swarm.local): Blind to Backend Saturation</text>
+<rect x="30" y="50" width="148" height="86" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.8"/>
+<text x="104.0" y="84.0" text-anchor="middle" style="font-size:13px;font-weight:700;">Swarm Client</text>
+<text x="104.0" y="104.0" text-anchor="middle" style="font-size:11px;fill:#64748b;">static.swarm.local</text>
+<rect x="224" y="50" width="174" height="86" rx="8" fill="#ffffff" stroke="#4f46e5" stroke-width="1.8"/>
+<text x="311.0" y="78.0" text-anchor="middle" style="font-size:13px;font-weight:700;">Shared Envoy GW</text>
+<text x="311.0" y="98.0" text-anchor="middle" style="font-size:11px;fill:#64748b;">Same Envoy Pod</text>
+<text x="311.0" y="116.0" text-anchor="middle" style="font-size:10.5px;fill:#4338ca;">(36.8 MiB RSS)</text>
+<rect x="444" y="50" width="210" height="86" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5,4"/>
+<text x="549.0" y="76.0" text-anchor="middle" style="font-size:12px;font-weight:700;fill:#92400e;">K8s Service + LEAST_REQUEST</text>
+<text x="549.0" y="96.0" text-anchor="middle" style="font-size:11px;fill:#64748b;">Counts only proxy&#x27;s own</text>
+<text x="549.0" y="113.0" text-anchor="middle" style="font-size:11px;fill:#64748b;">in-flight connections</text>
+<rect x="704" y="46" width="246" height="46" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.8"/>
+<text x="827.0" y="66.0" text-anchor="middle" style="font-size:12px;font-weight:700;fill:#be123c;">vllm-sim-0 (BUSY): 12 of 72 reqs</text>
+<text x="827.0" y="83.0" text-anchor="middle" style="font-size:11px;font-weight:700;fill:#e11d48;">Queued -&gt; p99 = 5171.8 ms</text>
+<rect x="704" y="102" width="246" height="42" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.8"/>
+<text x="827.0" y="127.0" text-anchor="middle" style="font-size:11.5px;font-weight:600;fill:#065f46;">vllm-sim-1 &amp; vllm-sim-2 (healthy)</text>
+<line x1="178" y1="93" x2="222" y2="93" stroke="#0284c7" stroke-width="2" marker-end="url(#cmp-sky)"/>
+<line x1="398" y1="93" x2="442" y2="93" stroke="#d97706" stroke-width="2" marker-end="url(#cmp-amber)"/>
+<path d="M 654 84 L 702 68" stroke="#e11d48" stroke-width="2.4" fill="none" marker-end="url(#cmp-rose)"/>
+<path d="M 654 104 L 702 122" stroke="#059669" stroke-width="1.8" fill="none" marker-end="url(#cmp-green)"/>
+<rect x="12" y="176" width="956" height="154" rx="14" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.8"/>
+<text x="28.0" y="200.0" text-anchor="start" style="font-size:13px;font-weight:700;fill:#065f46;">STEERED: Model-Aware Route (Host: steered.swarm.local): Live Queue, KV Cache &amp; Prefix Scoring</text>
+<rect x="30" y="220" width="148" height="86" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.8"/>
+<text x="104.0" y="254.0" text-anchor="middle" style="font-size:13px;font-weight:700;">Swarm Client</text>
+<text x="104.0" y="274.0" text-anchor="middle" style="font-size:11px;fill:#64748b;">steered.swarm.local</text>
+<rect x="224" y="220" width="174" height="86" rx="8" fill="#ffffff" stroke="#4f46e5" stroke-width="1.8"/>
+<text x="311.0" y="248.0" text-anchor="middle" style="font-size:13px;font-weight:700;">Shared Envoy GW</text>
+<text x="311.0" y="268.0" text-anchor="middle" style="font-size:11px;fill:#64748b;">Same Envoy Pod</text>
+<text x="311.0" y="286.0" text-anchor="middle" style="font-size:10.5px;font-weight:600;fill:#047857;">calls ext_proc per req</text>
+<rect x="444" y="214" width="210" height="100" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.8"/>
+<text x="549.0" y="236.0" text-anchor="middle" style="font-size:12px;font-weight:700;fill:#065f46;">GAIE InferencePool + llm-d EPP</text>
+<text x="549.0" y="256.0" text-anchor="middle" style="font-size:11px;fill:#334155;">1. queue-scorer</text>
+<text x="549.0" y="273.0" text-anchor="middle" style="font-size:11px;fill:#334155;">2. kv-cache-utilization-scorer</text>
+<text x="549.0" y="290.0" text-anchor="middle" style="font-size:11px;fill:#334155;">3. prefix-cache-scorer</text>
+<text x="549.0" y="306.0" text-anchor="middle" style="font-size:10px;fill:#64748b;">(+ optional context-length plugin)</text>
+<rect x="704" y="214" width="246" height="44" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8" stroke-dasharray="5,4"/>
+<text x="827.0" y="234.0" text-anchor="middle" style="font-size:12px;font-weight:700;fill:#065f46;">vllm-sim-0 (BUSY): 0 of 72 reqs</text>
+<text x="827.0" y="250.0" text-anchor="middle" style="font-size:10.5px;fill:#64748b;">Skipped automatically via /metrics</text>
+<rect x="704" y="268" width="246" height="48" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.8"/>
+<text x="827.0" y="289.0" text-anchor="middle" style="font-size:12px;font-weight:700;fill:#065f46;">vllm-sim-1 &amp; vllm-sim-2: 72 of 72 reqs</text>
+<text x="827.0" y="307.0" text-anchor="middle" style="font-size:11px;font-weight:700;fill:#047857;">Fast -&gt; p99 = 611.4 ms (8.46x faster)</text>
+<line x1="178" y1="263" x2="222" y2="263" stroke="#0284c7" stroke-width="2" marker-end="url(#cmp-sky)"/>
+<line x1="398" y1="263" x2="442" y2="263" stroke="#059669" stroke-width="2.2" marker-end="url(#cmp-green)"/>
+<path d="M 702 236 L 656 236" stroke="#64748b" stroke-width="1.4" stroke-dasharray="3,3" fill="none" marker-end="url(#cmp-slate)"/>
+<text x="679.0" y="228.0" text-anchor="middle" style="font-size:9.5px;fill:#64748b;">/metrics</text>
+<path d="M 654 276 L 702 292" stroke="#059669" stroke-width="2.6" fill="none" marker-end="url(#cmp-green)"/>
+</svg>

@@ -1,0 +1,43 @@
+{
+  "commands": [
+    {
+      "id": "check-ebpf-incluster",
+      "title": "Prove that the traffic of the in-cluster swarm client takes the Cilium eBPF path",
+      "phase": "Demo 1",
+      "argv": ["./demo/check-ebpf-incluster.sh"],
+      "env": {"CLUSTER_NAME": "agentic-steering-v2"},
+      "timeout_seconds": 90
+    },
+    {
+      "id": "pod-status",
+      "title": "List the Gateway, the routes, the InferencePool, and the Pods of the swarm namespace",
+      "phase": "Demo 1",
+      "argv": ["kubectl", "--context", "kind-agentic-steering-v2", "get", "pods,gateway,httproute,inferencepool", "-n", "agent-swarm", "-o", "wide"],
+      "env": {"CLUSTER_NAME": "agentic-steering-v2"},
+      "timeout_seconds": 30
+    },
+    {
+      "id": "show-steering-incluster",
+      "title": "Load one replica (vllm-sim-0) with background traffic, then send the same 18-request agent burst through both routes",
+      "phase": "Demo 2",
+      "argv": ["./demo/show-steering-incluster.sh"],
+      "env": {"CLUSTER_NAME": "agentic-steering-v2"},
+      "timeout_seconds": 180
+    },
+    {
+      "id": "show-steering-deadline",
+      "title": "Repeat the same burst with a 2-second route timeout on both routes to compare HTTP 504 timeout counts",
+      "phase": "Demo 2",
+      "argv": ["./demo/show-steering-incluster.sh", "--deadline"],
+      "env": {"CLUSTER_NAME": "agentic-steering-v2"},
+      "timeout_seconds": 180
+    },
+    {
+      "id": "apigee-demo",
+      "title": "Send the demonstration requests through the Apigee Emulator: HTTP 200, 401, and 429",
+      "phase": "Demo 3",
+      "argv": ["./apigee/scripts/demo.sh"],
+      "timeout_seconds": 240
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 286" role="img" aria-label="p99 latency by scenario and route">
+<line x1="78" y1="234.0" x2="960" y2="234.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="70.0" y="238.0" text-anchor="end" style="font-size:11px;fill:#64748b;">0 ms</text>
+<line x1="78" y1="186.5" x2="960" y2="186.5" stroke="#e2e8f0" stroke-width="1"/>
+<text x="70.0" y="190.5" text-anchor="end" style="font-size:11px;fill:#64748b;">2,500 ms</text>
+<line x1="78" y1="139.0" x2="960" y2="139.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="70.0" y="143.0" text-anchor="end" style="font-size:11px;fill:#64748b;">5,000 ms</text>
+<line x1="78" y1="91.5" x2="960" y2="91.5" stroke="#e2e8f0" stroke-width="1"/>
+<text x="70.0" y="95.5" text-anchor="end" style="font-size:11px;fill:#64748b;">7,500 ms</text>
+<line x1="78" y1="44.0" x2="960" y2="44.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="70.0" y="48.0" text-anchor="end" style="font-size:11px;fill:#64748b;">10,000 ms</text>
+<rect x="78" y="10" width="12" height="12" rx="2" fill="#e11d48"/>
+<text x="96.0" y="21.0" text-anchor="start" style="font-size:12.5px;font-weight:600;">Envoy default (LEAST_REQUEST), p99</text>
+<rect x="378" y="10" width="12" height="12" rx="2" fill="#059669"/>
+<text x="396.0" y="21.0" text-anchor="start" style="font-size:12.5px;font-weight:600;">Steered (InferencePool + llm-d EPP), p99</text>
+<rect x="118.2" y="223.3" width="62.0" height="10.7" rx="4" fill="#e11d48"/>
+<text x="149.2" y="217.3" text-anchor="middle" style="font-size:12px;font-weight:700;">563.7</text>
+<rect x="196.2" y="223.7" width="62.0" height="10.3" rx="4" fill="#059669"/>
+<text x="227.2" y="217.7" text-anchor="middle" style="font-size:12px;font-weight:700;">540.4</text>
+<text x="188.2" y="254.0" text-anchor="middle" style="font-size:13px;font-weight:700;">No replica saturated</text>
+<text x="188.2" y="272.0" text-anchor="middle" style="font-size:12px;font-weight:700;fill:#64748b;">1.04x faster</text>
+<rect x="338.8" y="135.7" width="62.0" height="98.3" rx="4" fill="#e11d48"/>
+<text x="369.8" y="129.7" text-anchor="middle" style="font-size:12px;font-weight:700;">5171.8</text>
+<rect x="416.8" y="222.4" width="62.0" height="11.6" rx="4" fill="#059669"/>
+<text x="447.8" y="216.4" text-anchor="middle" style="font-size:12px;font-weight:700;">611.4</text>
+<text x="408.8" y="254.0" text-anchor="middle" style="font-size:13px;font-weight:700;">One replica saturated</text>
+<text x="408.8" y="272.0" text-anchor="middle" style="font-size:12px;font-weight:700;fill:#047857;">8.46x faster</text>
+<rect x="559.2" y="145.6" width="62.0" height="88.4" rx="4" fill="#e11d48"/>
+<text x="590.2" y="139.6" text-anchor="middle" style="font-size:12px;font-weight:700;">4650.1</text>
+<rect x="637.2" y="214.5" width="62.0" height="19.5" rx="4" fill="#059669"/>
+<text x="668.2" y="208.5" text-anchor="middle" style="font-size:12px;font-weight:700;">1027.7</text>
+<text x="629.2" y="254.0" text-anchor="middle" style="font-size:13px;font-weight:700;">Two replicas saturated</text>
+<text x="629.2" y="272.0" text-anchor="middle" style="font-size:12px;font-weight:700;fill:#047857;">4.52x faster</text>
+<rect x="779.8" y="50.8" width="62.0" height="183.2" rx="4" fill="#e11d48"/>
+<text x="810.8" y="44.8" text-anchor="middle" style="font-size:12px;font-weight:700;">9643.7</text>
+<rect x="857.8" y="213.8" width="62.0" height="20.2" rx="4" fill="#059669"/>
+<text x="888.8" y="207.8" text-anchor="middle" style="font-size:12px;font-weight:700;">1063.7</text>
+<text x="849.8" y="254.0" text-anchor="middle" style="font-size:13px;font-weight:700;">3-stage pipelines (1 saturated)</text>
+<text x="849.8" y="272.0" text-anchor="middle" style="font-size:12px;font-weight:700;fill:#047857;">9.07x faster</text>
+<line x1="78" y1="234" x2="960" y2="234" stroke="#334155" stroke-width="1.2"/>
+</svg>

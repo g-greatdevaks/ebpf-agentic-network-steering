@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 202" role="img" aria-label="Traditional per-Pod sidecar pattern versus sidecarless eBPF and shared gateway">
+<defs><marker id="sdc-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#0284c7"/></marker><marker id="sdc-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#059669"/></marker><marker id="sdc-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#d97706"/></marker><marker id="sdc-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#64748b"/></marker><marker id="sdc-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#4f46e5"/></marker><marker id="sdc-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#e11d48"/></marker></defs>
+<rect x="10" y="6" width="474" height="190" rx="12" fill="#fff1f2" stroke="#fecdd3" stroke-width="1.8"/>
+<text x="24.0" y="27.0" text-anchor="start" style="font-size:12px;font-weight:700;fill:#be123c;">TRADITIONAL: Per-Pod Sidecar Pattern (What We Remove)</text>
+<rect x="24" y="38" width="160" height="114" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5,4"/>
+<text x="104.0" y="55.0" text-anchor="middle" style="font-size:11px;font-weight:700;fill:#334155;">Pod: swarm-client</text>
+<rect x="34" y="63" width="140" height="34" rx="6" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.8"/>
+<text x="104.0" y="84.0" text-anchor="middle" style="font-size:11px;font-weight:600;">Agent container</text>
+<rect x="34" y="104" width="140" height="38" rx="6" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.8"/>
+<text x="104.0" y="121.0" text-anchor="middle" style="font-size:10.5px;font-weight:700;fill:#be123c;">istio-proxy sidecar</text>
+<text x="104.0" y="136.0" text-anchor="middle" style="font-size:10px;fill:#e11d48;">33.3 MiB RAM</text>
+<rect x="294" y="38" width="176" height="114" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5,4"/>
+<text x="382.0" y="55.0" text-anchor="middle" style="font-size:11px;font-weight:700;fill:#334155;">Pod: vllm-sim-0..2 (x3)</text>
+<rect x="304" y="63" width="156" height="34" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+<text x="382.0" y="84.0" text-anchor="middle" style="font-size:11px;font-weight:600;">Model container</text>
+<rect x="304" y="104" width="156" height="38" rx="6" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.8"/>
+<text x="382.0" y="121.0" text-anchor="middle" style="font-size:10.5px;font-weight:700;fill:#be123c;">istio-proxy sidecar</text>
+<text x="382.0" y="136.0" text-anchor="middle" style="font-size:10px;fill:#e11d48;">33.3 MiB each</text>
+<line x1="174" y1="123" x2="302" y2="123" stroke="#e11d48" stroke-width="2" marker-end="url(#sdc-rose)"/>
+<text x="238.0" y="115.0" text-anchor="middle" style="font-size:10px;font-weight:700;fill:#be123c;">2 proxy hops</text>
+<text x="238.0" y="137.0" text-anchor="middle" style="font-size:10px;fill:#64748b;">+ iptables</text>
+<text x="247.0" y="177.0" text-anchor="middle" style="font-size:11px;font-weight:700;fill:#be123c;">Sidecar injected into EVERY Pod: 100 Pods = 3.25 GiB</text>
+<rect x="496" y="6" width="474" height="190" rx="12" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.8"/>
+<text x="510.0" y="27.0" text-anchor="start" style="font-size:12px;font-weight:700;fill:#065f46;">THIS LAB: Sidecarless eBPF + One Shared Gateway</text>
+<rect x="510" y="42" width="122" height="64" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.8"/>
+<text x="571.0" y="68.0" text-anchor="middle" style="font-size:11.5px;font-weight:700;">swarm-client</text>
+<text x="571.0" y="88.0" text-anchor="middle" style="font-size:10.5px;font-weight:700;fill:#047857;">0 MiB sidecar</text>
+<rect x="662" y="42" width="144" height="64" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+<text x="734.0" y="66.0" text-anchor="middle" style="font-size:11px;font-weight:700;fill:#3730a3;">Shared Envoy + EPP</text>
+<text x="734.0" y="86.0" text-anchor="middle" style="font-size:10.5px;fill:#4338ca;">36.8 + 28.9 MiB</text>
+<rect x="836" y="42" width="120" height="64" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.8"/>
+<text x="896.0" y="68.0" text-anchor="middle" style="font-size:11.5px;font-weight:700;fill:#065f46;">vllm-sim-0..2</text>
+<text x="896.0" y="88.0" text-anchor="middle" style="font-size:10.5px;font-weight:700;fill:#047857;">0 MiB sidecar</text>
+<line x1="632" y1="74" x2="660" y2="74" stroke="#0284c7" stroke-width="2" marker-end="url(#sdc-sky)"/>
+<line x1="806" y1="74" x2="834" y2="74" stroke="#059669" stroke-width="2" marker-end="url(#sdc-green)"/>
+<rect x="510" y="122" width="446" height="36" rx="8" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.8"/>
+<text x="733.0" y="145.0" text-anchor="middle" style="font-size:11px;font-weight:700;fill:#0369a1;">Linux Kernel: Cilium eBPF (1 agent/Node, 159.7 MiB mean, 0 kube-proxy)</text>
+<text x="733.0" y="177.0" text-anchor="middle" style="font-size:11px;font-weight:700;fill:#065f46;">Sidecars removed from all workload Pods; gateway scales per pool</text>
+</svg>

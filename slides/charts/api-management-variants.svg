@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 296" role="img" aria-label="API Management architecture variants: Gateway Extension vs Front Proxy">
+<defs><marker id="apg-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#0284c7"/></marker><marker id="apg-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#059669"/></marker><marker id="apg-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#d97706"/></marker><marker id="apg-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#64748b"/></marker><marker id="apg-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#4f46e5"/></marker><marker id="apg-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9 z" fill="#e11d48"/></marker></defs>
+<rect x="12" y="8" width="956" height="176" rx="14" fill="#f8fafc" stroke="#4f46e5" stroke-width="1.8"/>
+<text x="28.0" y="30.0" text-anchor="start" style="font-size:12.5px;font-weight:700;fill:#3730a3;">PATTERN A: Gateway Extension (ext_proc) on Shared Envoy</text>
+<rect x="28" y="72" width="134" height="72" rx="8" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.8"/>
+<text x="95.0" y="102.0" text-anchor="middle" style="font-size:12.5px;font-weight:700;">Client / Agent</text>
+<text x="95.0" y="121.0" text-anchor="middle" style="font-size:10.5px;fill:#64748b;">header: x-api-key</text>
+<rect x="204" y="62" width="200" height="92" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+<text x="304.0" y="88.0" text-anchor="middle" style="font-size:13px;font-weight:700;fill:#3730a3;">Shared Envoy Gateway</text>
+<text x="304.0" y="108.0" text-anchor="middle" style="font-size:11px;fill:#64748b;">GKE Inference Gateway or</text>
+<text x="304.0" y="124.0" text-anchor="middle" style="font-size:11px;fill:#64748b;">Istio Gateway (Gateway API)</text>
+<text x="304.0" y="144.0" text-anchor="middle" style="font-size:10.5px;font-weight:700;fill:#047857;">Single Envoy proxy</text>
+<rect x="454" y="40" width="178" height="42" rx="6" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+<text x="543.0" y="58.0" text-anchor="middle" style="font-size:11.5px;font-weight:700;fill:#3730a3;">1. Apigee Ext. Processor</text>
+<text x="543.0" y="74.0" text-anchor="middle" style="font-size:10px;fill:#64748b;">API Key, Quota, TokenQuota</text>
+<rect x="454" y="88" width="178" height="40" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5,4"/>
+<text x="543.0" y="105.0" text-anchor="middle" style="font-size:11.5px;font-weight:700;fill:#92400e;">2. Model Armor (optional)</text>
+<text x="543.0" y="121.0" text-anchor="middle" style="font-size:10px;fill:#64748b;">Prompt &amp; response safety</text>
+<rect x="454" y="134" width="178" height="42" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+<text x="543.0" y="152.0" text-anchor="middle" style="font-size:11.5px;font-weight:700;fill:#065f46;">3. llm-d Endpoint Picker</text>
+<text x="543.0" y="168.0" text-anchor="middle" style="font-size:10px;fill:#64748b;">Queue, KV cache, prefix</text>
+<rect x="678" y="44" width="274" height="126" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+<text x="815.0" y="65.0" text-anchor="middle" style="font-size:12px;font-weight:700;fill:#0f172a;">Google Cloud Options</text>
+<text x="692.0" y="86.0" text-anchor="start" style="font-size:11px;font-weight:700;fill:#4338ca;">Apigee X (GA, GKE 1.34+):</text>
+<text x="692.0" y="102.0" text-anchor="start" style="font-size:10px;fill:#64748b;">ApigeeBackendService + GCPTrafficExtension</text>
+<text x="692.0" y="122.0" text-anchor="start" style="font-size:11px;font-weight:700;fill:#047857;">Apigee hybrid (Preview, &gt;=1.15):</text>
+<text x="692.0" y="138.0" text-anchor="start" style="font-size:10px;fill:#64748b;">APIMExtensionPolicy on Istio Gateway</text>
+<text x="692.0" y="154.0" text-anchor="start" style="font-size:10px;fill:#047857;">(in-cluster on GKE/EKS/AKS)</text>
+<line x1="162" y1="108" x2="202" y2="108" stroke="#0284c7" stroke-width="2" marker-end="url(#apg-sky)"/>
+<path d="M 404 94 L 452 61" stroke="#4f46e5" stroke-width="1.8" fill="none" marker-end="url(#apg-indigo)"/>
+<line x1="404" y1="108" x2="452" y2="108" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#apg-amber)"/>
+<path d="M 404 122 L 452 155" stroke="#059669" stroke-width="1.8" fill="none" marker-end="url(#apg-green)"/>
+<text x="428.0" y="48.0" text-anchor="middle" style="font-size:9.5px;font-weight:700;fill:#4338ca;">ext_proc</text>
+<line x1="632" y1="108" x2="676" y2="108" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#apg-slate)"/>
+<rect x="12" y="196" width="956" height="92" rx="14" fill="#fffbeb" stroke="#fde68a" stroke-width="1.8"/>
+<text x="28.0" y="217.0" text-anchor="start" style="font-size:12px;font-weight:700;fill:#92400e;">PATTERN B (Lab Demo 3): Front Proxy (Local Apigee Emulator)</text>
+<rect x="28" y="228" width="134" height="48" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.8"/>
+<text x="95.0" y="256.0" text-anchor="middle" style="font-size:12px;font-weight:700;">curl (x-api-key)</text>
+<rect x="204" y="228" width="250" height="48" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
+<text x="329.0" y="248.0" text-anchor="middle" style="font-size:11.5px;font-weight:700;fill:#92400e;">Apigee Emulator (localhost:19998)</text>
+<text x="329.0" y="266.0" text-anchor="middle" style="font-size:10px;fill:#64748b;">VerifyAPIKey, Quota, LLMTokenQuota (401/429)</text>
+<rect x="498" y="228" width="210" height="48" rx="8" fill="#ffffff" stroke="#4f46e5" stroke-width="1.8"/>
+<text x="603.0" y="248.0" text-anchor="middle" style="font-size:11.5px;font-weight:700;fill:#3730a3;">kind Shared Envoy Gateway</text>
+<text x="603.0" y="266.0" text-anchor="middle" style="font-size:10px;fill:#64748b;">Host: steered.swarm.local + EPP</text>
+<rect x="752" y="228" width="200" height="48" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+<text x="852.0" y="248.0" text-anchor="middle" style="font-size:12px;font-weight:700;fill:#065f46;">vllm-sim-0 / 1 / 2</text>
+<text x="852.0" y="266.0" text-anchor="middle" style="font-size:10px;fill:#64748b;">returns usage.total_tokens</text>
+<line x1="162" y1="252" x2="202" y2="252" stroke="#0284c7" stroke-width="2" marker-end="url(#apg-sky)"/>
+<line x1="454" y1="252" x2="496" y2="252" stroke="#d97706" stroke-width="2" marker-end="url(#apg-amber)"/>
+<line x1="708" y1="252" x2="750" y2="252" stroke="#059669" stroke-width="2" marker-end="url(#apg-green)"/>
+</svg>
