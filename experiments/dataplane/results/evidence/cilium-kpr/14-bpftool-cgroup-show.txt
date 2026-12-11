@@ -1,0 +1,13 @@
+ID       AttachType      AttachFlags       Name           
+63311    cgroup_inet_sock_release multi             cil_sock_release                
+63305    cgroup_inet4_post_bind multi             cil_sock4_post_bind                
+63313    cgroup_inet6_post_bind multi             cil_sock6_post_bind                
+63304    cgroup_inet4_connect multi             cil_sock4_connect                
+63307    cgroup_inet6_connect multi             cil_sock6_connect                
+63312    cgroup_inet4_getpeername multi             cil_sock4_getpeername                
+63309    cgroup_inet6_getpeername multi             cil_sock6_getpeername                
+63310    cgroup_udp4_sendmsg multi             cil_sock4_sendmsg                
+63314    cgroup_udp6_sendmsg multi             cil_sock6_sendmsg                
+63306    cgroup_udp4_recvmsg multi             cil_sock4_recvmsg                
+63308    cgroup_udp6_recvmsg multi             cil_sock6_recvmsg                
+60029    cgroup_device   multi                                            

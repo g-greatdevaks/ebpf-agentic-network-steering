@@ -1,0 +1,7 @@
+run_id=run-20261210
+started_utc=2026-12-10T17:47:54Z
+cilium_profiles=cilium-kpr cilium-bpfhost
+modes=ka-fixed nc-fixed ka-max nc-max
+reps=4 duration=15s warmup=2s conns=8 ka_qps=4000 nc_qps=1500 payload_bytes=64
+kernel=7.1.6 cpus=16
+loadavg_start=11.19 11.99 10.53

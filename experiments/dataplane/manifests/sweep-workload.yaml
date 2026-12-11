@@ -1,0 +1,165 @@
+# Workload of the follow-up sweep (cluster dp-sweep): fortio server/client as in
+# fortio.yaml, plus a streaming server and client (tools/stream.py, mounted from the
+# ConfigMap stream-tool that scripts/09-sweep-deploy.sh creates from that file).
+# Differences against fortio.yaml: the fortio server accepts size= up to 16 MiB
+# (-maxpayloadsizekb 16384; the default is 256 KiB).
+# No CPU limits on purpose: CFS throttling would distort latency percentiles.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: dp-bench
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: fortio-server
+  namespace: dp-bench
+  labels:
+    app: fortio-server
+spec:
+  tolerations:
+    - key: node-role.kubernetes.io/control-plane
+      operator: Exists
+      effect: NoSchedule
+  containers:
+    - name: fortio
+      image: fortio/fortio:1.77.0@sha256:516a4d9369652532ce85c1a7bb7893478fb8deb8f984df01d0a7cd7bcc3afeec
+      imagePullPolicy: IfNotPresent
+      args:
+        - server
+        - -http-port=8080
+        - -grpc-port=disabled
+        - -redirect-port=disabled
+        - -tcp-port=disabled
+        - -udp-port=disabled
+        - -maxpayloadsizekb=16384
+        - -loglevel=Warning
+      ports:
+        - name: http
+          containerPort: 8080
+      readinessProbe:
+        httpGet:
+          path: /fortio/
+          port: http
+        periodSeconds: 2
+      resources:
+        requests:
+          cpu: "1"
+          memory: 128Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: fortio-server
+  namespace: dp-bench
+spec:
+  type: ClusterIP
+  selector:
+    app: fortio-server
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: fortio-client
+  namespace: dp-bench
+  labels:
+    app: fortio-client
+spec:
+  tolerations:
+    - key: node-role.kubernetes.io/control-plane
+      operator: Exists
+      effect: NoSchedule
+  containers:
+    - name: fortio
+      image: fortio/fortio:1.77.0@sha256:516a4d9369652532ce85c1a7bb7893478fb8deb8f984df01d0a7cd7bcc3afeec
+      imagePullPolicy: IfNotPresent
+      args:
+        - server
+        - -http-port=8081
+        - -grpc-port=disabled
+        - -redirect-port=disabled
+        - -tcp-port=disabled
+        - -udp-port=disabled
+        - -loglevel=Warning
+      resources:
+        requests:
+          cpu: "1"
+          memory: 128Mi
+---
+# Streaming server on port 8080, the port the socket-map agent guards.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: stream-server
+  namespace: dp-bench
+  labels:
+    app: stream-server
+spec:
+  tolerations:
+    - key: node-role.kubernetes.io/control-plane
+      operator: Exists
+      effect: NoSchedule
+  containers:
+    - name: stream
+      image: python:3.12-slim
+      imagePullPolicy: IfNotPresent
+      command: ["python3", "/app/stream.py", "server", "8080"]
+      ports:
+        - name: stream
+          containerPort: 8080
+      readinessProbe:
+        tcpSocket:
+          port: stream
+        periodSeconds: 5
+      volumeMounts:
+        - name: tool
+          mountPath: /app
+          readOnly: true
+  volumes:
+    - name: tool
+      configMap:
+        name: stream-tool
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: stream-server
+  namespace: dp-bench
+spec:
+  type: ClusterIP
+  selector:
+    app: stream-server
+  ports:
+    - name: stream
+      port: 8080
+      targetPort: stream
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: stream-client
+  namespace: dp-bench
+  labels:
+    app: stream-client
+spec:
+  tolerations:
+    - key: node-role.kubernetes.io/control-plane
+      operator: Exists
+      effect: NoSchedule
+  containers:
+    - name: stream
+      image: python:3.12-slim
+      imagePullPolicy: IfNotPresent
+      command: ["sleep", "infinity"]
+      volumeMounts:
+        - name: tool
+          mountPath: /app
+          readOnly: true
+  volumes:
+    - name: tool
+      configMap:
+        name: stream-tool

@@ -1,0 +1,6 @@
+NAME                READY   STATUS    RESTARTS   AGE   IP           NODE                        NOMINATED NODE   READINESS GATES
+pod/fortio-client   1/1     Running   0          11m   10.244.0.6   dp-baseline-control-plane   <none>           <none>
+pod/fortio-server   1/1     Running   0          11m   10.244.0.5   dp-baseline-control-plane   <none>           <none>
+
+NAME                    TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE   SELECTOR
+service/fortio-server   ClusterIP   10.96.246.176   <none>        8080/TCP   11m   app=fortio-server

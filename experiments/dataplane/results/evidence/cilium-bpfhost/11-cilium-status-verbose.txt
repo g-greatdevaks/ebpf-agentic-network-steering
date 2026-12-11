@@ -1,0 +1,89 @@
+KVStore:                Disabled   
+Kubernetes:             Ok         1.37 (v1.37.0) [linux/amd64]
+Kubernetes APIs:        ["cilium/v2::CiliumCIDRGroup", "cilium/v2::CiliumClusterwideNetworkPolicy", "cilium/v2::CiliumEndpoint", "cilium/v2::CiliumNetworkPolicy", "cilium/v2::CiliumNode", "core/v1::Pods", "networking.k8s.io/v1::NetworkPolicy"]
+KubeProxyReplacement:   True   [eth0    172.18.0.4 fc00:f853:ccd:e793::4 fe80::80d9:e7ff:fefc:ae8 (Direct Routing)]
+Host firewall:          Disabled
+SRv6:                   Disabled
+CNI Chaining:           none
+CNI Config file:        successfully wrote CNI configuration file to /host/etc/cni/net.d/05-cilium.conflist
+Cilium:                 Ok   1.20.5 (v1.20.5-15012141)
+NodeMonitor:            Disabled
+IPAM:                   IPv4: 7/254 allocated from 10.244.0.0/24, 
+Allocated addresses:
+  10.244.0.11 (kube-system/coredns-559f6c778d-pnhfp [restored])
+  10.244.0.120 (health)
+  10.244.0.163 (dp-bench/fortio-server [restored])
+  10.244.0.193 (dp-bench/fortio-client [restored])
+  10.244.0.20 (local-path-storage/local-path-provisioner-75f7fc7dc5-5h2t4 [restored])
+  10.244.0.201 (router)
+  10.244.0.63 (kube-system/coredns-559f6c778d-sc2tj [restored])
+IPv4 BIG TCP:           Disabled
+IPv6 BIG TCP:           Disabled
+BandwidthManager:       Disabled
+Routing:                Network: Tunnel [vxlan]   Host: BPF
+Attach Mode:            TCX
+Device Mode:            veth
+Masquerading:           BPF   [eth0]   10.244.0.0/24  [IPv4: Enabled, IPv6: Disabled]
+Clock Source for BPF:   ktime
+Controller Status:      8/8 healthy
+  Name                                                                        Last success   Last error   Count   Message
+  ipcache-inject-labels                                                       never          never        0       no error   
+  k8s-heartbeat                                                               4s ago         never        0       no error   
+  resolve-labels-dp-bench/fortio-client                                       never          never        0       no error   
+  resolve-labels-dp-bench/fortio-server                                       never          never        0       no error   
+  resolve-labels-kube-system/coredns-559f6c778d-pnhfp                         never          never        0       no error   
+  resolve-labels-kube-system/coredns-559f6c778d-sc2tj                         never          never        0       no error   
+  resolve-labels-local-path-storage/local-path-provisioner-75f7fc7dc5-5h2t4   never          never        0       no error   
+  write-cni-file                                                              4s ago         never        0       no error   
+Proxy Status:            OK, ip 10.244.0.201, 0 redirects active on ports 10000-20000, Envoy: external
+Global Identity Range:   min 256, max 65535
+Hubble:                  Ok   Current/Max Flows: 0/4095 (0.00%), Flows/s: 0.00   Metrics: Disabled
+KubeProxyReplacement Details:
+  Status:               True
+  Socket LB:            Enabled
+  Socket LB Tracing:    Enabled
+  Socket LB Coverage:   Full
+  Devices:              eth0    172.18.0.4 fc00:f853:ccd:e793::4 fe80::80d9:e7ff:fefc:ae8 (Direct Routing)
+  Mode:                 SNAT
+  Backend Selection:    Random
+  Session Affinity:     Enabled
+  NAT46/64 Support:     Disabled
+  XDP Acceleration:     Disabled
+  Services:
+  - ClusterIP:      Enabled
+  - NodePort:       Enabled (Range: 30000-32767) 
+  - LoadBalancer:   Enabled 
+  - externalIPs:    Enabled 
+  - HostPort:       Enabled
+  Annotations:
+  - service.cilium.io/node
+  - service.cilium.io/node-selector
+  - service.cilium.io/proxy-delegation
+  - service.cilium.io/src-ranges-policy
+  - service.cilium.io/type
+BPF Maps:   dynamic sizing: on (ratio: 0.002500)
+  Name                          Size
+  Auth                          524288
+  Non-TCP connection tracking   295706
+  TCP connection tracking       591412
+  Endpoints                     65535
+  IP cache                      512000
+  IPv4 masquerading agent       16384
+  IPv6 masquerading agent       16384
+  IPv4 fragmentation            8192
+  IPv4 service                  65536
+  IPv6 service                  65536
+  IPv4 service backend          65536
+  IPv6 service backend          65536
+  IPv4 service reverse NAT      65536
+  IPv6 service reverse NAT      65536
+  Metrics                       1024
+  Ratelimit metrics             64
+  NAT                           591412
+  Neighbor table                591412
+  Endpoint policy               16384
+  Policy stats                  65536
+  Session affinity              65536
+  Sock reverse NAT              295706
+Encryption:       Disabled   
+Cluster health:   Probe disabled

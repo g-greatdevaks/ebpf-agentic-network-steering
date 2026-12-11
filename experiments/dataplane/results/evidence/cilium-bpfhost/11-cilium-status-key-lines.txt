@@ -1,0 +1,11 @@
+KubeProxyReplacement:   True   [eth0    172.18.0.4 fc00:f853:ccd:e793::4 fe80::80d9:e7ff:fefc:ae8 (Direct Routing)]
+Cilium:                 Ok   1.20.5 (v1.20.5-15012141)
+Routing:                Network: Tunnel [vxlan]   Host: BPF
+Attach Mode:            TCX
+Device Mode:            veth
+Masquerading:           BPF   [eth0]   10.244.0.0/24  [IPv4: Enabled, IPv6: Disabled]
+  Status:               True
+  Socket LB:            Enabled
+  Socket LB Tracing:    Enabled
+  Socket LB Coverage:   Full
+  Mode:                 SNAT

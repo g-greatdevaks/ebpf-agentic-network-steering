@@ -1,0 +1,21 @@
+# cilium-dbg monitor -t trace -t trace-sock (bpf.monitorAggregation=medium)
+## first 12 packet events of client 10.244.0.193
+<- endpoint 1260 flow 0x7ee0fb00 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:33320 -> 10.244.0.163:8080 tcp SYN
+-> endpoint 1929 flow 0x7ee0fb00 , identity 10654->27100 state new ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:33320 -> 10.244.0.163:8080 tcp SYN
+<- endpoint 1929 flow 0x9f4defb3 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:33320 tcp SYN, ACK
+-> endpoint 1260 flow 0x9f4defb3 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:33320 tcp SYN, ACK
+<- endpoint 1260 flow 0x7ee0fb00 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:33320 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x7ee0fb00 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:33320 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1260 flow 0x7ee0fb00 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:33320 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x7ee0fb00 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:33320 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0x9f4defb3 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:33320 tcp ACK
+-> endpoint 1260 flow 0x9f4defb3 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:33320 tcp ACK
+<- endpoint 1929 flow 0x9f4defb3 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:33320 tcp ACK
+-> endpoint 1260 flow 0x9f4defb3 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:33320 tcp ACK
+
+packet events from the client with destination 10.96.193.235:8080 (ClusterIP): 0
+packet events from the client with destination 10.244.0.163:8080 (server Pod IP): 250
+SYN packets from the client delivered to the server endpoint ("-> endpoint" events, dst 10.244.0.163:8080): 21
+expected from the probes: 20 connections (probe A) + 1 connection (probe B)
+
+## socket trace events (rate-limited at this aggregation level)

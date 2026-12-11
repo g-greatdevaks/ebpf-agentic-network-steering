@@ -1,0 +1,9 @@
+[19:28:24] Applying Cilium v1.20.5 sweep profile 'native' to dp-sweep ...
+[19:28:29] cilium-config changed; restarting the cilium DaemonSet.
+KubeProxyReplacement:    True   [eth0    172.18.0.2 fc00:f853:ccd:e793::2 fe80::fc44:ffff:fea8:43c6 (Direct Routing)]
+Cilium:                  Ok   1.20.5 (v1.20.5-15012141)
+Routing:                 Network: Native   Host: Legacy
+Device Mode:             veth
+Masquerading:            IPTables [IPv4: Enabled, IPv6: Disabled]
+Hubble:                  Ok              Current/Max Flows: 128/4095 (3.13%), Flows/s: 9.50   Metrics: Ok
+[19:28:49] Sweep profile 'native' active in dp-sweep.

@@ -1,0 +1,2 @@
+2026/12/10 18:20:59 loaded and verified: enroll_sockets (sockops), guard_prompt (sk_msg)
+2026/12/10 18:21:00 attached: mode=observe redirect=false tables=small port=8080 cgroup=/host/cgroup rules=configmap dlp-system/dlp-rules (Ctrl-C to detach and exit)

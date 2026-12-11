@@ -1,0 +1,9 @@
+[19:27:13] Applying Cilium v1.20.5 sweep profile 'asis' to dp-sweep ...
+[19:27:20] cilium-config changed; restarting the cilium DaemonSet.
+KubeProxyReplacement:    True   [eth0    172.18.0.2 fc00:f853:ccd:e793::2 fe80::fc44:ffff:fea8:43c6 (Direct Routing)]
+Cilium:                  Ok   1.20.5 (v1.20.5-15012141)
+Routing:                 Network: Tunnel [vxlan]   Host: Legacy
+Device Mode:             veth
+Masquerading:            IPTables [IPv4: Enabled, IPv6: Disabled]
+Hubble:                  Ok              Current/Max Flows: 181/4095 (4.42%), Flows/s: 9.87   Metrics: Ok
+[19:27:46] Sweep profile 'asis' active in dp-sweep.

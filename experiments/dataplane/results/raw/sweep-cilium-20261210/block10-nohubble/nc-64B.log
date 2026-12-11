@@ -1,0 +1,23 @@
+Fortio 1.77.0 running at 1500 queries per second, 16 procs, for 6s: http://10.96.156.56:8080/echo?size=64
+Aggregated Function Time : count 9000 avg 0.0012661315 +/- 0.0005321 min 0.00043552 max 0.010770823 sum 11.3951839
+# target 50% 0.00115475
+# target 90% 0.00183807
+# target 99% 0.00334524
+# target 99.9% 0.00557143
+Error cases : count 0 avg 0 +/- 0 min 0 max 0 sum 0
+# Socket and IP used for each connection:
+[0] 1126 socket used, resolved to 10.96.156.56:8080, connection timing : count 1126 avg 0.00032586108 +/- 0.0002396 min 7.8949e-05 max 0.003933712 sum 0.366919575
+[1] 1126 socket used, resolved to 10.96.156.56:8080, connection timing : count 1126 avg 0.00032429945 +/- 0.0002406 min 0.00010153 max 0.003335841 sum 0.365161186
+[2] 1126 socket used, resolved to 10.96.156.56:8080, connection timing : count 1126 avg 0.00033568544 +/- 0.0002617 min 9.1609e-05 max 0.003849542 sum 0.377981803
+[3] 1126 socket used, resolved to 10.96.156.56:8080, connection timing : count 1126 avg 0.00032344108 +/- 0.0002212 min 0.000102051 max 0.002917801 sum 0.364194659
+[4] 1126 socket used, resolved to 10.96.156.56:8080, connection timing : count 1126 avg 0.00031945123 +/- 0.0002297 min 9.8989e-05 max 0.003702171 sum 0.359702089
+[5] 1126 socket used, resolved to 10.96.156.56:8080, connection timing : count 1126 avg 0.00033003169 +/- 0.0002618 min 9.396e-05 max 0.004185112 sum 0.371615679
+[6] 1126 socket used, resolved to 10.96.156.56:8080, connection timing : count 1126 avg 0.00033417354 +/- 0.000292 min 9.0871e-05 max 0.004312352 sum 0.376279406
+[7] 1126 socket used, resolved to 10.96.156.56:8080, connection timing : count 1126 avg 0.00032870889 +/- 0.0002613 min 0.00010314 max 0.003458061 sum 0.370126213
+Sockets used: 9008 (for perfect keepalive, would be 8)
+Uniform: false, Jitter: false, Catchup allowed: true
+IP addresses distribution:
+10.96.156.56:8080: 9008
+Code 200 : 9000 (100.0 %)
+All done 9000 calls (plus 8 warmup) 1.266 ms avg, 1499.4 qps
+Successfully wrote 10122 bytes of Json data to stdout

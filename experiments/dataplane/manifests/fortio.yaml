@@ -1,0 +1,89 @@
+# Server Pod, ClusterIP Service and client Pod for the intra-node hop.
+# Both Pods land on the only Node of the single-node cluster.
+# No CPU limits on purpose: CFS throttling would distort latency percentiles.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: dp-bench
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: fortio-server
+  namespace: dp-bench
+  labels:
+    app: fortio-server
+spec:
+  tolerations:
+    - key: node-role.kubernetes.io/control-plane
+      operator: Exists
+      effect: NoSchedule
+  containers:
+    - name: fortio
+      image: fortio/fortio:1.77.0@sha256:516a4d9369652532ce85c1a7bb7893478fb8deb8f984df01d0a7cd7bcc3afeec
+      imagePullPolicy: IfNotPresent
+      args:
+        - server
+        - -http-port=8080
+        - -grpc-port=disabled
+        - -redirect-port=disabled
+        - -tcp-port=disabled
+        - -udp-port=disabled
+        - -loglevel=Warning
+      ports:
+        - name: http
+          containerPort: 8080
+      readinessProbe:
+        httpGet:
+          path: /fortio/
+          port: http
+        periodSeconds: 2
+      resources:
+        requests:
+          cpu: "1"
+          memory: 128Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: fortio-server
+  namespace: dp-bench
+spec:
+  type: ClusterIP
+  selector:
+    app: fortio-server
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+---
+# The client Pod idles as a second fortio server so that `kubectl exec` can start
+# `fortio load` inside its network namespace (the fortio image has no shell).
+apiVersion: v1
+kind: Pod
+metadata:
+  name: fortio-client
+  namespace: dp-bench
+  labels:
+    app: fortio-client
+spec:
+  tolerations:
+    - key: node-role.kubernetes.io/control-plane
+      operator: Exists
+      effect: NoSchedule
+  containers:
+    - name: fortio
+      image: fortio/fortio:1.77.0@sha256:516a4d9369652532ce85c1a7bb7893478fb8deb8f984df01d0a7cd7bcc3afeec
+      imagePullPolicy: IfNotPresent
+      args:
+        - server
+        - -http-port=8080
+        - -grpc-port=disabled
+        - -redirect-port=disabled
+        - -tcp-port=disabled
+        - -udp-port=disabled
+        - -loglevel=Warning
+      resources:
+        requests:
+          cpu: "1"
+          memory: 128Mi

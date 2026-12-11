@@ -1,0 +1,11 @@
+[19:34:24] Pod device mode changes (veth -> netkit); removing Pods on the Pod network first.
+[19:35:01] Applying Cilium v1.20.5 sweep profile 'netkit' to dp-sweep ...
+[19:35:06] cilium-config changed; restarting the cilium DaemonSet.
+[19:35:37] Workload ready in dp-sweep (fortio Service 10.96.156.56).
+KubeProxyReplacement:    True   [eth0    172.18.0.2 fc00:f853:ccd:e793::2 fe80::fc44:ffff:fea8:43c6 (Direct Routing)]
+Cilium:                  Ok   1.20.5 (v1.20.5-15012141)
+Routing:                 Network: Tunnel [vxlan]   Host: BPF
+Device Mode:             netkit
+Masquerading:            BPF   [eth0]   10.244.0.0/24  [IPv4: Enabled, IPv6: Disabled]
+Hubble:                  Ok              Current/Max Flows: 118/4095 (2.88%), Flows/s: 4.30   Metrics: Ok
+[19:35:37] Sweep profile 'netkit' active in dp-sweep.

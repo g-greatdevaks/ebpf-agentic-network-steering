@@ -1,0 +1,9 @@
+  auto-direct-node-routes: "true"
+  bpf-lb-sock: "true"
+  datapath-mode: veth
+  enable-hubble: "true"
+  hubble-metrics: dns drop tcp flow icmp httpV2:exemplars=true;labelsContext=source_ip,source_namespace,source_workload,destination_ip,destination_namespace,destination_workload,traffic_direction
+  ipv4-native-routing-cidr: 10.244.0.0/16
+  kube-proxy-replacement: "true"
+  routing-mode: native
+  tunnel-protocol: vxlan

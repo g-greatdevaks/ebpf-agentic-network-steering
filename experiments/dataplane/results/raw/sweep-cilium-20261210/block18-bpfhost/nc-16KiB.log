@@ -1,0 +1,23 @@
+Fortio 1.77.0 running at 1500 queries per second, 16 procs, for 6s: http://10.96.156.56:8080/echo?size=16384
+Aggregated Function Time : count 9000 avg 0.0019290242 +/- 0.001165 min 0.00050911 max 0.030397694 sum 17.3612176
+# target 50% 0.00168403
+# target 90% 0.00291722
+# target 99% 0.00617857
+# target 99.9% 0.0175
+Error cases : count 0 avg 0 +/- 0 min 0 max 0 sum 0
+# Socket and IP used for each connection:
+[0] 1126 socket used, resolved to 10.96.156.56:8080, connection timing : count 1126 avg 0.00046956675 +/- 0.0005356 min 0.00012787 max 0.007088111 sum 0.528732159
+[1] 1126 socket used, resolved to 10.96.156.56:8080, connection timing : count 1126 avg 0.00047452863 +/- 0.0005508 min 0.00011528 max 0.008823931 sum 0.53431924
+[2] 1126 socket used, resolved to 10.96.156.56:8080, connection timing : count 1126 avg 0.00048659139 +/- 0.0006083 min 0.0001147 max 0.011086931 sum 0.54790191
+[3] 1126 socket used, resolved to 10.96.156.56:8080, connection timing : count 1126 avg 0.00045107857 +/- 0.0004216 min 0.00010924 max 0.005110631 sum 0.507914471
+[4] 1126 socket used, resolved to 10.96.156.56:8080, connection timing : count 1126 avg 0.00047167669 +/- 0.0004536 min 0.00011401 max 0.004241311 sum 0.531107954
+[5] 1126 socket used, resolved to 10.96.156.56:8080, connection timing : count 1126 avg 0.00047105891 +/- 0.0005231 min 0.000127491 max 0.008107431 sum 0.530412332
+[6] 1126 socket used, resolved to 10.96.156.56:8080, connection timing : count 1126 avg 0.00045847064 +/- 0.0004252 min 0.00012448 max 0.003828111 sum 0.516237938
+[7] 1126 socket used, resolved to 10.96.156.56:8080, connection timing : count 1126 avg 0.0004625777 +/- 0.000562 min 0.00011481 max 0.007301341 sum 0.520862495
+Sockets used: 9008 (for perfect keepalive, would be 8)
+Uniform: false, Jitter: false, Catchup allowed: true
+IP addresses distribution:
+10.96.156.56:8080: 9008
+Code 200 : 9000 (100.0 %)
+All done 9000 calls (plus 8 warmup) 1.929 ms avg, 1498.7 qps
+Successfully wrote 10835 bytes of Json data to stdout

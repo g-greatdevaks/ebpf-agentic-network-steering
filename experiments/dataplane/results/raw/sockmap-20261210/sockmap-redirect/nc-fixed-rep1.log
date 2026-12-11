@@ -1,0 +1,23 @@
+Fortio 1.77.0 running at 1500 queries per second, 16 procs, for 15s: http://10.96.193.235:8080/echo?size=64
+Aggregated Function Time : count 22496 avg 0.0015533523 +/- 0.0007598 min 0.000457439 max 0.015566794 sum 34.9442132
+# target 50% 0.00137059
+# target 90% 0.00241321
+# target 99% 0.00446472
+# target 99.9% 0.00756693
+Error cases : count 0 avg 0 +/- 0 min 0 max 0 sum 0
+# Socket and IP used for each connection:
+[0] 2813 socket used, resolved to 10.96.193.235:8080, connection timing : count 2813 avg 0.00047178782 +/- 0.0004746 min 0.00012185 max 0.009162067 sum 1.32713913
+[1] 2813 socket used, resolved to 10.96.193.235:8080, connection timing : count 2813 avg 0.00046137396 +/- 0.0004323 min 0.00013327 max 0.008847017 sum 1.29784495
+[2] 2813 socket used, resolved to 10.96.193.235:8080, connection timing : count 2813 avg 0.00045948211 +/- 0.000411 min 0.00012895 max 0.004529209 sum 1.29252318
+[3] 2813 socket used, resolved to 10.96.193.235:8080, connection timing : count 2813 avg 0.00046447212 +/- 0.0004288 min 0.00011529 max 0.005957859 sum 1.30656008
+[4] 2813 socket used, resolved to 10.96.193.235:8080, connection timing : count 2813 avg 0.00047514124 +/- 0.0004681 min 0.0001146 max 0.008613046 sum 1.33657232
+[5] 2813 socket used, resolved to 10.96.193.235:8080, connection timing : count 2813 avg 0.00046155366 +/- 0.0004298 min 0.00011922 max 0.005110698 sum 1.29835043
+[6] 2813 socket used, resolved to 10.96.193.235:8080, connection timing : count 2813 avg 0.00047268358 +/- 0.0004677 min 0.00014194 max 0.008330517 sum 1.3296589
+[7] 2813 socket used, resolved to 10.96.193.235:8080, connection timing : count 2813 avg 0.00045106945 +/- 0.0004032 min 0.00013465 max 0.005755538 sum 1.26885837
+Sockets used: 22504 (for perfect keepalive, would be 8)
+Uniform: false, Jitter: false, Catchup allowed: true
+IP addresses distribution:
+10.96.193.235:8080: 22504
+Code 200 : 22496 (100.0 %)
+All done 22496 calls (plus 8 warmup) 1.553 ms avg, 1499.6 qps
+Successfully wrote 10503 bytes of Json data to stdout

@@ -1,0 +1,2 @@
+before: dlp_enrolled 223268 dlp_runs 1649390 dlp_no_data 0 dlp_matches 0 dlp_masked 0 dlp_dropped 0 dlp_redirected 0 dlp_straddled 0 dlp_bytes 3310017078 dlp_held 124 dlp_pulled 7106 dlp_replayed 0 
+after:  dlp_enrolled 223320 dlp_runs 1802017 dlp_no_data 0 dlp_matches 0 dlp_masked 0 dlp_dropped 0 dlp_redirected 0 dlp_straddled 0 dlp_bytes 7996588628 dlp_held 802 dlp_pulled 7784 dlp_replayed 0 

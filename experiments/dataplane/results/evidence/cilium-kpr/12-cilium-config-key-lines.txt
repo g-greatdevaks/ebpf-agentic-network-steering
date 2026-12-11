@@ -1,0 +1,7 @@
+  bpf-lb-sock: "true"
+  bpf-lb-sock-hostns-only: "false"
+  datapath-mode: veth
+  kube-proxy-replacement: "true"
+  monitor-aggregation: medium
+  routing-mode: tunnel
+  tunnel-protocol: vxlan

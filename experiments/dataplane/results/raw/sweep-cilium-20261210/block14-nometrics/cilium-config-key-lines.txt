@@ -1,0 +1,7 @@
+  auto-direct-node-routes: "false"
+  bpf-lb-sock: "true"
+  datapath-mode: veth
+  enable-hubble: "true"
+  kube-proxy-replacement: "true"
+  routing-mode: tunnel
+  tunnel-protocol: vxlan

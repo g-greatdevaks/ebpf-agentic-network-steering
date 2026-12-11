@@ -1,0 +1,13 @@
+run_id=sweep-sockmap-b2-20261210
+started_utc=2026-12-10T19:37:59Z
+cluster=dp-sweep fortio_service=10.96.156.56 stream_service=10.96.97.237
+cells=b2 b1req variants=sockmap-none sockmap-scan sockmap-redirect reps=3
+dur_small=6s dur_large=5s warmup=1s rate=max(-qps 0)
+agent_image=edge-dlp-agent:0.13 rules=NoMatch:~~~ mode=observe stats=false
+kernel=7.1.6 cpus=16 loadavg_start=7.54 8.01 9.58
+KubeProxyReplacement:    True   [eth0    172.18.0.2 fc00:f853:ccd:e793::2 fe80::fc44:ffff:fea8:43c6 (Direct Routing)]
+Routing:                 Network: Tunnel [vxlan]   Host: Legacy
+Device Mode:             veth
+Masquerading:            IPTables [IPv4: Enabled, IPv6: Disabled]
+Hubble:                  Ok              Current/Max Flows: 162/4095 (3.96%), Flows/s: 6.50   Metrics: Ok
+finished_utc=2026-12-10T19:50:06Z loadavg_end=26.77 22.06 16.56

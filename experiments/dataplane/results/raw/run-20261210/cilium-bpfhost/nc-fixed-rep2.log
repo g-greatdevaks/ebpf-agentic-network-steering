@@ -1,0 +1,23 @@
+Fortio 1.77.0 running at 1500 queries per second, 16 procs, for 15s: http://10.96.193.235:8080/echo?size=64
+Aggregated Function Time : count 22496 avg 0.0015534635 +/- 0.0007617 min 0.000485399 max 0.01324055 sum 34.9467152
+# target 50% 0.00136565
+# target 90% 0.0024416
+# target 99% 0.00448121
+# target 99.9% 0.00756693
+Error cases : count 0 avg 0 +/- 0 min 0 max 0 sum 0
+# Socket and IP used for each connection:
+[0] 2813 socket used, resolved to 10.96.193.235:8080, connection timing : count 2813 avg 0.00041998503 +/- 0.0004195 min 0.00011625 max 0.00558224 sum 1.1814179
+[1] 2813 socket used, resolved to 10.96.193.235:8080, connection timing : count 2813 avg 0.00041927194 +/- 0.0004314 min 0.00011434 max 0.006760201 sum 1.17941196
+[2] 2813 socket used, resolved to 10.96.193.235:8080, connection timing : count 2813 avg 0.00042561395 +/- 0.0004204 min 0.00011313 max 0.005130831 sum 1.19725203
+[3] 2813 socket used, resolved to 10.96.193.235:8080, connection timing : count 2813 avg 0.00042496708 +/- 0.0004194 min 0.00010181 max 0.00783419 sum 1.19543238
+[4] 2813 socket used, resolved to 10.96.193.235:8080, connection timing : count 2813 avg 0.00041313886 +/- 0.0003849 min 0.00010998 max 0.00492011 sum 1.16215962
+[5] 2813 socket used, resolved to 10.96.193.235:8080, connection timing : count 2813 avg 0.00042889586 +/- 0.0004011 min 0.00011282 max 0.00480246 sum 1.20648407
+[6] 2813 socket used, resolved to 10.96.193.235:8080, connection timing : count 2813 avg 0.00042247407 +/- 0.0004102 min 0.00010706 max 0.00567175 sum 1.18841955
+[7] 2813 socket used, resolved to 10.96.193.235:8080, connection timing : count 2813 avg 0.00042195137 +/- 0.0004321 min 0.00010875 max 0.00837163 sum 1.18694921
+Sockets used: 22504 (for perfect keepalive, would be 8)
+Uniform: false, Jitter: false, Catchup allowed: true
+IP addresses distribution:
+10.96.193.235:8080: 22504
+Code 200 : 22496 (100.0 %)
+All done 22496 calls (plus 8 warmup) 1.553 ms avg, 1499.8 qps
+Successfully wrote 10607 bytes of Json data to stdout

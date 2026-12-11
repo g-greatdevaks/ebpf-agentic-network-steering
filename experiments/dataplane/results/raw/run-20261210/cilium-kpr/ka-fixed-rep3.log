@@ -1,0 +1,31 @@
+Fortio 1.77.0 running at 4000 queries per second, 16 procs, for 15s: http://10.96.193.235:8080/echo?size=64
+Aggregated Sleep Time : count 59992 avg 0.00034709192 +/- 0.001247 min -0.021667614 max 0.001870686 sum 20.8227385
+# range, mid point, percentile, count
+>= -0.0216676 <= -0.001 , -0.0113338 , 7.48, 4490
+> -0.001 <= 0 , -0.0005 , 19.18, 7017
+> 0 <= 0.001 , 0.0005 , 76.03, 34106
+> 0.001 <= 0.00187069 , 0.00143534 , 100.00, 14379
+# target 50% 0.000542104
+WARNING 7.48% of sleep were falling behind
+Aggregated Function Time : count 60000 avg 0.00077039083 +/- 0.0006555 min 0.00010252 max 0.022649471 sum 46.2234497
+# target 50% 0.000612817
+# target 90% 0.00130062
+# target 99% 0.00344805
+# target 99.9% 0.0074
+Error cases : count 0 avg 0 +/- 0 min 0 max 0 sum 0
+# Socket and IP used for each connection:
+[0]   1 socket used, resolved to 10.96.193.235:8080, connection timing : count 1 avg 0.00030206 +/- 0 min 0.00030206 max 0.00030206 sum 0.00030206
+[1]   1 socket used, resolved to 10.96.193.235:8080, connection timing : count 1 avg 0.000321999 +/- 0 min 0.000321999 max 0.000321999 sum 0.000321999
+[2]   1 socket used, resolved to 10.96.193.235:8080, connection timing : count 1 avg 0.00032956 +/- 0 min 0.00032956 max 0.00032956 sum 0.00032956
+[3]   1 socket used, resolved to 10.96.193.235:8080, connection timing : count 1 avg 0.000590299 +/- 0 min 0.000590299 max 0.000590299 sum 0.000590299
+[4]   1 socket used, resolved to 10.96.193.235:8080, connection timing : count 1 avg 0.00044305 +/- 0 min 0.00044305 max 0.00044305 sum 0.00044305
+[5]   1 socket used, resolved to 10.96.193.235:8080, connection timing : count 1 avg 0.001780919 +/- 0 min 0.001780919 max 0.001780919 sum 0.001780919
+[6]   1 socket used, resolved to 10.96.193.235:8080, connection timing : count 1 avg 0.00074101 +/- 0 min 0.00074101 max 0.00074101 sum 0.00074101
+[7]   1 socket used, resolved to 10.96.193.235:8080, connection timing : count 1 avg 0.001042211 +/- 0 min 0.001042211 max 0.001042211 sum 0.001042211
+Sockets used: 8 (for perfect keepalive, would be 8)
+Uniform: false, Jitter: false, Catchup allowed: true
+IP addresses distribution:
+10.96.193.235:8080: 8
+Code 200 : 60000 (100.0 %)
+All done 60000 calls (plus 8 warmup) 0.770 ms avg, 3999.6 qps
+Successfully wrote 8471 bytes of Json data to stdout

@@ -1,0 +1,6 @@
+dataplane=cilium-kpr
+cluster=dp-cilium
+captured_utc=2026-12-10T17:42:23Z
+service_cluster_ip=10.96.193.235
+server_pod_ip=10.244.0.163
+client_pod_ip=10.244.0.193

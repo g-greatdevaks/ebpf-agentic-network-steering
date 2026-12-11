@@ -1,0 +1,23 @@
+Fortio 1.77.0 running at 1500 queries per second, 16 procs, for 6s: http://10.96.156.56:8080/echo?size=64
+Aggregated Function Time : count 9000 avg 0.001755978 +/- 0.0008599 min 0.00054353 max 0.009425892 sum 15.803802
+# target 50% 0.00155074
+# target 90% 0.00281867
+# target 99% 0.00487143
+# target 99.9% 0.00783333
+Error cases : count 0 avg 0 +/- 0 min 0 max 0 sum 0
+# Socket and IP used for each connection:
+[0] 1126 socket used, resolved to 10.96.156.56:8080, connection timing : count 1126 avg 0.00046409451 +/- 0.0004573 min 0.00010822 max 0.005019751 sum 0.522570414
+[1] 1126 socket used, resolved to 10.96.156.56:8080, connection timing : count 1126 avg 0.00047229582 +/- 0.0004589 min 0.000129111 max 0.004892772 sum 0.531805097
+[2] 1126 socket used, resolved to 10.96.156.56:8080, connection timing : count 1126 avg 0.00045138283 +/- 0.0004613 min 0.00012538 max 0.006593282 sum 0.508257068
+[3] 1126 socket used, resolved to 10.96.156.56:8080, connection timing : count 1126 avg 0.00046551455 +/- 0.0004819 min 0.00012022 max 0.005243662 sum 0.524169387
+[4] 1126 socket used, resolved to 10.96.156.56:8080, connection timing : count 1126 avg 0.00046289583 +/- 0.0004472 min 0.00013682 max 0.005010642 sum 0.521220709
+[5] 1126 socket used, resolved to 10.96.156.56:8080, connection timing : count 1126 avg 0.00045555057 +/- 0.000482 min 0.00011305 max 0.007939422 sum 0.512949942
+[6] 1126 socket used, resolved to 10.96.156.56:8080, connection timing : count 1126 avg 0.0004581035 +/- 0.0004804 min 0.00011832 max 0.007288063 sum 0.51582454
+[7] 1126 socket used, resolved to 10.96.156.56:8080, connection timing : count 1126 avg 0.00044380287 +/- 0.000437 min 0.00011502 max 0.005994481 sum 0.499722031
+Sockets used: 9008 (for perfect keepalive, would be 8)
+Uniform: false, Jitter: false, Catchup allowed: true
+IP addresses distribution:
+10.96.156.56:8080: 9008
+Code 200 : 9000 (100.0 %)
+All done 9000 calls (plus 8 warmup) 1.756 ms avg, 1498.5 qps
+Successfully wrote 10179 bytes of Json data to stdout

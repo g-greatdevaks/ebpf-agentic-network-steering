@@ -1,0 +1,9 @@
+KubeProxyReplacement:   True   [eth0    172.18.0.2 fc00:f853:ccd:e793::2 fe80::fc44:ffff:fea8:43c6 (Direct Routing)]
+Cilium:                 Ok   1.20.5 (v1.20.5-15012141)
+Routing:                Network: Tunnel [vxlan]   Host: Legacy
+Attach Mode:            TCX
+Device Mode:            veth
+Masquerading:           IPTables [IPv4: Enabled, IPv6: Disabled]
+Hubble:                  Ok   Current/Max Flows: 191/4095 (4.66%), Flows/s: 10.53   Metrics: Disabled
+  Socket LB:            Enabled
+  Socket LB Coverage:   Full

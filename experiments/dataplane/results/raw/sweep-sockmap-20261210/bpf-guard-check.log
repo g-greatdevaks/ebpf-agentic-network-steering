@@ -1,0 +1,10 @@
+2026-12-10T18:58:53Z rep=1 variant=sockmap-none expected=absent guard_programs=0 sockhash_maps=0
+2026-12-10T19:00:16Z rep=1 variant=sockmap-scan expected=present guard_programs=2 sockhash_maps=1
+2026-12-10T19:01:50Z rep=1 variant=sockmap-redirect expected=present guard_programs=2 sockhash_maps=1
+2026-12-10T19:03:14Z rep=2 variant=sockmap-scan expected=present guard_programs=2 sockhash_maps=1
+2026-12-10T19:04:35Z rep=2 variant=sockmap-redirect expected=present guard_programs=2 sockhash_maps=1
+2026-12-10T19:05:50Z rep=2 variant=sockmap-none expected=absent guard_programs=0 sockhash_maps=0
+2026-12-10T19:07:04Z rep=3 variant=sockmap-redirect expected=present guard_programs=2 sockhash_maps=1
+2026-12-10T19:08:18Z rep=3 variant=sockmap-none expected=absent guard_programs=0 sockhash_maps=0
+2026-12-10T19:09:34Z rep=3 variant=sockmap-scan expected=present guard_programs=2 sockhash_maps=1
+2026-12-10T19:10:48Z end-of-run expected=absent guard_programs=0 sockhash_maps=0

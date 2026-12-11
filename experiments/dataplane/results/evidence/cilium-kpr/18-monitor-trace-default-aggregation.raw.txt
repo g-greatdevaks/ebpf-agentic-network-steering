@@ -1,0 +1,608 @@
+Listening for events on 16 CPUs with 64x4096 of shared memory
+<- host flow 0xfea9a65c , identity host->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.201:48708 -> 10.244.0.163:8080 tcp SYN
+-> endpoint 1929 flow 0xfea9a65c , identity host->27100 state new ifindex lxc84f67dd54a18 orig-ip 10.244.0.201: 10.244.0.201:48708 -> 10.244.0.163:8080 tcp SYN
+<- endpoint 1929 flow 0x91c73460 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:48708 tcp SYN, ACK
+-> stack flow 0x91c73460 , identity 27100->host state reply ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:48708 tcp SYN, ACK
+<- host flow 0xfea9a65c , identity host->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.201:48708 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0xfea9a65c , identity host->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.201: 10.244.0.201:48708 -> 10.244.0.163:8080 tcp ACK
+<- host flow 0xfea9a65c , identity host->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.201:48708 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0xfea9a65c , identity host->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.201: 10.244.0.201:48708 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0x91c73460 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:48708 tcp ACK
+-> stack flow 0x91c73460 , identity 27100->host state reply ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:48708 tcp ACK
+<- endpoint 1929 flow 0x91c73460 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:48708 tcp ACK
+-> stack flow 0x91c73460 , identity 27100->host state reply ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:48708 tcp ACK
+<- host flow 0xfea9a65c , identity host->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.201:48708 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0xfea9a65c , identity host->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.201: 10.244.0.201:48708 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0x91c73460 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:48708 tcp ACK
+-> stack flow 0x91c73460 , identity 27100->host state reply ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:48708 tcp ACK
+<- host flow 0xfea9a65c , identity host->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.201:48708 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0xfea9a65c , identity host->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.201: 10.244.0.201:48708 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0x91c73460 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:48708 tcp ACK, FIN
+-> stack flow 0x91c73460 , identity 27100->host state reply ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:48708 tcp ACK, FIN
+<- host flow 0xfea9a65c , identity host->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.201:48708 -> 10.244.0.163:8080 tcp ACK, FIN
+-> endpoint 1929 flow 0xfea9a65c , identity host->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.201: 10.244.0.201:48708 -> 10.244.0.163:8080 tcp ACK, FIN
+<- endpoint 1929 flow 0x91c73460 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:48708 tcp ACK
+-> stack flow 0x91c73460 , identity 27100->host state reply ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:48708 tcp ACK
+<- host flow 0xd6073c , identity host->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.201:38400 -> 10.244.0.163:8080 tcp SYN
+-> endpoint 1929 flow 0xd6073c , identity host->27100 state new ifindex lxc84f67dd54a18 orig-ip 10.244.0.201: 10.244.0.201:38400 -> 10.244.0.163:8080 tcp SYN
+<- endpoint 1929 flow 0x1d123de4 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:38400 tcp SYN, ACK
+-> stack flow 0x1d123de4 , identity 27100->host state reply ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:38400 tcp SYN, ACK
+<- host flow 0xd6073c , identity host->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.201:38400 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0xd6073c , identity host->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.201: 10.244.0.201:38400 -> 10.244.0.163:8080 tcp ACK
+<- host flow 0xd6073c , identity host->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.201:38400 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0xd6073c , identity host->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.201: 10.244.0.201:38400 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0x1d123de4 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:38400 tcp ACK
+-> stack flow 0x1d123de4 , identity 27100->host state reply ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:38400 tcp ACK
+<- endpoint 1929 flow 0x1d123de4 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:38400 tcp ACK
+-> stack flow 0x1d123de4 , identity 27100->host state reply ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:38400 tcp ACK
+<- host flow 0xd6073c , identity host->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.201:38400 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0xd6073c , identity host->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.201: 10.244.0.201:38400 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0x1d123de4 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:38400 tcp ACK
+-> stack flow 0x1d123de4 , identity 27100->host state reply ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:38400 tcp ACK
+<- host flow 0xd6073c , identity host->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.201:38400 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0xd6073c , identity host->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.201: 10.244.0.201:38400 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0x1d123de4 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:38400 tcp ACK, FIN
+-> stack flow 0x1d123de4 , identity 27100->host state reply ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:38400 tcp ACK, FIN
+<- host flow 0xd6073c , identity host->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.201:38400 -> 10.244.0.163:8080 tcp ACK, FIN
+-> endpoint 1929 flow 0xd6073c , identity host->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.201: 10.244.0.201:38400 -> 10.244.0.163:8080 tcp ACK, FIN
+<- endpoint 1929 flow 0x1d123de4 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:38400 tcp ACK
+-> stack flow 0x1d123de4 , identity 27100->host state reply ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:38400 tcp ACK
+-> endpoint 1929 flow 0xea6ddd2a , identity host->27100 state new ifindex lxc84f67dd54a18 orig-ip 10.244.0.201: 10.244.0.201:38406 -> 10.244.0.163:8080 tcp SYN
+<- endpoint 1929 flow 0xd09f3973 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:38406 tcp SYN, ACK
+-> stack flow 0xd09f3973 , identity 27100->host state reply ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:38406 tcp SYN, ACK
+-> endpoint 1929 flow 0xea6ddd2a , identity host->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.201: 10.244.0.201:38406 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0xea6ddd2a , identity host->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.201: 10.244.0.201:38406 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0xd09f3973 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:38406 tcp ACK
+-> stack flow 0xd09f3973 , identity 27100->host state reply ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:38406 tcp ACK
+<- endpoint 1929 flow 0xd09f3973 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:38406 tcp ACK
+-> stack flow 0xd09f3973 , identity 27100->host state reply ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:38406 tcp ACK
+-> endpoint 1929 flow 0xea6ddd2a , identity host->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.201: 10.244.0.201:38406 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0xd09f3973 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:38406 tcp ACK
+-> stack flow 0xd09f3973 , identity 27100->host state reply ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:38406 tcp ACK
+-> endpoint 1929 flow 0xea6ddd2a , identity host->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.201: 10.244.0.201:38406 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0xd09f3973 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:38406 tcp ACK, FIN
+-> stack flow 0xd09f3973 , identity 27100->host state reply ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:38406 tcp ACK, FIN
+-> endpoint 1929 flow 0xea6ddd2a , identity host->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.201: 10.244.0.201:38406 -> 10.244.0.163:8080 tcp ACK, FIN
+<- endpoint 1929 flow 0xd09f3973 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:38406 tcp ACK
+-> stack flow 0xd09f3973 , identity 27100->host state reply ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:38406 tcp ACK
+<- endpoint 1260 flow 0xabbeae8c , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36554 -> 10.244.0.163:8080 tcp SYN
+-> endpoint 1929 flow 0xabbeae8c , identity 10654->27100 state new ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36554 -> 10.244.0.163:8080 tcp SYN
+<- endpoint 1929 flow 0x7d06b7ed , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36554 tcp SYN, ACK
+-> endpoint 1260 flow 0x7d06b7ed , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36554 tcp SYN, ACK
+<- endpoint 1260 flow 0xabbeae8c , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36554 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0xabbeae8c , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36554 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1260 flow 0xabbeae8c , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36554 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0xabbeae8c , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36554 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0x7d06b7ed , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36554 tcp ACK
+-> endpoint 1260 flow 0x7d06b7ed , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36554 tcp ACK
+<- endpoint 1929 flow 0x7d06b7ed , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36554 tcp ACK
+-> endpoint 1260 flow 0x7d06b7ed , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36554 tcp ACK
+<- endpoint 1260 flow 0xabbeae8c , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36554 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0xabbeae8c , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36554 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0x7d06b7ed , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36554 tcp ACK, FIN
+-> endpoint 1260 flow 0x7d06b7ed , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36554 tcp ACK, FIN
+<- endpoint 1260 flow 0xabbeae8c , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36554 -> 10.244.0.163:8080 tcp ACK, FIN
+-> endpoint 1929 flow 0xabbeae8c , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36554 -> 10.244.0.163:8080 tcp ACK, FIN
+<- endpoint 1929 flow 0x7d06b7ed , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36554 tcp ACK
+-> endpoint 1260 flow 0x7d06b7ed , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36554 tcp ACK
+<- endpoint 1260 flow 0xa09dbe2b , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36558 -> 10.244.0.163:8080 tcp SYN
+-> endpoint 1929 flow 0xa09dbe2b , identity 10654->27100 state new ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36558 -> 10.244.0.163:8080 tcp SYN
+<- endpoint 1929 flow 0x8b053727 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36558 tcp SYN, ACK
+-> endpoint 1260 flow 0x8b053727 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36558 tcp SYN, ACK
+<- endpoint 1260 flow 0xa09dbe2b , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36558 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0xa09dbe2b , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36558 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1260 flow 0xa09dbe2b , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36558 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0xa09dbe2b , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36558 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0x8b053727 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36558 tcp ACK
+-> endpoint 1260 flow 0x8b053727 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36558 tcp ACK
+<- endpoint 1929 flow 0x8b053727 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36558 tcp ACK
+-> endpoint 1260 flow 0x8b053727 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36558 tcp ACK
+<- endpoint 1260 flow 0xa09dbe2b , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36558 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0xa09dbe2b , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36558 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0x8b053727 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36558 tcp ACK, FIN
+-> endpoint 1260 flow 0x8b053727 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36558 tcp ACK, FIN
+<- endpoint 1260 flow 0xa09dbe2b , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36558 -> 10.244.0.163:8080 tcp ACK, FIN
+-> endpoint 1929 flow 0xa09dbe2b , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36558 -> 10.244.0.163:8080 tcp ACK, FIN
+<- endpoint 1929 flow 0x8b053727 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36558 tcp ACK
+-> endpoint 1260 flow 0x8b053727 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36558 tcp ACK
+<- endpoint 1260 flow 0xc50674e , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36564 -> 10.244.0.163:8080 tcp SYN
+-> endpoint 1929 flow 0xc50674e , identity 10654->27100 state new ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36564 -> 10.244.0.163:8080 tcp SYN
+<- endpoint 1929 flow 0x620373e2 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36564 tcp SYN, ACK
+-> endpoint 1260 flow 0x620373e2 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36564 tcp SYN, ACK
+<- endpoint 1260 flow 0xc50674e , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36564 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0xc50674e , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36564 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1260 flow 0xc50674e , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36564 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0xc50674e , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36564 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0x620373e2 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36564 tcp ACK
+-> endpoint 1260 flow 0x620373e2 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36564 tcp ACK
+<- endpoint 1929 flow 0x620373e2 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36564 tcp ACK
+-> endpoint 1260 flow 0x620373e2 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36564 tcp ACK
+<- endpoint 1260 flow 0xc50674e , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36564 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0xc50674e , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36564 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0x620373e2 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36564 tcp ACK, FIN
+-> endpoint 1260 flow 0x620373e2 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36564 tcp ACK, FIN
+<- endpoint 1260 flow 0xc50674e , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36564 -> 10.244.0.163:8080 tcp ACK, FIN
+-> endpoint 1929 flow 0xc50674e , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36564 -> 10.244.0.163:8080 tcp ACK, FIN
+<- endpoint 1929 flow 0x620373e2 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36564 tcp ACK
+-> endpoint 1260 flow 0x620373e2 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36564 tcp ACK
+<- endpoint 1260 flow 0xd946906e , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36568 -> 10.244.0.163:8080 tcp SYN
+-> endpoint 1929 flow 0xd946906e , identity 10654->27100 state new ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36568 -> 10.244.0.163:8080 tcp SYN
+<- endpoint 1929 flow 0xc71f1f35 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36568 tcp SYN, ACK
+-> endpoint 1260 flow 0xc71f1f35 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36568 tcp SYN, ACK
+<- endpoint 1260 flow 0xd946906e , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36568 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0xd946906e , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36568 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1260 flow 0xd946906e , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36568 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0xd946906e , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36568 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0xc71f1f35 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36568 tcp ACK
+-> endpoint 1260 flow 0xc71f1f35 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36568 tcp ACK
+<- endpoint 1929 flow 0xc71f1f35 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36568 tcp ACK
+-> endpoint 1260 flow 0xc71f1f35 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36568 tcp ACK
+<- endpoint 1260 flow 0xd946906e , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36568 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0xd946906e , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36568 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0xc71f1f35 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36568 tcp ACK, FIN
+-> endpoint 1260 flow 0xc71f1f35 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36568 tcp ACK, FIN
+<- endpoint 1260 flow 0xd946906e , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36568 -> 10.244.0.163:8080 tcp ACK, FIN
+-> endpoint 1929 flow 0xd946906e , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36568 -> 10.244.0.163:8080 tcp ACK, FIN
+<- endpoint 1929 flow 0xc71f1f35 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36568 tcp ACK
+-> endpoint 1260 flow 0xc71f1f35 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36568 tcp ACK
+<- endpoint 1929 flow 0xec8844b0 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36584 tcp ACK
+-> endpoint 1260 flow 0xec8844b0 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36584 tcp ACK
+<- endpoint 1260 flow 0x671f28fc , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36584 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x671f28fc , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36584 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0xec8844b0 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36584 tcp ACK, FIN
+-> endpoint 1260 flow 0xec8844b0 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36584 tcp ACK, FIN
+<- endpoint 1260 flow 0x671f28fc , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36584 -> 10.244.0.163:8080 tcp SYN
+-> endpoint 1929 flow 0x671f28fc , identity 10654->27100 state new ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36584 -> 10.244.0.163:8080 tcp SYN
+<- endpoint 1929 flow 0xec8844b0 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36584 tcp SYN, ACK
+-> endpoint 1260 flow 0xec8844b0 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36584 tcp SYN, ACK
+<- endpoint 1260 flow 0x671f28fc , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36584 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x671f28fc , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36584 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1260 flow 0x671f28fc , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36584 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x671f28fc , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36584 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0xec8844b0 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36584 tcp ACK
+-> endpoint 1260 flow 0xec8844b0 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36584 tcp ACK
+<- endpoint 1260 flow 0x671f28fc , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36584 -> 10.244.0.163:8080 tcp ACK, FIN
+-> endpoint 1929 flow 0x671f28fc , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36584 -> 10.244.0.163:8080 tcp ACK, FIN
+<- endpoint 1929 flow 0xec8844b0 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36584 tcp ACK
+-> endpoint 1260 flow 0xec8844b0 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36584 tcp ACK
+<- endpoint 1929 flow 0x3ebbf3d0 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36600 tcp ACK
+-> endpoint 1260 flow 0x3ebbf3d0 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36600 tcp ACK
+<- endpoint 1260 flow 0x81adf5ea , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36600 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x81adf5ea , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36600 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0x3ebbf3d0 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36600 tcp ACK, FIN
+-> endpoint 1260 flow 0x3ebbf3d0 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36600 tcp ACK, FIN
+<- endpoint 1260 flow 0x81adf5ea , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36600 -> 10.244.0.163:8080 tcp ACK, FIN
+-> endpoint 1929 flow 0x81adf5ea , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36600 -> 10.244.0.163:8080 tcp ACK, FIN
+<- endpoint 1929 flow 0x3ebbf3d0 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36600 tcp ACK
+-> endpoint 1260 flow 0x3ebbf3d0 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36600 tcp ACK
+<- endpoint 1260 flow 0x81adf5ea , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36600 -> 10.244.0.163:8080 tcp SYN
+-> endpoint 1929 flow 0x81adf5ea , identity 10654->27100 state new ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36600 -> 10.244.0.163:8080 tcp SYN
+<- endpoint 1929 flow 0x3ebbf3d0 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36600 tcp SYN, ACK
+-> endpoint 1260 flow 0x3ebbf3d0 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36600 tcp SYN, ACK
+<- endpoint 1260 flow 0x81adf5ea , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36600 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x81adf5ea , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36600 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1260 flow 0x81adf5ea , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36600 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x81adf5ea , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36600 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0x3ebbf3d0 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36600 tcp ACK
+-> endpoint 1260 flow 0x3ebbf3d0 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36600 tcp ACK
+<- endpoint 1260 flow 0xdd40d1a7 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36610 -> 10.244.0.163:8080 tcp SYN
+-> endpoint 1929 flow 0xdd40d1a7 , identity 10654->27100 state new ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36610 -> 10.244.0.163:8080 tcp SYN
+<- endpoint 1929 flow 0x130291d8 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36610 tcp SYN, ACK
+-> endpoint 1260 flow 0x130291d8 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36610 tcp SYN, ACK
+<- endpoint 1260 flow 0xdd40d1a7 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36610 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0xdd40d1a7 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36610 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1260 flow 0xdd40d1a7 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36610 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0xdd40d1a7 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36610 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0x130291d8 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36610 tcp ACK
+-> endpoint 1260 flow 0x130291d8 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36610 tcp ACK
+<- endpoint 1929 flow 0x130291d8 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36610 tcp ACK
+-> endpoint 1260 flow 0x130291d8 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36610 tcp ACK
+<- endpoint 1260 flow 0xdd40d1a7 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36610 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0xdd40d1a7 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36610 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0x130291d8 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36610 tcp ACK, FIN
+-> endpoint 1260 flow 0x130291d8 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36610 tcp ACK, FIN
+<- endpoint 1260 flow 0xdd40d1a7 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36610 -> 10.244.0.163:8080 tcp ACK, FIN
+-> endpoint 1929 flow 0xdd40d1a7 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36610 -> 10.244.0.163:8080 tcp ACK, FIN
+<- endpoint 1929 flow 0x130291d8 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36610 tcp ACK
+-> endpoint 1260 flow 0x130291d8 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36610 tcp ACK
+<- endpoint 1260 flow 0xb2075734 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36618 -> 10.244.0.163:8080 tcp SYN
+-> endpoint 1929 flow 0xb2075734 , identity 10654->27100 state new ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36618 -> 10.244.0.163:8080 tcp SYN
+<- endpoint 1929 flow 0x7455cd55 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36618 tcp SYN, ACK
+-> endpoint 1260 flow 0x7455cd55 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36618 tcp SYN, ACK
+<- endpoint 1260 flow 0xb2075734 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36618 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0xb2075734 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36618 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1260 flow 0xb2075734 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36618 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0xb2075734 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36618 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0x7455cd55 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36618 tcp ACK
+-> endpoint 1260 flow 0x7455cd55 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36618 tcp ACK
+<- endpoint 1929 flow 0x7455cd55 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36618 tcp ACK
+-> endpoint 1260 flow 0x7455cd55 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36618 tcp ACK
+<- endpoint 1260 flow 0xb2075734 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36618 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0xb2075734 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36618 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0x7455cd55 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36618 tcp ACK, FIN
+-> endpoint 1260 flow 0x7455cd55 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36618 tcp ACK, FIN
+<- endpoint 1260 flow 0xb2075734 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36618 -> 10.244.0.163:8080 tcp ACK, FIN
+-> endpoint 1929 flow 0xb2075734 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36618 -> 10.244.0.163:8080 tcp ACK, FIN
+<- endpoint 1929 flow 0x7455cd55 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36618 tcp ACK
+-> endpoint 1260 flow 0x7455cd55 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36618 tcp ACK
+<- endpoint 1260 flow 0xbd4bdd55 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36622 -> 10.244.0.163:8080 tcp SYN
+-> endpoint 1929 flow 0xbd4bdd55 , identity 10654->27100 state new ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36622 -> 10.244.0.163:8080 tcp SYN
+<- endpoint 1929 flow 0x60d4e22e , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36622 tcp SYN, ACK
+-> endpoint 1260 flow 0x60d4e22e , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36622 tcp SYN, ACK
+<- endpoint 1260 flow 0xbd4bdd55 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36622 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0xbd4bdd55 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36622 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1260 flow 0xbd4bdd55 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36622 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0xbd4bdd55 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36622 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0x60d4e22e , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36622 tcp ACK
+-> endpoint 1260 flow 0x60d4e22e , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36622 tcp ACK
+<- endpoint 1929 flow 0x60d4e22e , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36622 tcp ACK
+-> endpoint 1260 flow 0x60d4e22e , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36622 tcp ACK
+<- endpoint 1260 flow 0xbd4bdd55 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36622 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0xbd4bdd55 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36622 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0x60d4e22e , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36622 tcp ACK, FIN
+-> endpoint 1260 flow 0x60d4e22e , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36622 tcp ACK, FIN
+<- endpoint 1260 flow 0xbd4bdd55 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36622 -> 10.244.0.163:8080 tcp ACK, FIN
+-> endpoint 1929 flow 0xbd4bdd55 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36622 -> 10.244.0.163:8080 tcp ACK, FIN
+<- endpoint 1929 flow 0x60d4e22e , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36622 tcp ACK
+-> endpoint 1260 flow 0x60d4e22e , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36622 tcp ACK
+<- endpoint 1260 flow 0xe3a5a75e , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36634 -> 10.244.0.163:8080 tcp SYN
+-> endpoint 1929 flow 0xe3a5a75e , identity 10654->27100 state new ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36634 -> 10.244.0.163:8080 tcp SYN
+<- endpoint 1929 flow 0xfdb3265 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36634 tcp SYN, ACK
+-> endpoint 1260 flow 0xfdb3265 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36634 tcp SYN, ACK
+<- endpoint 1260 flow 0xe3a5a75e , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36634 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0xe3a5a75e , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36634 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1260 flow 0xe3a5a75e , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36634 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0xe3a5a75e , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36634 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0xfdb3265 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36634 tcp ACK
+-> endpoint 1260 flow 0xfdb3265 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36634 tcp ACK
+<- endpoint 1929 flow 0xfdb3265 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36634 tcp ACK
+-> endpoint 1260 flow 0xfdb3265 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36634 tcp ACK
+<- endpoint 1260 flow 0xe3a5a75e , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36634 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0xe3a5a75e , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36634 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0xfdb3265 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36634 tcp ACK, FIN
+-> endpoint 1260 flow 0xfdb3265 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36634 tcp ACK, FIN
+<- endpoint 1260 flow 0xe3a5a75e , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36634 -> 10.244.0.163:8080 tcp ACK, FIN
+-> endpoint 1929 flow 0xe3a5a75e , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36634 -> 10.244.0.163:8080 tcp ACK, FIN
+<- endpoint 1929 flow 0xfdb3265 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36634 tcp ACK
+-> endpoint 1260 flow 0xfdb3265 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36634 tcp ACK
+<- endpoint 1260 flow 0x75967de4 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36644 -> 10.244.0.163:8080 tcp SYN
+-> endpoint 1929 flow 0x75967de4 , identity 10654->27100 state new ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36644 -> 10.244.0.163:8080 tcp SYN
+<- endpoint 1929 flow 0xb94a4dfa , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36644 tcp SYN, ACK
+-> endpoint 1260 flow 0xb94a4dfa , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36644 tcp SYN, ACK
+<- endpoint 1260 flow 0x75967de4 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36644 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x75967de4 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36644 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1260 flow 0x75967de4 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36644 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x75967de4 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36644 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0xb94a4dfa , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36644 tcp ACK
+-> endpoint 1260 flow 0xb94a4dfa , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36644 tcp ACK
+<- endpoint 1929 flow 0xb94a4dfa , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36644 tcp ACK
+-> endpoint 1260 flow 0xb94a4dfa , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36644 tcp ACK
+<- endpoint 1260 flow 0x75967de4 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36644 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x75967de4 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36644 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0xb94a4dfa , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36644 tcp ACK, FIN
+-> endpoint 1260 flow 0xb94a4dfa , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36644 tcp ACK, FIN
+<- endpoint 1260 flow 0x75967de4 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36644 -> 10.244.0.163:8080 tcp ACK, FIN
+-> endpoint 1929 flow 0x75967de4 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36644 -> 10.244.0.163:8080 tcp ACK, FIN
+<- endpoint 1929 flow 0xb94a4dfa , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36644 tcp ACK
+-> endpoint 1260 flow 0xb94a4dfa , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36644 tcp ACK
+<- endpoint 1260 flow 0x21577f3d , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36650 -> 10.244.0.163:8080 tcp SYN
+-> endpoint 1929 flow 0x21577f3d , identity 10654->27100 state new ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36650 -> 10.244.0.163:8080 tcp SYN
+<- endpoint 1929 flow 0xb27d0f7d , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36650 tcp SYN, ACK
+-> endpoint 1260 flow 0xb27d0f7d , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36650 tcp SYN, ACK
+<- endpoint 1260 flow 0x21577f3d , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36650 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x21577f3d , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36650 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1260 flow 0x21577f3d , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36650 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x21577f3d , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36650 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0xb27d0f7d , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36650 tcp ACK
+-> endpoint 1260 flow 0xb27d0f7d , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36650 tcp ACK
+<- endpoint 1929 flow 0xb27d0f7d , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36650 tcp ACK
+-> endpoint 1260 flow 0xb27d0f7d , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36650 tcp ACK
+<- endpoint 1260 flow 0x21577f3d , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36650 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x21577f3d , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36650 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0xb27d0f7d , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36650 tcp ACK, FIN
+-> endpoint 1260 flow 0xb27d0f7d , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36650 tcp ACK, FIN
+<- endpoint 1260 flow 0x21577f3d , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36650 -> 10.244.0.163:8080 tcp ACK, FIN
+-> endpoint 1929 flow 0x21577f3d , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36650 -> 10.244.0.163:8080 tcp ACK, FIN
+<- endpoint 1929 flow 0xb27d0f7d , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36650 tcp ACK
+-> endpoint 1260 flow 0xb27d0f7d , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36650 tcp ACK
+<- endpoint 1260 flow 0x978f341f , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36664 -> 10.244.0.163:8080 tcp SYN
+-> endpoint 1929 flow 0x978f341f , identity 10654->27100 state new ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36664 -> 10.244.0.163:8080 tcp SYN
+<- endpoint 1929 flow 0x6e206a08 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36664 tcp SYN, ACK
+-> endpoint 1260 flow 0x6e206a08 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36664 tcp SYN, ACK
+<- endpoint 1260 flow 0x978f341f , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36664 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x978f341f , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36664 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1260 flow 0x978f341f , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36664 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x978f341f , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36664 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0x6e206a08 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36664 tcp ACK
+-> endpoint 1260 flow 0x6e206a08 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36664 tcp ACK
+<- endpoint 1929 flow 0x6e206a08 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36664 tcp ACK
+-> endpoint 1260 flow 0x6e206a08 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36664 tcp ACK
+<- endpoint 1260 flow 0x978f341f , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36664 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x978f341f , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36664 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0x6e206a08 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36664 tcp ACK, FIN
+-> endpoint 1260 flow 0x6e206a08 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36664 tcp ACK, FIN
+<- endpoint 1260 flow 0x978f341f , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36664 -> 10.244.0.163:8080 tcp ACK, FIN
+-> endpoint 1929 flow 0x978f341f , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36664 -> 10.244.0.163:8080 tcp ACK, FIN
+<- endpoint 1929 flow 0x6e206a08 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36664 tcp ACK
+-> endpoint 1260 flow 0x6e206a08 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36664 tcp ACK
+<- endpoint 1260 flow 0x83d23e72 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36678 -> 10.244.0.163:8080 tcp SYN
+-> endpoint 1929 flow 0x83d23e72 , identity 10654->27100 state new ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36678 -> 10.244.0.163:8080 tcp SYN
+<- endpoint 1929 flow 0x2b476ae3 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36678 tcp SYN, ACK
+-> endpoint 1260 flow 0x2b476ae3 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36678 tcp SYN, ACK
+<- endpoint 1260 flow 0x83d23e72 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36678 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x83d23e72 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36678 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1260 flow 0x83d23e72 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36678 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x83d23e72 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36678 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0x2b476ae3 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36678 tcp ACK
+-> endpoint 1260 flow 0x2b476ae3 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36678 tcp ACK
+<- endpoint 1929 flow 0x2b476ae3 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36678 tcp ACK
+-> endpoint 1260 flow 0x2b476ae3 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36678 tcp ACK
+<- endpoint 1260 flow 0x83d23e72 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36678 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x83d23e72 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36678 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1260 flow 0x83d23e72 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36678 -> 10.244.0.163:8080 tcp ACK, FIN
+-> endpoint 1929 flow 0x83d23e72 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36678 -> 10.244.0.163:8080 tcp ACK, FIN
+<- endpoint 1929 flow 0x2b476ae3 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36678 tcp ACK
+-> endpoint 1260 flow 0x2b476ae3 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36678 tcp ACK
+<- endpoint 1929 flow 0x2b476ae3 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36678 tcp ACK, FIN
+-> endpoint 1260 flow 0x2b476ae3 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36678 tcp ACK, FIN
+<- endpoint 1260 flow 0x60bc4b99 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36692 -> 10.244.0.163:8080 tcp SYN
+-> endpoint 1929 flow 0x60bc4b99 , identity 10654->27100 state new ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36692 -> 10.244.0.163:8080 tcp SYN
+<- endpoint 1929 flow 0xb716ead4 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36692 tcp SYN, ACK
+-> endpoint 1260 flow 0xb716ead4 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36692 tcp SYN, ACK
+<- endpoint 1260 flow 0x60bc4b99 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36692 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x60bc4b99 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36692 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1260 flow 0x60bc4b99 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36692 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x60bc4b99 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36692 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0xb716ead4 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36692 tcp ACK
+-> endpoint 1260 flow 0xb716ead4 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36692 tcp ACK
+<- endpoint 1929 flow 0xb716ead4 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36692 tcp ACK
+-> endpoint 1260 flow 0xb716ead4 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36692 tcp ACK
+<- endpoint 1260 flow 0x60bc4b99 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36692 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x60bc4b99 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36692 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1260 flow 0x60bc4b99 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36692 -> 10.244.0.163:8080 tcp ACK, FIN
+-> endpoint 1929 flow 0x60bc4b99 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36692 -> 10.244.0.163:8080 tcp ACK, FIN
+<- endpoint 1929 flow 0xb716ead4 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36692 tcp ACK
+<- endpoint 1929 flow 0xb716ead4 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36692 tcp ACK, FIN
+-> endpoint 1260 flow 0xb716ead4 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36692 tcp ACK, FIN
+-> endpoint 1260 flow 0xb716ead4 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36692 tcp ACK
+<- endpoint 1260 flow 0x2bb96109 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36694 -> 10.244.0.163:8080 tcp SYN
+-> endpoint 1929 flow 0x2bb96109 , identity 10654->27100 state new ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36694 -> 10.244.0.163:8080 tcp SYN
+<- endpoint 1929 flow 0x75bcc7cc , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36694 tcp SYN, ACK
+-> endpoint 1260 flow 0x75bcc7cc , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36694 tcp SYN, ACK
+<- endpoint 1260 flow 0x2bb96109 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36694 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x2bb96109 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36694 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1260 flow 0x2bb96109 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36694 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x2bb96109 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36694 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0x75bcc7cc , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36694 tcp ACK
+-> endpoint 1260 flow 0x75bcc7cc , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36694 tcp ACK
+<- endpoint 1929 flow 0x75bcc7cc , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36694 tcp ACK
+-> endpoint 1260 flow 0x75bcc7cc , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36694 tcp ACK
+<- endpoint 1260 flow 0x2bb96109 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36694 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x2bb96109 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36694 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0x75bcc7cc , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36694 tcp ACK, FIN
+-> endpoint 1260 flow 0x75bcc7cc , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36694 tcp ACK, FIN
+<- endpoint 1260 flow 0x2bb96109 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36694 -> 10.244.0.163:8080 tcp ACK, FIN
+-> endpoint 1929 flow 0x2bb96109 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36694 -> 10.244.0.163:8080 tcp ACK, FIN
+<- endpoint 1929 flow 0x75bcc7cc , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36694 tcp ACK
+-> endpoint 1260 flow 0x75bcc7cc , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36694 tcp ACK
+<- endpoint 1260 flow 0xf7f8e726 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36700 -> 10.244.0.163:8080 tcp SYN
+-> endpoint 1929 flow 0xf7f8e726 , identity 10654->27100 state new ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36700 -> 10.244.0.163:8080 tcp SYN
+<- endpoint 1929 flow 0x9744842d , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36700 tcp SYN, ACK
+-> endpoint 1260 flow 0x9744842d , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36700 tcp SYN, ACK
+<- endpoint 1260 flow 0xf7f8e726 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36700 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0xf7f8e726 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36700 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1260 flow 0xf7f8e726 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36700 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0xf7f8e726 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36700 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0x9744842d , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36700 tcp ACK
+-> endpoint 1260 flow 0x9744842d , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36700 tcp ACK
+<- endpoint 1929 flow 0x9744842d , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36700 tcp ACK
+-> endpoint 1260 flow 0x9744842d , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36700 tcp ACK
+<- endpoint 1260 flow 0xf7f8e726 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36700 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0xf7f8e726 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36700 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0x9744842d , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36700 tcp ACK, FIN
+-> endpoint 1260 flow 0x9744842d , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36700 tcp ACK, FIN
+<- endpoint 1260 flow 0xf7f8e726 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36700 -> 10.244.0.163:8080 tcp ACK, FIN
+-> endpoint 1929 flow 0xf7f8e726 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36700 -> 10.244.0.163:8080 tcp ACK, FIN
+<- endpoint 1929 flow 0x9744842d , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36700 tcp ACK
+-> endpoint 1260 flow 0x9744842d , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36700 tcp ACK
+<- endpoint 1260 flow 0x235e6cc7 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36708 -> 10.244.0.163:8080 tcp SYN
+-> endpoint 1929 flow 0x235e6cc7 , identity 10654->27100 state new ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36708 -> 10.244.0.163:8080 tcp SYN
+<- endpoint 1929 flow 0x77cec8e8 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36708 tcp SYN, ACK
+-> endpoint 1260 flow 0x77cec8e8 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36708 tcp SYN, ACK
+<- endpoint 1260 flow 0x235e6cc7 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36708 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x235e6cc7 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36708 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1260 flow 0x235e6cc7 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36708 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x235e6cc7 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36708 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0x77cec8e8 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36708 tcp ACK
+-> endpoint 1260 flow 0x77cec8e8 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36708 tcp ACK
+<- endpoint 1929 flow 0x77cec8e8 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36708 tcp ACK
+-> endpoint 1260 flow 0x77cec8e8 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36708 tcp ACK
+<- endpoint 1260 flow 0x235e6cc7 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36708 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x235e6cc7 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36708 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0x77cec8e8 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36708 tcp ACK, FIN
+-> endpoint 1260 flow 0x77cec8e8 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36708 tcp ACK, FIN
+<- endpoint 1260 flow 0x235e6cc7 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36708 -> 10.244.0.163:8080 tcp ACK, FIN
+-> endpoint 1929 flow 0x235e6cc7 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36708 -> 10.244.0.163:8080 tcp ACK, FIN
+<- endpoint 1929 flow 0x77cec8e8 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36708 tcp ACK
+-> endpoint 1260 flow 0x77cec8e8 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36708 tcp ACK
+<- endpoint 1260 flow 0x727ccd3c , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36724 -> 10.244.0.163:8080 tcp SYN
+-> endpoint 1929 flow 0x727ccd3c , identity 10654->27100 state new ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36724 -> 10.244.0.163:8080 tcp SYN
+<- endpoint 1929 flow 0x90c76b4e , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36724 tcp SYN, ACK
+-> endpoint 1260 flow 0x90c76b4e , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36724 tcp SYN, ACK
+<- endpoint 1260 flow 0x727ccd3c , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36724 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x727ccd3c , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36724 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1260 flow 0x727ccd3c , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36724 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x727ccd3c , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36724 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0x90c76b4e , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36724 tcp ACK
+-> endpoint 1260 flow 0x90c76b4e , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36724 tcp ACK
+<- endpoint 1929 flow 0x90c76b4e , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36724 tcp ACK
+-> endpoint 1260 flow 0x90c76b4e , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36724 tcp ACK
+<- endpoint 1260 flow 0x727ccd3c , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36724 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x727ccd3c , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36724 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0x90c76b4e , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36724 tcp ACK, FIN
+-> endpoint 1260 flow 0x90c76b4e , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36724 tcp ACK, FIN
+<- endpoint 1260 flow 0x727ccd3c , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36724 -> 10.244.0.163:8080 tcp ACK, FIN
+-> endpoint 1929 flow 0x727ccd3c , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36724 -> 10.244.0.163:8080 tcp ACK, FIN
+<- endpoint 1929 flow 0x90c76b4e , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36724 tcp ACK
+-> endpoint 1260 flow 0x90c76b4e , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36724 tcp ACK
+<- endpoint 1260 flow 0x44ee61ce , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36726 -> 10.244.0.163:8080 tcp SYN
+-> endpoint 1929 flow 0x44ee61ce , identity 10654->27100 state new ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36726 -> 10.244.0.163:8080 tcp SYN
+<- endpoint 1929 flow 0xed821d98 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36726 tcp SYN, ACK
+-> endpoint 1260 flow 0xed821d98 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36726 tcp SYN, ACK
+<- endpoint 1260 flow 0x44ee61ce , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36726 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x44ee61ce , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36726 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1260 flow 0x44ee61ce , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36726 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x44ee61ce , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36726 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0xed821d98 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36726 tcp ACK
+-> endpoint 1260 flow 0xed821d98 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36726 tcp ACK
+<- endpoint 1929 flow 0xed821d98 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36726 tcp ACK
+-> endpoint 1260 flow 0xed821d98 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36726 tcp ACK
+<- endpoint 1260 flow 0x44ee61ce , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36726 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x44ee61ce , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36726 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1260 flow 0x44ee61ce , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36726 -> 10.244.0.163:8080 tcp ACK, FIN
+<- endpoint 1929 flow 0xed821d98 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36726 tcp ACK, FIN
+-> endpoint 1260 flow 0xed821d98 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36726 tcp ACK, FIN
+-> endpoint 1929 flow 0x44ee61ce , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36726 -> 10.244.0.163:8080 tcp ACK, FIN
+<- endpoint 1929 flow 0xed821d98 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36726 tcp ACK
+-> endpoint 1260 flow 0xed821d98 , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36726 tcp ACK
+<- endpoint 1260 flow 0x88b944b5 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36742 -> 10.244.0.163:8080 tcp SYN
+-> endpoint 1929 flow 0x88b944b5 , identity 10654->27100 state new ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36742 -> 10.244.0.163:8080 tcp SYN
+<- endpoint 1929 flow 0x57482a6b , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36742 tcp SYN, ACK
+-> endpoint 1260 flow 0x57482a6b , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36742 tcp SYN, ACK
+<- endpoint 1260 flow 0x88b944b5 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36742 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x88b944b5 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36742 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1260 flow 0x88b944b5 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36742 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x88b944b5 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36742 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0x57482a6b , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36742 tcp ACK
+-> endpoint 1260 flow 0x57482a6b , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36742 tcp ACK
+<- endpoint 1929 flow 0x57482a6b , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36742 tcp ACK
+-> endpoint 1260 flow 0x57482a6b , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36742 tcp ACK
+<- endpoint 1260 flow 0x88b944b5 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36742 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x88b944b5 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36742 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1260 flow 0x88b944b5 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36742 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x88b944b5 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36742 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0x57482a6b , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36742 tcp ACK
+-> endpoint 1260 flow 0x57482a6b , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36742 tcp ACK
+<- endpoint 1260 flow 0x88b944b5 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36742 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x88b944b5 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36742 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0x57482a6b , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36742 tcp ACK
+-> endpoint 1260 flow 0x57482a6b , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36742 tcp ACK
+<- endpoint 1260 flow 0x88b944b5 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36742 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x88b944b5 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36742 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0x57482a6b , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36742 tcp ACK
+-> endpoint 1260 flow 0x57482a6b , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36742 tcp ACK
+<- endpoint 1260 flow 0x88b944b5 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36742 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x88b944b5 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36742 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0x57482a6b , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36742 tcp ACK
+-> endpoint 1260 flow 0x57482a6b , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36742 tcp ACK
+<- endpoint 1260 flow 0x88b944b5 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36742 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x88b944b5 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36742 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0x57482a6b , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36742 tcp ACK
+-> endpoint 1260 flow 0x57482a6b , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36742 tcp ACK
+<- endpoint 1260 flow 0x88b944b5 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36742 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x88b944b5 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36742 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0x57482a6b , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36742 tcp ACK
+-> endpoint 1260 flow 0x57482a6b , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36742 tcp ACK
+<- endpoint 1260 flow 0x88b944b5 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36742 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x88b944b5 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36742 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0x57482a6b , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36742 tcp ACK
+-> endpoint 1260 flow 0x57482a6b , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36742 tcp ACK
+<- endpoint 1260 flow 0x88b944b5 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36742 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x88b944b5 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36742 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0x57482a6b , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36742 tcp ACK
+-> endpoint 1260 flow 0x57482a6b , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36742 tcp ACK
+<- endpoint 1260 flow 0x88b944b5 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36742 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x88b944b5 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36742 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0x57482a6b , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36742 tcp ACK
+-> endpoint 1260 flow 0x57482a6b , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36742 tcp ACK
+<- endpoint 1260 flow 0x88b944b5 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36742 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x88b944b5 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36742 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0x57482a6b , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36742 tcp ACK
+-> endpoint 1260 flow 0x57482a6b , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36742 tcp ACK
+<- endpoint 1260 flow 0x88b944b5 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36742 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x88b944b5 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36742 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0x57482a6b , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36742 tcp ACK
+-> endpoint 1260 flow 0x57482a6b , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36742 tcp ACK
+<- endpoint 1260 flow 0x88b944b5 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36742 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x88b944b5 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36742 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0x57482a6b , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36742 tcp ACK
+-> endpoint 1260 flow 0x57482a6b , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36742 tcp ACK
+<- endpoint 1260 flow 0x88b944b5 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36742 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x88b944b5 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36742 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0x57482a6b , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36742 tcp ACK
+-> endpoint 1260 flow 0x57482a6b , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36742 tcp ACK
+<- endpoint 1260 flow 0x88b944b5 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36742 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x88b944b5 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36742 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0x57482a6b , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36742 tcp ACK
+-> endpoint 1260 flow 0x57482a6b , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36742 tcp ACK
+<- endpoint 1260 flow 0x88b944b5 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36742 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x88b944b5 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36742 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0x57482a6b , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36742 tcp ACK
+-> endpoint 1260 flow 0x57482a6b , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36742 tcp ACK
+<- endpoint 1260 flow 0x88b944b5 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36742 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x88b944b5 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36742 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0x57482a6b , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36742 tcp ACK
+-> endpoint 1260 flow 0x57482a6b , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36742 tcp ACK
+<- endpoint 1260 flow 0x88b944b5 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36742 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x88b944b5 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36742 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0x57482a6b , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36742 tcp ACK
+-> endpoint 1260 flow 0x57482a6b , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36742 tcp ACK
+<- endpoint 1260 flow 0x88b944b5 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36742 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x88b944b5 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36742 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0x57482a6b , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36742 tcp ACK
+-> endpoint 1260 flow 0x57482a6b , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36742 tcp ACK
+<- endpoint 1260 flow 0x88b944b5 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36742 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x88b944b5 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36742 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0x57482a6b , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36742 tcp ACK
+-> endpoint 1260 flow 0x57482a6b , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36742 tcp ACK
+<- endpoint 1260 flow 0x88b944b5 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36742 -> 10.244.0.163:8080 tcp ACK, FIN
+-> endpoint 1929 flow 0x88b944b5 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36742 -> 10.244.0.163:8080 tcp ACK, FIN
+<- endpoint 1929 flow 0x57482a6b , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.193:36742 tcp ACK, FIN
+-> endpoint 1260 flow 0x57482a6b , identity 27100->10654 state reply ifindex lxcb3d5777e1977 orig-ip 10.244.0.163: 10.244.0.163:8080 -> 10.244.0.193:36742 tcp ACK, FIN
+<- endpoint 1260 flow 0x88b944b5 , identity 10654->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.193:36742 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x88b944b5 , identity 10654->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.193: 10.244.0.193:36742 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x9556e828 , identity host->27100 state new ifindex lxc84f67dd54a18 orig-ip 10.244.0.201: 10.244.0.201:38412 -> 10.244.0.163:8080 tcp SYN
+<- endpoint 1929 flow 0xcab7daa4 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:38412 tcp SYN, ACK
+-> stack flow 0xcab7daa4 , identity 27100->host state reply ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:38412 tcp SYN, ACK
+-> endpoint 1929 flow 0x9556e828 , identity host->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.201: 10.244.0.201:38412 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x9556e828 , identity host->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.201: 10.244.0.201:38412 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0xcab7daa4 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:38412 tcp ACK
+-> stack flow 0xcab7daa4 , identity 27100->host state reply ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:38412 tcp ACK
+<- endpoint 1929 flow 0xcab7daa4 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:38412 tcp ACK
+-> stack flow 0xcab7daa4 , identity 27100->host state reply ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:38412 tcp ACK
+-> endpoint 1929 flow 0x9556e828 , identity host->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.201: 10.244.0.201:38412 -> 10.244.0.163:8080 tcp ACK
+<- endpoint 1929 flow 0xcab7daa4 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:38412 tcp ACK
+-> stack flow 0xcab7daa4 , identity 27100->host state reply ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:38412 tcp ACK
+-> endpoint 1929 flow 0x9556e828 , identity host->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.201: 10.244.0.201:38412 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0x9556e828 , identity host->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.201: 10.244.0.201:38412 -> 10.244.0.163:8080 tcp ACK, FIN
+<- endpoint 1929 flow 0xcab7daa4 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:38412 tcp ACK, FIN
+-> stack flow 0xcab7daa4 , identity 27100->host state reply ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:38412 tcp ACK, FIN
+<- endpoint 1929 flow 0xcab7daa4 , identity 27100->unknown state unknown ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:38412 tcp ACK
+-> stack flow 0xcab7daa4 , identity 27100->host state reply ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:38412 tcp ACK
+-> endpoint 1929 flow 0x9556e828 , identity host->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.201: 10.244.0.201:38412 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0xd31b22f9 , identity host->27100 state new ifindex lxc84f67dd54a18 orig-ip 10.244.0.201: 10.244.0.201:38428 -> 10.244.0.163:8080 tcp SYN
+-> stack flow 0xcd866eff , identity 27100->host state reply ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:38428 tcp SYN, ACK
+-> endpoint 1929 flow 0xd31b22f9 , identity host->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.201: 10.244.0.201:38428 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0xd31b22f9 , identity host->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.201: 10.244.0.201:38428 -> 10.244.0.163:8080 tcp ACK
+-> stack flow 0xcd866eff , identity 27100->host state reply ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:38428 tcp ACK
+-> stack flow 0xcd866eff , identity 27100->host state reply ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:38428 tcp ACK, FIN
+-> endpoint 1929 flow 0xd31b22f9 , identity host->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.201: 10.244.0.201:38428 -> 10.244.0.163:8080 tcp ACK, FIN
+-> stack flow 0xcd866eff , identity 27100->host state reply ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:38428 tcp ACK
+-> endpoint 1929 flow 0xc3df9bc9 , identity host->27100 state new ifindex lxc84f67dd54a18 orig-ip 10.244.0.201: 10.244.0.201:38442 -> 10.244.0.163:8080 tcp SYN
+-> stack flow 0x1a0c572c , identity 27100->host state reply ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:38442 tcp SYN, ACK
+-> endpoint 1929 flow 0xc3df9bc9 , identity host->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.201: 10.244.0.201:38442 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0xc3df9bc9 , identity host->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.201: 10.244.0.201:38442 -> 10.244.0.163:8080 tcp ACK
+-> stack flow 0x1a0c572c , identity 27100->host state reply ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:38442 tcp ACK
+-> stack flow 0x1a0c572c , identity 27100->host state reply ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:38442 tcp ACK, FIN
+-> endpoint 1929 flow 0xc3df9bc9 , identity host->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.201: 10.244.0.201:38442 -> 10.244.0.163:8080 tcp ACK, FIN
+-> stack flow 0x1a0c572c , identity 27100->host state reply ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:38442 tcp ACK
+-> endpoint 1929 flow 0xc3df9bc9 , identity host->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.201: 10.244.0.201:38442 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0xdc838d3e , identity host->27100 state new ifindex lxc84f67dd54a18 orig-ip 10.244.0.201: 10.244.0.201:37924 -> 10.244.0.163:8080 tcp SYN
+-> stack flow 0x7f11ba53 , identity 27100->host state reply ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:37924 tcp SYN, ACK
+-> endpoint 1929 flow 0xdc838d3e , identity host->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.201: 10.244.0.201:37924 -> 10.244.0.163:8080 tcp ACK
+-> endpoint 1929 flow 0xdc838d3e , identity host->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.201: 10.244.0.201:37924 -> 10.244.0.163:8080 tcp ACK
+-> stack flow 0x7f11ba53 , identity 27100->host state reply ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:37924 tcp ACK
+-> stack flow 0x7f11ba53 , identity 27100->host state reply ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:37924 tcp ACK, FIN
+-> endpoint 1929 flow 0xdc838d3e , identity host->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.201: 10.244.0.201:37924 -> 10.244.0.163:8080 tcp ACK, FIN
+-> stack flow 0x7f11ba53 , identity 27100->host state reply ifindex 0 orig-ip 0.0.0.0: 10.244.0.163:8080 -> 10.244.0.201:37924 tcp ACK
+-> endpoint 1929 flow 0xdc838d3e , identity host->27100 state established ifindex lxc84f67dd54a18 orig-ip 10.244.0.201: 10.244.0.201:37924 -> 10.244.0.163:8080 tcp ACK

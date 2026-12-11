@@ -1,0 +1,23 @@
+Fortio 1.77.0 running at 1500 queries per second, 16 procs, for 15s: http://10.96.193.235:8080/echo?size=64
+Aggregated Function Time : count 22496 avg 0.0015055591 +/- 0.0006459 min 0.00049967 max 0.013081818 sum 33.8690574
+# target 50% 0.00135777
+# target 90% 0.00227905
+# target 99% 0.00387861
+# target 99.9% 0.00689314
+Error cases : count 0 avg 0 +/- 0 min 0 max 0 sum 0
+# Socket and IP used for each connection:
+[0] 2813 socket used, resolved to 10.96.193.235:8080, connection timing : count 2813 avg 0.0004095839 +/- 0.0003153 min 0.00013536 max 0.004733509 sum 1.1521595
+[1] 2813 socket used, resolved to 10.96.193.235:8080, connection timing : count 2813 avg 0.00040986607 +/- 0.0003174 min 0.00013462 max 0.003848329 sum 1.15295326
+[2] 2813 socket used, resolved to 10.96.193.235:8080, connection timing : count 2813 avg 0.0004034401 +/- 0.0002825 min 0.00013468 max 0.00323257 sum 1.13487701
+[3] 2813 socket used, resolved to 10.96.193.235:8080, connection timing : count 2813 avg 0.00040964924 +/- 0.0003166 min 0.00012813 max 0.005975329 sum 1.15234331
+[4] 2813 socket used, resolved to 10.96.193.235:8080, connection timing : count 2813 avg 0.00040673597 +/- 0.000292 min 0.00013083 max 0.003771069 sum 1.14414828
+[5] 2813 socket used, resolved to 10.96.193.235:8080, connection timing : count 2813 avg 0.00040450731 +/- 0.0003307 min 0.00011752 max 0.007982528 sum 1.13787906
+[6] 2813 socket used, resolved to 10.96.193.235:8080, connection timing : count 2813 avg 0.00041509895 +/- 0.0003362 min 0.000140651 max 0.005720529 sum 1.16767334
+[7] 2813 socket used, resolved to 10.96.193.235:8080, connection timing : count 2813 avg 0.0004187362 +/- 0.0003207 min 0.00012978 max 0.003956809 sum 1.17790494
+Sockets used: 22504 (for perfect keepalive, would be 8)
+Uniform: false, Jitter: false, Catchup allowed: true
+IP addresses distribution:
+10.96.193.235:8080: 22504
+Code 200 : 22496 (100.0 %)
+All done 22496 calls (plus 8 warmup) 1.506 ms avg, 1499.8 qps
+Successfully wrote 10229 bytes of Json data to stdout

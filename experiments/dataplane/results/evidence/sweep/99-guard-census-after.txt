@@ -1,0 +1,17 @@
+# captured_utc=2026-12-10T19:50:46Z cluster=dp-sweep, AFTER all measurements; the agent DaemonSet and its namespace were deleted first.
+# Taken from the Cilium agent container of dp-sweep immediately before the cluster itself was deleted
+# (after the deletion there is no privileged Pod of this experiment left to run bpftool from).
+## bpftool prog show | grep -c -E 'name (enroll_sockets|guard_prompt) '
+0
+## bpftool map show | grep -c ': sockhash '
+0
+## bpftool prog show | grep -c -E ': (sock_ops|sk_msg) ' (all programs of these types, any name)
+0
+## total programs and maps visible
+programs=1163 maps=722
+## namespaces in dp-sweep
+cilium-secrets default dp-bench kube-node-lease kube-public kube-system local-path-storage 
+## lines mentioning inotify or 'too many open files' in the kubelet and containerd journals of the dp-sweep node
+0
+## inotify instances held by processes in the dp-sweep node
+55

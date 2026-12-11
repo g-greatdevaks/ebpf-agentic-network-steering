@@ -1,0 +1,33 @@
+dataplane=cilium-kpr cluster=dp-cilium captured_utc=2026-12-10T18:09:03Z
+service_cluster_ip=10.96.193.235 server_pod_ip=10.244.0.163 client_pod_ip=10.244.0.193
+## agent log
+2026/12/10 18:08:59 loaded and verified: enroll_sockets (sockops), guard_prompt (sk_msg)
+2026/12/10 18:08:59 rules: loaded version 1 in 922ms: 6 rules [CreditCard, Email, GoogleApiKey, PhoneNumber, PrivateKey, Ssn]; state machines: 5 rules/347 states, 1 rules/47 states; 32 byte classes; first candidate wins: GoogleApiKey
+2026/12/10 18:08:59 attached: mode=observe redirect=true tables=small port=8080 cgroup=/host/cgroup rules=configmap dlp-system/dlp-rules (Ctrl-C to detach and exit)
+
+## counters before the probes (kubelet readiness probes to port 8080 are enrolled too)
+dlp_enrolled 18 dlp_runs 19 dlp_matches 0 dlp_redirected 19 dlp_bytes 7119 
+
+## probe: 20 requests to ClusterIP 10.96.193.235:8080, new-conn
+Sockets used: 20 (for perfect keepalive, would be 1)
+Code 200 : 20 (100.0 %)
+All done 20 calls (plus 0 warmup) 1.161 ms avg, 860.3 qps
+counters after: dlp_enrolled 60 dlp_runs 62 dlp_matches 0 dlp_redirected 62 dlp_bytes 18798 
+
+## probe: 20 requests to ClusterIP 10.96.193.235:8080, keep-alive
+Sockets used: 1 (for perfect keepalive, would be 1)
+Code 200 : 20 (100.0 %)
+All done 20 calls (plus 0 warmup) 0.303 ms avg, 3282.4 qps
+counters after: dlp_enrolled 66 dlp_runs 106 dlp_matches 0 dlp_redirected 106 dlp_bytes 24698 
+
+## probe: 20 requests to PodIP 10.244.0.163:8080, new-conn
+Sockets used: 20 (for perfect keepalive, would be 1)
+Code 200 : 20 (100.0 %)
+All done 20 calls (plus 0 warmup) 0.961 ms avg, 1038.6 qps
+counters after: dlp_enrolled 106 dlp_runs 146 dlp_matches 0 dlp_redirected 146 dlp_bytes 30918 
+
+## probe: 20 requests to PodIP 10.244.0.163:8080, keep-alive
+Sockets used: 1 (for perfect keepalive, would be 1)
+Code 200 : 20 (100.0 %)
+All done 20 calls (plus 0 warmup) 0.291 ms avg, 3422.3 qps
+counters after: dlp_enrolled 114 dlp_runs 193 dlp_matches 0 dlp_redirected 193 dlp_bytes 42237 

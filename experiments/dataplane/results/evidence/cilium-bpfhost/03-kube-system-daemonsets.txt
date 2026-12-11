@@ -1,0 +1,3 @@
+NAME           DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR            AGE
+cilium         1         1         1       1            1           kubernetes.io/os=linux   9m33s
+cilium-envoy   1         1         1       1            1           kubernetes.io/os=linux   9m33s

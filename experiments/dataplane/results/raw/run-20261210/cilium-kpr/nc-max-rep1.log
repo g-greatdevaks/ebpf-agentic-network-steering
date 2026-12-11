@@ -1,0 +1,23 @@
+Fortio 1.77.0 running at 0 queries per second, 16 procs, for 15s: http://10.96.193.235:8080/echo?size=64
+Aggregated Function Time : count 69124 avg 0.0017346154 +/- 0.00118 min 0.00037758 max 0.020922381 sum 119.903557
+# target 50% 0.00139387
+# target 90% 0.00313972
+# target 99% 0.00621309
+# target 99.9% 0.0125138
+Error cases : count 0 avg 0 +/- 0 min 0 max 0 sum 0
+# Socket and IP used for each connection:
+[0] 8629 socket used, resolved to 10.96.193.235:8080, connection timing : count 8629 avg 0.00047038276 +/- 0.0005649 min 9.14e-05 max 0.009145201 sum 4.05893282
+[1] 8689 socket used, resolved to 10.96.193.235:8080, connection timing : count 8689 avg 0.00046156745 +/- 0.0005324 min 9.8649e-05 max 0.008181261 sum 4.01055961
+[2] 8620 socket used, resolved to 10.96.193.235:8080, connection timing : count 8620 avg 0.00046973599 +/- 0.0005603 min 9.7249e-05 max 0.008808591 sum 4.0491242
+[3] 8611 socket used, resolved to 10.96.193.235:8080, connection timing : count 8611 avg 0.00046212815 +/- 0.0005411 min 9.843e-05 max 0.009929321 sum 3.97938551
+[4] 8610 socket used, resolved to 10.96.193.235:8080, connection timing : count 8610 avg 0.00046640069 +/- 0.0005845 min 9.62e-05 max 0.01524809 sum 4.01570998
+[5] 8669 socket used, resolved to 10.96.193.235:8080, connection timing : count 8669 avg 0.00047092698 +/- 0.0005952 min 9.84e-05 max 0.015311431 sum 4.082466
+[6] 8659 socket used, resolved to 10.96.193.235:8080, connection timing : count 8659 avg 0.00046564602 +/- 0.0005512 min 0.00010371 max 0.009948051 sum 4.03202892
+[7] 8645 socket used, resolved to 10.96.193.235:8080, connection timing : count 8645 avg 0.00046354134 +/- 0.0005325 min 0.00010157 max 0.008132201 sum 4.00731489
+Sockets used: 69132 (for perfect keepalive, would be 8)
+Uniform: false, Jitter: false, Catchup allowed: true
+IP addresses distribution:
+10.96.193.235:8080: 69132
+Code 200 : 69124 (100.0 %)
+All done 69124 calls (plus 8 warmup) 1.735 ms avg, 4607.9 qps
+Successfully wrote 11429 bytes of Json data to stdout

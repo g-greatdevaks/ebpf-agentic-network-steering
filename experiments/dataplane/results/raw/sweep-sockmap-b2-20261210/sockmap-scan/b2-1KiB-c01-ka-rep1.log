@@ -1,0 +1,16 @@
+Fortio 1.77.0 running at 0 queries per second, 16 procs, for 6s: http://10.96.156.56:8080/echo?size=1024
+Aggregated Function Time : count 23731 avg 0.00025201787 +/- 0.0001323 min 8.798e-05 max 0.004560271 sum 5.98063611
+# target 50% 0.000229497
+# target 90% 0.000358485
+# target 99% 0.00064147
+# target 99.9% 0.00209454
+Error cases : count 0 avg 0 +/- 0 min 0 max 0 sum 0
+# Socket and IP used for each connection:
+[0]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00096474 +/- 0 min 0.00096474 max 0.00096474 sum 0.00096474
+Sockets used: 1 (for perfect keepalive, would be 1)
+Uniform: false, Jitter: false, Catchup allowed: true
+IP addresses distribution:
+10.96.156.56:8080: 1
+Code 200 : 23731 (100.0 %)
+All done 23731 calls (plus 1 warmup) 0.252 ms avg, 3955.1 qps
+Successfully wrote 6997 bytes of Json data to stdout

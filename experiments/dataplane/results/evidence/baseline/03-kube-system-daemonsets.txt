@@ -1,0 +1,3 @@
+NAME         DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR            AGE
+kindnet      1         1         1       1            1           kubernetes.io/os=linux   12m
+kube-proxy   1         1         1       1            1           kubernetes.io/os=linux   12m

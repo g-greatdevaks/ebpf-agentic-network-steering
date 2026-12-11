@@ -1,0 +1,11 @@
+run_id=sockmap-20261210
+started_utc=2026-12-10T18:10:19Z
+cluster=dp-cilium cluster_dataplane=cilium-kpr target=service target_ip=10.96.193.235
+agent_image=edge-dlp-agent:0.13
+variants=sockmap-none sockmap-scan sockmap-redirect
+modes=ka-fixed nc-fixed ka-max nc-max
+reps=3 duration=15s warmup=2s conns=8 ka_qps=4000 nc_qps=1500 payload_bytes=64
+kernel=7.1.6 cpus=16
+loadavg_start=6.43 13.16 14.77
+finished_utc=2026-12-10T18:22:16Z
+loadavg_end=17.65 14.66 14.49

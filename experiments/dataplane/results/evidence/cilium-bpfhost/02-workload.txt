@@ -1,0 +1,6 @@
+NAME                READY   STATUS    RESTARTS   AGE     IP             NODE                      NOMINATED NODE   READINESS GATES
+pod/fortio-client   1/1     Running   0          8m48s   10.244.0.193   dp-cilium-control-plane   <none>           <none>
+pod/fortio-server   1/1     Running   0          8m48s   10.244.0.163   dp-cilium-control-plane   <none>           <none>
+
+NAME                    TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE     SELECTOR
+service/fortio-server   ClusterIP   10.96.193.235   <none>        8080/TCP   8m48s   app=fortio-server

@@ -1,0 +1,7 @@
+# cilium-dbg bpf ct list global
+entries that mention the ClusterIP 10.96.193.235: 0
+entries 10.244.0.193 -> 10.244.0.163:8080 (client Pod -> server Pod): 42
+## first 3 such entries
+TCP OUT 10.244.0.193:36568 -> 10.244.0.163:8080 expires=3011176 Packets=0 Bytes=0 RxFlagsSeen=0x1b LastRxReport=3011166 TxFlagsSeen=0x1b LastTxReport=3011166 Flags=0x0013 [ RxClosing TxClosing SeenNonSyn ] RevNAT=0 SourceSecurityID=10654 BackendID=0 NatPort=0 
+TCP IN 10.244.0.193:36564 -> 10.244.0.163:8080 expires=3011176 Packets=0 Bytes=0 RxFlagsSeen=0x1b LastRxReport=3011166 TxFlagsSeen=0x1b LastTxReport=3011166 Flags=0x0013 [ RxClosing TxClosing SeenNonSyn ] RevNAT=0 SourceSecurityID=10654 BackendID=0 NatPort=0 
+TCP OUT 10.244.0.193:36708 -> 10.244.0.163:8080 expires=3011176 Packets=0 Bytes=0 RxFlagsSeen=0x1b LastRxReport=3011166 TxFlagsSeen=0x1b LastTxReport=3011166 Flags=0x0013 [ RxClosing TxClosing SeenNonSyn ] RevNAT=0 SourceSecurityID=10654 BackendID=0 NatPort=0 

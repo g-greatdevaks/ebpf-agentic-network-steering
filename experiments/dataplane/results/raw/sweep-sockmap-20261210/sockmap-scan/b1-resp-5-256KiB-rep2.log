@@ -1,0 +1,23 @@
+Fortio 1.77.0 running at 0 queries per second, 16 procs, for 6s: http://10.96.156.56:8080/echo?size=262144
+Aggregated Function Time : count 18794 avg 0.0025529218 +/- 0.00104 min 0.00118404 max 0.01690569 sum 47.979613
+# target 50% 0.0022674
+# target 90% 0.00382111
+# target 99% 0.00657597
+# target 99.9% 0.0110063
+Error cases : count 0 avg 0 +/- 0 min 0 max 0 sum 0
+# Socket and IP used for each connection:
+[0]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00022752 +/- 0 min 0.00022752 max 0.00022752 sum 0.00022752
+[1]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00047195 +/- 0 min 0.00047195 max 0.00047195 sum 0.00047195
+[2]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00040023 +/- 0 min 0.00040023 max 0.00040023 sum 0.00040023
+[3]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00047243 +/- 0 min 0.00047243 max 0.00047243 sum 0.00047243
+[4]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.000248879 +/- 0 min 0.000248879 max 0.000248879 sum 0.000248879
+[5]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00050416 +/- 0 min 0.00050416 max 0.00050416 sum 0.00050416
+[6]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00041877 +/- 0 min 0.00041877 max 0.00041877 sum 0.00041877
+[7]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00036586 +/- 0 min 0.00036586 max 0.00036586 sum 0.00036586
+Sockets used: 8 (for perfect keepalive, would be 8)
+Uniform: false, Jitter: false, Catchup allowed: true
+IP addresses distribution:
+10.96.156.56:8080: 8
+Code 200 : 18794 (100.0 %)
+All done 18794 calls (plus 8 warmup) 2.553 ms avg, 3131.0 qps
+Successfully wrote 6018 bytes of Json data to stdout

@@ -1,0 +1,8 @@
+## probe A: 20 requests, new connection each
+Sockets used: 20 (for perfect keepalive, would be 1)
+Code 200 : 20 (100.0 %)
+All done 20 calls (plus 0 warmup) 2.501 ms avg, 399.5 qps
+## probe B: 20 requests on one keep-alive connection
+Sockets used: 1 (for perfect keepalive, would be 1)
+Code 200 : 20 (100.0 %)
+All done 20 calls (plus 0 warmup) 0.517 ms avg, 1928.6 qps

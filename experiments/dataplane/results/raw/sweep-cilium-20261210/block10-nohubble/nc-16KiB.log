@@ -1,0 +1,23 @@
+Fortio 1.77.0 running at 1500 queries per second, 16 procs, for 6s: http://10.96.156.56:8080/echo?size=16384
+Aggregated Function Time : count 9000 avg 0.0014128895 +/- 0.0005832 min 0.00051478 max 0.007325803 sum 12.7160052
+# target 50% 0.00127492
+# target 90% 0.00212903
+# target 99% 0.00373404
+# target 99.9% 0.00569231
+Error cases : count 0 avg 0 +/- 0 min 0 max 0 sum 0
+# Socket and IP used for each connection:
+[0] 1126 socket used, resolved to 10.96.156.56:8080, connection timing : count 1126 avg 0.00032717817 +/- 0.0002534 min 9.039e-05 max 0.003411881 sum 0.368402615
+[1] 1126 socket used, resolved to 10.96.156.56:8080, connection timing : count 1126 avg 0.00033314285 +/- 0.0002663 min 9.33e-05 max 0.003162841 sum 0.375118848
+[2] 1126 socket used, resolved to 10.96.156.56:8080, connection timing : count 1126 avg 0.00032359966 +/- 0.0002528 min 8.408e-05 max 0.003641912 sum 0.364373214
+[3] 1126 socket used, resolved to 10.96.156.56:8080, connection timing : count 1126 avg 0.00032463605 +/- 0.0002434 min 8.894e-05 max 0.002425061 sum 0.365540196
+[4] 1126 socket used, resolved to 10.96.156.56:8080, connection timing : count 1126 avg 0.00032603505 +/- 0.0002539 min 0.00010204 max 0.003126981 sum 0.36711547
+[5] 1126 socket used, resolved to 10.96.156.56:8080, connection timing : count 1126 avg 0.00033630451 +/- 0.000286 min 9.4149e-05 max 0.003352021 sum 0.378678878
+[6] 1126 socket used, resolved to 10.96.156.56:8080, connection timing : count 1126 avg 0.00033353164 +/- 0.000297 min 9.882e-05 max 0.003905501 sum 0.375556625
+[7] 1126 socket used, resolved to 10.96.156.56:8080, connection timing : count 1126 avg 0.00034015048 +/- 0.0003111 min 9.1429e-05 max 0.003503961 sum 0.383009442
+Sockets used: 9008 (for perfect keepalive, would be 8)
+Uniform: false, Jitter: false, Catchup allowed: true
+IP addresses distribution:
+10.96.156.56:8080: 9008
+Code 200 : 9000 (100.0 %)
+All done 9000 calls (plus 8 warmup) 1.413 ms avg, 1498.5 qps
+Successfully wrote 9521 bytes of Json data to stdout

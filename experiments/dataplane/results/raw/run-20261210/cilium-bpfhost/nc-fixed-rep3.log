@@ -1,0 +1,23 @@
+Fortio 1.77.0 running at 1500 queries per second, 16 procs, for 15s: http://10.96.193.235:8080/echo?size=64
+Aggregated Function Time : count 22496 avg 0.0014500477 +/- 0.0006303 min 0.00050785 max 0.019796281 sum 32.620273
+# target 50% 0.00131546
+# target 90% 0.00220447
+# target 99% 0.00367476
+# target 99.9% 0.006292
+Error cases : count 0 avg 0 +/- 0 min 0 max 0 sum 0
+# Socket and IP used for each connection:
+[0] 2813 socket used, resolved to 10.96.193.235:8080, connection timing : count 2813 avg 0.00037056034 +/- 0.0003145 min 0.00010997 max 0.00854673 sum 1.04238624
+[1] 2813 socket used, resolved to 10.96.193.235:8080, connection timing : count 2813 avg 0.00037549706 +/- 0.0003237 min 0.000108291 max 0.0084932 sum 1.05627324
+[2] 2813 socket used, resolved to 10.96.193.235:8080, connection timing : count 2813 avg 0.00038176519 +/- 0.0003129 min 0.00010583 max 0.00326652 sum 1.07390547
+[3] 2813 socket used, resolved to 10.96.193.235:8080, connection timing : count 2813 avg 0.00038610953 +/- 0.0003106 min 0.00012822 max 0.00313498 sum 1.08612612
+[4] 2813 socket used, resolved to 10.96.193.235:8080, connection timing : count 2813 avg 0.00037313963 +/- 0.000282 min 0.00010778 max 0.003530069 sum 1.04964179
+[5] 2813 socket used, resolved to 10.96.193.235:8080, connection timing : count 2813 avg 0.00039016016 +/- 0.000327 min 0.00012453 max 0.00427137 sum 1.09752054
+[6] 2813 socket used, resolved to 10.96.193.235:8080, connection timing : count 2813 avg 0.00037576431 +/- 0.0002991 min 0.00011616 max 0.00408694 sum 1.05702499
+[7] 2813 socket used, resolved to 10.96.193.235:8080, connection timing : count 2813 avg 0.00037913741 +/- 0.0002909 min 0.00011501 max 0.005457711 sum 1.06651353
+Sockets used: 22504 (for perfect keepalive, would be 8)
+Uniform: false, Jitter: false, Catchup allowed: true
+IP addresses distribution:
+10.96.193.235:8080: 22504
+Code 200 : 22496 (100.0 %)
+All done 22496 calls (plus 8 warmup) 1.450 ms avg, 1499.8 qps
+Successfully wrote 10083 bytes of Json data to stdout

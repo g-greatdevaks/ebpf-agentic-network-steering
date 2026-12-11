@@ -1,0 +1,23 @@
+xdp:
+
+tc:
+eth0(2) tcx/ingress cil_from_netdev prog_id 67912 link_id 2075 
+eth0(2) tcx/egress cil_to_netdev prog_id 67907 link_id 2076 
+cilium_net(3) tcx/ingress cil_to_host prog_id 67829 link_id 2074 
+cilium_host(4) tcx/ingress cil_to_host prog_id 67764 link_id 2072 
+cilium_host(4) tcx/egress cil_from_host prog_id 67763 link_id 2073 
+cilium_vxlan(5) tcx/ingress cil_from_overlay prog_id 67664 link_id 2070 
+cilium_vxlan(5) tcx/egress cil_to_overlay prog_id 67670 link_id 2071 
+lxc998cb08aec73(9) tcx/ingress cil_from_container prog_id 67864 link_id 2078 
+lxc005bbd10761f(11) tcx/ingress cil_from_container prog_id 67843 link_id 2079 
+lxc1cf0a5c24ae4(13) tcx/ingress cil_from_container prog_id 67810 link_id 2080 
+lxc4755d59c98fb(15) tcx/ingress cil_from_container prog_id 67852 link_id 2090 
+lxc02480f88b6f5(17) tcx/ingress cil_from_container prog_id 67876 link_id 2089 
+lxc511574c2aa14(19) tcx/ingress cil_from_container prog_id 67817 link_id 2091 
+lxcc20ab9274278(21) tcx/ingress cil_from_container prog_id 67847 link_id 2092 
+lxc_health(39) tcx/ingress cil_from_container prog_id 67835 link_id 2110 
+
+flow_dissector:
+
+netfilter:
+

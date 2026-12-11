@@ -1,0 +1,117 @@
+# Socket-map agent with a MINIMAL rule set, for the follow-up sweep (cluster dp-sweep).
+#
+# Same as sockmap-agent.yaml (adapted from the open-source "ebpf-driven-dlp" project, image
+# edge-dlp-agent:0.13), except for the rules: one rule, the three-character literal "~~~",
+# which does not occur in the fortio or stream.py traffic. The agent's rule compiler rejects
+# an empty rule set, so this is the smallest scan the agent allows: `-check-rules` reports
+# "1 rules [NoMatch]; state machines: 1 rules/4 states; 2 byte classes". Every byte of every
+# message is still walked through that one state machine.
+#   - DLP_MODE=observe, DLP_STATS=false, DLP_PORT=8080, no -pin (unpinned: the guard is
+#     detached when the agent Pod is deleted), cgroup = the kind node's own cgroup root
+#   - DLP_REDIRECT is the token __DLP_REDIRECT__, replaced by scripts/11-sweep-sockmap.sh
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: dlp-system
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: dlp-rules
+  namespace: dlp-system
+data:
+  NoMatch: '~~~'
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: dlp-agent
+  namespace: dlp-system
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: dlp-agent-rules
+  namespace: dlp-system
+rules:
+  - apiGroups: [""]
+    resources: ["configmaps"]
+    resourceNames: ["dlp-rules"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: dlp-agent-rules
+  namespace: dlp-system
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: dlp-agent-rules
+subjects:
+  - kind: ServiceAccount
+    name: dlp-agent
+    namespace: dlp-system
+---
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: dlp-agent
+  namespace: dlp-system
+  labels:
+    app: dlp-agent
+spec:
+  selector:
+    matchLabels:
+      app: dlp-agent
+  template:
+    metadata:
+      labels:
+        app: dlp-agent
+    spec:
+      serviceAccountName: dlp-agent
+      terminationGracePeriodSeconds: 5
+      tolerations:
+        - key: node-role.kubernetes.io/control-plane
+          operator: Exists
+          effect: NoSchedule
+      containers:
+        - name: dlp-agent
+          image: edge-dlp-agent:0.13
+          imagePullPolicy: IfNotPresent
+          args:
+            - "-mode=$(DLP_MODE)"
+            - "-redirect=$(DLP_REDIRECT)"
+            - "-tables=$(DLP_TABLES)"
+            - "-port=$(DLP_PORT)"
+            - "-cgroup=/host/cgroup"
+            - "-rules-configmap=dlp-system/dlp-rules"
+            - "-stats=$(DLP_STATS)"
+            - "-metrics=:9100"
+          env:
+            - name: DLP_MODE
+              value: observe
+            - name: DLP_STATS
+              value: "false"
+            - name: DLP_REDIRECT
+              value: "__DLP_REDIRECT__"
+            - name: DLP_TABLES
+              value: small
+            - name: DLP_PORT
+              value: "8080"
+          readinessProbe:
+            exec:
+              command: ["/dlp-agent", "-probe"]
+            periodSeconds: 1
+            failureThreshold: 30
+          securityContext:
+            privileged: true
+          volumeMounts:
+            - name: node-cgroup
+              mountPath: /host/cgroup
+              readOnly: true
+      volumes:
+        - name: node-cgroup
+          hostPath:
+            path: /sys/fs/cgroup
+            type: Directory

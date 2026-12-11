@@ -1,0 +1,7 @@
+# conntrack -L -p tcp --orig-dst 10.96.246.176 (first 5 entries and total)
+tcp      6 118 TIME_WAIT src=10.244.0.6 dst=10.96.246.176 sport=48344 dport=8080 src=10.244.0.5 dst=10.244.0.6 sport=8080 dport=48344 [ASSURED] mark=0 use=1
+tcp      6 118 TIME_WAIT src=10.244.0.6 dst=10.96.246.176 sport=48236 dport=8080 src=10.244.0.5 dst=10.244.0.6 sport=8080 dport=48236 [ASSURED] mark=0 use=1
+tcp      6 118 TIME_WAIT src=10.244.0.6 dst=10.96.246.176 sport=48374 dport=8080 src=10.244.0.5 dst=10.244.0.6 sport=8080 dport=48374 [ASSURED] mark=0 use=1
+tcp      6 118 TIME_WAIT src=10.244.0.6 dst=10.96.246.176 sport=48280 dport=8080 src=10.244.0.5 dst=10.244.0.6 sport=8080 dport=48280 [ASSURED] mark=0 use=1
+tcp      6 118 TIME_WAIT src=10.244.0.6 dst=10.96.246.176 sport=48306 dport=8080 src=10.244.0.5 dst=10.244.0.6 sport=8080 dport=48306 [ASSURED] mark=0 use=1
+total entries with original destination 10.96.246.176: 21

@@ -1,0 +1,6 @@
+dataplane=baseline
+cluster=dp-baseline
+captured_utc=2026-12-10T17:38:33Z
+service_cluster_ip=10.96.246.176
+server_pod_ip=10.244.0.5
+client_pod_ip=10.244.0.6

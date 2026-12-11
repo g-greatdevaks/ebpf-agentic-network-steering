@@ -1,0 +1,9 @@
+[19:16:19] Applying Cilium v1.20.5 sweep profile 'bpfhost' to dp-sweep ...
+[19:16:24] cilium-config changed; restarting the cilium DaemonSet.
+KubeProxyReplacement:    True   [eth0    172.18.0.2 fc00:f853:ccd:e793::2 fe80::fc44:ffff:fea8:43c6 (Direct Routing)]
+Cilium:                  Ok   1.20.5 (v1.20.5-15012141)
+Routing:                 Network: Tunnel [vxlan]   Host: BPF
+Device Mode:             veth
+Masquerading:            BPF   [eth0]   10.244.0.0/24  [IPv4: Enabled, IPv6: Disabled]
+Hubble:                  Ok              Current/Max Flows: 186/4095 (4.54%), Flows/s: 10.20   Metrics: Ok
+[19:16:50] Sweep profile 'bpfhost' active in dp-sweep.

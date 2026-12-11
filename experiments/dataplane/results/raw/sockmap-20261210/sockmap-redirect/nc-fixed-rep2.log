@@ -1,0 +1,23 @@
+Fortio 1.77.0 running at 1500 queries per second, 16 procs, for 15s: http://10.96.193.235:8080/echo?size=64
+Aggregated Function Time : count 22496 avg 0.0013678381 +/- 0.0006469 min 0.00048644 max 0.012885766 sum 30.7708869
+# target 50% 0.00122095
+# target 90% 0.00201981
+# target 99% 0.00367043
+# target 99.9% 0.0078504
+Error cases : count 0 avg 0 +/- 0 min 0 max 0 sum 0
+# Socket and IP used for each connection:
+[0] 2813 socket used, resolved to 10.96.193.235:8080, connection timing : count 2813 avg 0.00040718369 +/- 0.0003328 min 0.0001032 max 0.007447588 sum 1.14540771
+[1] 2813 socket used, resolved to 10.96.193.235:8080, connection timing : count 2813 avg 0.00040582564 +/- 0.0003101 min 0.0001401 max 0.004367949 sum 1.14158754
+[2] 2813 socket used, resolved to 10.96.193.235:8080, connection timing : count 2813 avg 0.00040575434 +/- 0.0002927 min 0.00011184 max 0.003335449 sum 1.14138697
+[3] 2813 socket used, resolved to 10.96.193.235:8080, connection timing : count 2813 avg 0.00041234524 +/- 0.0003227 min 0.00013261 max 0.004968079 sum 1.15992717
+[4] 2813 socket used, resolved to 10.96.193.235:8080, connection timing : count 2813 avg 0.00039689503 +/- 0.0002944 min 0.000122709 max 0.003960559 sum 1.11646571
+[5] 2813 socket used, resolved to 10.96.193.235:8080, connection timing : count 2813 avg 0.00039811704 +/- 0.0003024 min 0.0001387 max 0.004510929 sum 1.11990325
+[6] 2813 socket used, resolved to 10.96.193.235:8080, connection timing : count 2813 avg 0.00040126079 +/- 0.000313 min 0.00011018 max 0.006225998 sum 1.12874659
+[7] 2813 socket used, resolved to 10.96.193.235:8080, connection timing : count 2813 avg 0.0003918826 +/- 0.0002765 min 0.000124691 max 0.004082998 sum 1.10236575
+Sockets used: 22504 (for perfect keepalive, would be 8)
+Uniform: false, Jitter: false, Catchup allowed: true
+IP addresses distribution:
+10.96.193.235:8080: 22504
+Code 200 : 22496 (100.0 %)
+All done 22496 calls (plus 8 warmup) 1.368 ms avg, 1499.8 qps
+Successfully wrote 10347 bytes of Json data to stdout

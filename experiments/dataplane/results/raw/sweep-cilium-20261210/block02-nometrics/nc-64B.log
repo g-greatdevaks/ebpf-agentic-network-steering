@@ -1,0 +1,23 @@
+Fortio 1.77.0 running at 1500 queries per second, 16 procs, for 6s: http://10.96.156.56:8080/echo?size=64
+Aggregated Function Time : count 9000 avg 0.001493694 +/- 0.0007175 min 0.00049674 max 0.020199758 sum 13.4432462
+# target 50% 0.00133762
+# target 90% 0.00229918
+# target 99% 0.00387324
+# target 99.9% 0.00783333
+Error cases : count 0 avg 0 +/- 0 min 0 max 0 sum 0
+# Socket and IP used for each connection:
+[0] 1126 socket used, resolved to 10.96.156.56:8080, connection timing : count 1126 avg 0.00041531419 +/- 0.0003842 min 0.00011696 max 0.004054009 sum 0.46764378
+[1] 1126 socket used, resolved to 10.96.156.56:8080, connection timing : count 1126 avg 0.00041595855 +/- 0.0004858 min 0.00010399 max 0.009948109 sum 0.468369329
+[2] 1126 socket used, resolved to 10.96.156.56:8080, connection timing : count 1126 avg 0.00041053827 +/- 0.0004197 min 0.00012777 max 0.00767275 sum 0.462266089
+[3] 1126 socket used, resolved to 10.96.156.56:8080, connection timing : count 1126 avg 0.00038897298 +/- 0.0004174 min 0.00012132 max 0.009957609 sum 0.437983578
+[4] 1126 socket used, resolved to 10.96.156.56:8080, connection timing : count 1126 avg 0.0003794143 +/- 0.0003748 min 0.0001116 max 0.008048049 sum 0.427220507
+[5] 1126 socket used, resolved to 10.96.156.56:8080, connection timing : count 1126 avg 0.00040072989 +/- 0.0004223 min 0.00012269 max 0.008383979 sum 0.451221859
+[6] 1126 socket used, resolved to 10.96.156.56:8080, connection timing : count 1126 avg 0.00038910473 +/- 0.0003728 min 0.00011708 max 0.00693538 sum 0.438131928
+[7] 1126 socket used, resolved to 10.96.156.56:8080, connection timing : count 1126 avg 0.0004063204 +/- 0.0003988 min 0.00012019 max 0.00721399 sum 0.457516775
+Sockets used: 9008 (for perfect keepalive, would be 8)
+Uniform: false, Jitter: false, Catchup allowed: true
+IP addresses distribution:
+10.96.156.56:8080: 9008
+Code 200 : 9000 (100.0 %)
+All done 9000 calls (plus 8 warmup) 1.494 ms avg, 1499.2 qps
+Successfully wrote 10672 bytes of Json data to stdout

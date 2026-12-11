@@ -1,0 +1,10 @@
+# captured_utc=2026-12-10T18:57:32Z cluster=dp-sweep, BEFORE any socket-map agent was deployed in this cluster
+# bpftool is run in the Cilium agent container (privileged, host BPF view: program and map IDs are kernel-wide)
+## bpftool prog show | grep -c -E 'name (enroll_sockets|guard_prompt) '
+0
+## bpftool map show | grep -c ': sockhash '
+0
+## bpftool prog show | grep -c -E ' (sock_ops|sk_msg) ' (all programs of these types, any name)
+0
+## total programs and maps visible (shows that the view is kernel-wide)
+programs=1170 maps=726

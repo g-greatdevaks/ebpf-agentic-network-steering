@@ -1,0 +1,16 @@
+recorded_utc=2026-12-10T17:51:29Z profile=cilium-bpfhost
+KubeProxyReplacement:   True   [eth0    172.18.0.4 fc00:f853:ccd:e793::4 fe80::80d9:e7ff:fefc:ae8 (Direct Routing)]
+Cilium:                 Ok   1.20.5 (v1.20.5-15012141)
+Routing:                Network: Tunnel [vxlan]   Host: BPF
+Attach Mode:            TCX
+Device Mode:            veth
+Masquerading:           BPF   [eth0]   10.244.0.0/24  [IPv4: Enabled, IPv6: Disabled]
+  Socket LB:            Enabled
+  Socket LB Coverage:   Full
+monitor-aggregation=medium
+lxcda52d4a1afa0(7) prog_id 65035:  "__config_enable_endpoint_routes": false  "__config_enable_bpf_host_routing": true  "__config_enable_netkit": false 
+lxc1c4ffa332d0d(9) prog_id 65016:  "__config_enable_endpoint_routes": false  "__config_enable_bpf_host_routing": true  "__config_enable_netkit": false 
+lxc174d4b754187(11) prog_id 65007:  "__config_enable_endpoint_routes": false  "__config_enable_bpf_host_routing": true  "__config_enable_netkit": false 
+lxc84f67dd54a18(15) prog_id 65021:  "__config_enable_endpoint_routes": false  "__config_enable_bpf_host_routing": true  "__config_enable_netkit": false 
+lxcb3d5777e1977(17) prog_id 65009:  "__config_enable_endpoint_routes": false  "__config_enable_bpf_host_routing": true  "__config_enable_netkit": false 
+lxc_health(41) prog_id 64996:  "__config_enable_endpoint_routes": false  "__config_enable_bpf_host_routing": true  "__config_enable_netkit": false 

@@ -1,0 +1,3 @@
+2026/12/10 19:40:41 loaded and verified: enroll_sockets (sockops), guard_prompt (sk_msg)
+2026/12/10 19:40:41 rules: loaded version 1 in 2ms: 1 rules [NoMatch]; state machines: 1 rules/4 states; 2 byte classes
+2026/12/10 19:40:41 attached: mode=observe redirect=true tables=small port=8080 cgroup=/host/cgroup rules=configmap dlp-system/dlp-rules (Ctrl-C to detach and exit)

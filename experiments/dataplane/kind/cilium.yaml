@@ -1,0 +1,9 @@
+# Cilium variants: no default CNI and no kube-proxy, same as the lab's cluster/kind-config.yaml,
+# but a single node and no host port mappings.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+networking:
+  disableDefaultCNI: true
+  kubeProxyMode: "none"
+nodes:
+  - role: control-plane

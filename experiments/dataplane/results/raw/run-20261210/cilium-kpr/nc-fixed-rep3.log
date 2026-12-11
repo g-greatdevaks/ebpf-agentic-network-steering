@@ -1,0 +1,34 @@
+Fortio 1.77.0 running at 1500 queries per second, 16 procs, for 15s: http://10.96.193.235:8080/echo?size=64
+Aggregated Sleep Time : count 22488 avg 0.0017779492 +/- 0.002001 min -0.027637729 max 0.004569349 sum 39.9825207
+# range, mid point, percentile, count
+>= -0.0276377 <= -0.001 , -0.0143189 , 5.83, 1312
+> -0.001 <= 0 , -0.0005 , 9.66, 861
+> 0 <= 0.001 , 0.0005 , 20.30, 2392
+> 0.001 <= 0.002 , 0.0015 , 43.48, 5213
+> 0.002 <= 0.003 , 0.0025 , 80.29, 8278
+> 0.003 <= 0.004 , 0.0035 , 98.69, 4137
+> 0.004 <= 0.00456935 , 0.00428467 , 100.00, 295
+# target 50% 0.0021771
+WARNING 5.83% of sleep were falling behind
+Aggregated Function Time : count 22496 avg 0.0023507209 +/- 0.001284 min 0.00051261 max 0.021391681 sum 52.8818172
+# target 50% 0.00206427
+# target 90% 0.00384101
+# target 99% 0.00715033
+# target 99.9% 0.0147571
+Error cases : count 0 avg 0 +/- 0 min 0 max 0 sum 0
+# Socket and IP used for each connection:
+[0] 2813 socket used, resolved to 10.96.193.235:8080, connection timing : count 2813 avg 0.00064709438 +/- 0.0007383 min 0.00013028 max 0.015842861 sum 1.82027649
+[1] 2813 socket used, resolved to 10.96.193.235:8080, connection timing : count 2813 avg 0.00064257612 +/- 0.000637 min 0.00011633 max 0.007849051 sum 1.80756663
+[2] 2813 socket used, resolved to 10.96.193.235:8080, connection timing : count 2813 avg 0.0006300965 +/- 0.0006447 min 0.00012198 max 0.00743992 sum 1.77246146
+[3] 2813 socket used, resolved to 10.96.193.235:8080, connection timing : count 2813 avg 0.000624484 +/- 0.0006095 min 0.00013991 max 0.00616767 sum 1.75667349
+[4] 2813 socket used, resolved to 10.96.193.235:8080, connection timing : count 2813 avg 0.00064417332 +/- 0.0006481 min 0.000130681 max 0.00653566 sum 1.81205955
+[5] 2813 socket used, resolved to 10.96.193.235:8080, connection timing : count 2813 avg 0.00062100487 +/- 0.0006068 min 0.00012572 max 0.006920881 sum 1.74688669
+[6] 2813 socket used, resolved to 10.96.193.235:8080, connection timing : count 2813 avg 0.00061203106 +/- 0.0005869 min 0.0001318 max 0.00727151 sum 1.72164337
+[7] 2813 socket used, resolved to 10.96.193.235:8080, connection timing : count 2813 avg 0.00063424798 +/- 0.0006412 min 0.000112909 max 0.008033741 sum 1.78413957
+Sockets used: 22504 (for perfect keepalive, would be 8)
+Uniform: false, Jitter: false, Catchup allowed: true
+IP addresses distribution:
+10.96.193.235:8080: 22504
+Code 200 : 22496 (100.0 %)
+All done 22496 calls (plus 8 warmup) 2.351 ms avg, 1499.2 qps
+Successfully wrote 10756 bytes of Json data to stdout

@@ -1,0 +1,23 @@
+Fortio 1.77.0 running at 1500 queries per second, 16 procs, for 6s: http://10.96.156.56:8080/echo?size=64
+Aggregated Function Time : count 9000 avg 0.0017421125 +/- 0.0009343 min 0.000520591 max 0.019239512 sum 15.6790129
+# target 50% 0.00151353
+# target 90% 0.00276008
+# target 99% 0.00557447
+# target 99.9% 0.00933333
+Error cases : count 0 avg 0 +/- 0 min 0 max 0 sum 0
+# Socket and IP used for each connection:
+[0] 1126 socket used, resolved to 10.96.156.56:8080, connection timing : count 1126 avg 0.00046680717 +/- 0.0004718 min 0.00010946 max 0.00385603 sum 0.525624869
+[1] 1126 socket used, resolved to 10.96.156.56:8080, connection timing : count 1126 avg 0.00048328383 +/- 0.0004961 min 0.00011308 max 0.00409219 sum 0.544177595
+[2] 1126 socket used, resolved to 10.96.156.56:8080, connection timing : count 1126 avg 0.00047323134 +/- 0.0005144 min 0.00012482 max 0.005435821 sum 0.532858487
+[3] 1126 socket used, resolved to 10.96.156.56:8080, connection timing : count 1126 avg 0.00047298987 +/- 0.0005017 min 0.00011359 max 0.005765331 sum 0.532586588
+[4] 1126 socket used, resolved to 10.96.156.56:8080, connection timing : count 1126 avg 0.00049115722 +/- 0.0005251 min 0.000119251 max 0.00557368 sum 0.553043033
+[5] 1126 socket used, resolved to 10.96.156.56:8080, connection timing : count 1126 avg 0.00046839798 +/- 0.0004458 min 0.00012657 max 0.00413829 sum 0.527416124
+[6] 1126 socket used, resolved to 10.96.156.56:8080, connection timing : count 1126 avg 0.00047900712 +/- 0.0005359 min 0.0001204 max 0.006819991 sum 0.539362022
+[7] 1126 socket used, resolved to 10.96.156.56:8080, connection timing : count 1126 avg 0.00047413051 +/- 0.0005031 min 0.00011876 max 0.00606418 sum 0.533870955
+Sockets used: 9008 (for perfect keepalive, would be 8)
+Uniform: false, Jitter: false, Catchup allowed: true
+IP addresses distribution:
+10.96.156.56:8080: 9008
+Code 200 : 9000 (100.0 %)
+All done 9000 calls (plus 8 warmup) 1.742 ms avg, 1499.5 qps
+Successfully wrote 10154 bytes of Json data to stdout

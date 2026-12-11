@@ -1,0 +1,4 @@
+run_id=sweep-cilium-20261210
+started_utc=2026-12-10T19:11:05Z
+cluster=dp-sweep duration=6s warmup=1s conns=8 ka_qps=4000 nc_qps=1500
+kernel=7.1.6 cpus=16

@@ -1,0 +1,23 @@
+Fortio 1.77.0 running at 0 queries per second, 16 procs, for 15s: http://10.96.193.235:8080/echo?size=64
+Aggregated Function Time : count 99785 avg 0.0012014592 +/- 0.0006488 min 0.00037205 max 0.012501948 sum 119.887608
+# target 50% 0.00102767
+# target 90% 0.00194589
+# target 99% 0.00371782
+# target 99.9% 0.00614398
+Error cases : count 0 avg 0 +/- 0 min 0 max 0 sum 0
+# Socket and IP used for each connection:
+[0] 12554 socket used, resolved to 10.96.193.235:8080, connection timing : count 12554 avg 0.00032688598 +/- 0.0002858 min 0.00010001 max 0.005302549 sum 4.10372655
+[1] 12465 socket used, resolved to 10.96.193.235:8080, connection timing : count 12465 avg 0.00033200904 +/- 0.0003063 min 0.00010254 max 0.007745039 sum 4.13849269
+[2] 12420 socket used, resolved to 10.96.193.235:8080, connection timing : count 12420 avg 0.00033696076 +/- 0.0003376 min 0.00010147 max 0.007712898 sum 4.18505268
+[3] 12488 socket used, resolved to 10.96.193.235:8080, connection timing : count 12488 avg 0.00033149126 +/- 0.0002924 min 0.00010123 max 0.004695319 sum 4.13966286
+[4] 12497 socket used, resolved to 10.96.193.235:8080, connection timing : count 12497 avg 0.00033190712 +/- 0.0003135 min 9.929e-05 max 0.006571398 sum 4.14784328
+[5] 12431 socket used, resolved to 10.96.193.235:8080, connection timing : count 12431 avg 0.00033100606 +/- 0.000298 min 9.738e-05 max 0.006234408 sum 4.11473638
+[6] 12417 socket used, resolved to 10.96.193.235:8080, connection timing : count 12417 avg 0.00033463265 +/- 0.000319 min 9.93e-05 max 0.007487059 sum 4.15513364
+[7] 12521 socket used, resolved to 10.96.193.235:8080, connection timing : count 12521 avg 0.00033062353 +/- 0.0002893 min 9.529e-05 max 0.006020819 sum 4.13973726
+Sockets used: 99793 (for perfect keepalive, would be 8)
+Uniform: false, Jitter: false, Catchup allowed: true
+IP addresses distribution:
+10.96.193.235:8080: 99793
+Code 200 : 99785 (100.0 %)
+All done 99785 calls (plus 8 warmup) 1.201 ms avg, 6651.9 qps
+Successfully wrote 10926 bytes of Json data to stdout

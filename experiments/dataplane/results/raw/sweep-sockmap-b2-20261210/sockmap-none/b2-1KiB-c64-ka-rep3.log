@@ -1,0 +1,79 @@
+Fortio 1.77.0 running at 0 queries per second, 16 procs, for 6s: http://10.96.156.56:8080/echo?size=1024
+Aggregated Function Time : count 388447 avg 0.00098717791 +/- 0.001156 min 5.68e-05 max 0.0253266 sum 383.466297
+# target 50% 0.000606241
+# target 90% 0.0021734
+# target 99% 0.00581092
+# target 99.9% 0.0137954
+Error cases : count 0 avg 0 +/- 0 min 0 max 0 sum 0
+# Socket and IP used for each connection:
+[0]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00151198 +/- 0 min 0.00151198 max 0.00151198 sum 0.00151198
+[1]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00105847 +/- 0 min 0.00105847 max 0.00105847 sum 0.00105847
+[2]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00200569 +/- 0 min 0.00200569 max 0.00200569 sum 0.00200569
+[3]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00084944 +/- 0 min 0.00084944 max 0.00084944 sum 0.00084944
+[4]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00097214 +/- 0 min 0.00097214 max 0.00097214 sum 0.00097214
+[5]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.0002612 +/- 0 min 0.0002612 max 0.0002612 sum 0.0002612
+[6]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00218081 +/- 0 min 0.00218081 max 0.00218081 sum 0.00218081
+[7]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.0013337 +/- 0 min 0.0013337 max 0.0013337 sum 0.0013337
+[8]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00115697 +/- 0 min 0.00115697 max 0.00115697 sum 0.00115697
+[9]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00030338 +/- 0 min 0.00030338 max 0.00030338 sum 0.00030338
+[10]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00020568 +/- 0 min 0.00020568 max 0.00020568 sum 0.00020568
+[11]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00020441 +/- 0 min 0.00020441 max 0.00020441 sum 0.00020441
+[12]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00023726 +/- 0 min 0.00023726 max 0.00023726 sum 0.00023726
+[13]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00111856 +/- 0 min 0.00111856 max 0.00111856 sum 0.00111856
+[14]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00130262 +/- 0 min 0.00130262 max 0.00130262 sum 0.00130262
+[15]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00024787 +/- 0 min 0.00024787 max 0.00024787 sum 0.00024787
+[16]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.01303391 +/- 0 min 0.01303391 max 0.01303391 sum 0.01303391
+[17]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00016256 +/- 0 min 0.00016256 max 0.00016256 sum 0.00016256
+[18]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00020703 +/- 0 min 0.00020703 max 0.00020703 sum 0.00020703
+[19]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00046239 +/- 0 min 0.00046239 max 0.00046239 sum 0.00046239
+[20]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00043962 +/- 0 min 0.00043962 max 0.00043962 sum 0.00043962
+[21]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.0007991 +/- 0 min 0.0007991 max 0.0007991 sum 0.0007991
+[22]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.013197511 +/- 0 min 0.013197511 max 0.013197511 sum 0.013197511
+[23]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00018786 +/- 0 min 0.00018786 max 0.00018786 sum 0.00018786
+[24]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00022378 +/- 0 min 0.00022378 max 0.00022378 sum 0.00022378
+[25]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00102289 +/- 0 min 0.00102289 max 0.00102289 sum 0.00102289
+[26]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00098376 +/- 0 min 0.00098376 max 0.00098376 sum 0.00098376
+[27]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00073715 +/- 0 min 0.00073715 max 0.00073715 sum 0.00073715
+[28]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00032023 +/- 0 min 0.00032023 max 0.00032023 sum 0.00032023
+[29]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00024993 +/- 0 min 0.00024993 max 0.00024993 sum 0.00024993
+[30]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00025507 +/- 0 min 0.00025507 max 0.00025507 sum 0.00025507
+[31]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00028652 +/- 0 min 0.00028652 max 0.00028652 sum 0.00028652
+[32]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00024721 +/- 0 min 0.00024721 max 0.00024721 sum 0.00024721
+[33]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.01506652 +/- 0 min 0.01506652 max 0.01506652 sum 0.01506652
+[34]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00029422 +/- 0 min 0.00029422 max 0.00029422 sum 0.00029422
+[35]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00024149 +/- 0 min 0.00024149 max 0.00024149 sum 0.00024149
+[36]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00018775 +/- 0 min 0.00018775 max 0.00018775 sum 0.00018775
+[37]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00022171 +/- 0 min 0.00022171 max 0.00022171 sum 0.00022171
+[38]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00211952 +/- 0 min 0.00211952 max 0.00211952 sum 0.00211952
+[39]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00118844 +/- 0 min 0.00118844 max 0.00118844 sum 0.00118844
+[40]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00084632 +/- 0 min 0.00084632 max 0.00084632 sum 0.00084632
+[41]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00076617 +/- 0 min 0.00076617 max 0.00076617 sum 0.00076617
+[42]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00014106 +/- 0 min 0.00014106 max 0.00014106 sum 0.00014106
+[43]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00026372 +/- 0 min 0.00026372 max 0.00026372 sum 0.00026372
+[44]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00019093 +/- 0 min 0.00019093 max 0.00019093 sum 0.00019093
+[45]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.01311865 +/- 0 min 0.01311865 max 0.01311865 sum 0.01311865
+[46]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.01304537 +/- 0 min 0.01304537 max 0.01304537 sum 0.01304537
+[47]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00016686 +/- 0 min 0.00016686 max 0.00016686 sum 0.00016686
+[48]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00019086 +/- 0 min 0.00019086 max 0.00019086 sum 0.00019086
+[49]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00016334 +/- 0 min 0.00016334 max 0.00016334 sum 0.00016334
+[50]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00112518 +/- 0 min 0.00112518 max 0.00112518 sum 0.00112518
+[51]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00155556 +/- 0 min 0.00155556 max 0.00155556 sum 0.00155556
+[52]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.0021939 +/- 0 min 0.0021939 max 0.0021939 sum 0.0021939
+[53]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.0007241 +/- 0 min 0.0007241 max 0.0007241 sum 0.0007241
+[54]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00039832 +/- 0 min 0.00039832 max 0.00039832 sum 0.00039832
+[55]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00041549 +/- 0 min 0.00041549 max 0.00041549 sum 0.00041549
+[56]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.01502313 +/- 0 min 0.01502313 max 0.01502313 sum 0.01502313
+[57]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00020359 +/- 0 min 0.00020359 max 0.00020359 sum 0.00020359
+[58]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00013937 +/- 0 min 0.00013937 max 0.00013937 sum 0.00013937
+[59]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00062007 +/- 0 min 0.00062007 max 0.00062007 sum 0.00062007
+[60]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00018471 +/- 0 min 0.00018471 max 0.00018471 sum 0.00018471
+[61]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.0001925 +/- 0 min 0.0001925 max 0.0001925 sum 0.0001925
+[62]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00037917 +/- 0 min 0.00037917 max 0.00037917 sum 0.00037917
+[63]   1 socket used, resolved to 10.96.156.56:8080, connection timing : count 1 avg 0.00099092 +/- 0 min 0.00099092 max 0.00099092 sum 0.00099092
+Sockets used: 64 (for perfect keepalive, would be 64)
+Uniform: false, Jitter: false, Catchup allowed: true
+IP addresses distribution:
+10.96.156.56:8080: 64
+Code 200 : 388447 (100.0 %)
+All done 388447 calls (plus 64 warmup) 0.987 ms avg, 64730.0 qps
+Successfully wrote 11408 bytes of Json data to stdout

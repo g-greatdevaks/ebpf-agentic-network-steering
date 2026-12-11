@@ -1,0 +1,10 @@
+ID   Frontend                 Service Type   Backend                               
+1    10.96.16.132:443/TCP     ClusterIP      1 => 172.18.0.4:4244/TCP (active)     
+2    10.96.0.10:53/TCP        ClusterIP      1 => 10.244.0.11:53/TCP (active)      
+                                             2 => 10.244.0.63:53/TCP (active)      
+3    10.96.0.10:53/UDP        ClusterIP      1 => 10.244.0.11:53/UDP (active)      
+                                             2 => 10.244.0.63:53/UDP (active)      
+4    10.96.0.10:9153/TCP      ClusterIP      1 => 10.244.0.11:9153/TCP (active)    
+                                             2 => 10.244.0.63:9153/TCP (active)    
+5    10.96.0.1:443/TCP        ClusterIP      1 => 172.18.0.4:6443/TCP (active)     
+6    10.96.193.235:8080/TCP   ClusterIP      1 => 10.244.0.163:8080/TCP (active)   
